@@ -22,6 +22,10 @@ print("mic",mic)
 h=sr//100; n=len(x)//h; env=20*np.log10(np.sqrt((x[:n*h].reshape(n,h)**2).mean(1))+1e-9)
 floor=np.percentile(env,10)
 W=[w for s in json.load(open(f"aud/w{T}.json")) for w in s['words']]
+for ot,nw,ns in cfg.get('wfix',[]):   # per-word transcript fixes: [orig_start, new_text or null, new_start or null]
+    m=[w for w in W if abs(w['s']-ot)<0.06]; assert m,("wfix no match",ot)
+    if nw is not None: m[0]['w']=' '+nw
+    if ns is not None: d=m[0]['e']-m[0]['s']; m[0]['s']=ns; m[0]['e']=ns+min(d,0.5)
 def snap_out(t):   # first point >=150ms after sound ends, before next word
     nxt=min([w['s'] for w in W if w['s']>t+0.05]+[t+1.0])
     k=int(t*100)
@@ -117,10 +121,13 @@ for w in W:
         w=dict(w); core=w['w'].strip(); w['w']=' '+core[0]+'*'*max(2,len(core.strip('.,?!'))-1)+core[len(core.rstrip('.,?!')):]
     t=o(w['s']+0.01)
     if t is None: continue
-    txt=w['w'].strip(); words.append([t,o(min(w['e'],w['s']+1.5)-0.01) or t+0.3,txt])
+    txt=w['w'].strip()
+    if txt.startswith('-') and words: words[-1][2]+=txt; words[-1][1]=o(min(w['e'],w['s']+1.5)-0.01) or words[-1][1]; continue   # 'self' + '-love'
+    words.append([t,o(min(w['e'],w['s']+1.5)-0.01) or t+0.3,txt])
 for k,v in fix.items():
     for ww in words:
         if ww[2].strip('.,?!').lower()==k.lower(): ww[2]=ww[2].replace(ww[2].strip('.,?!'),v)
+if words: words[0][2]=words[0][2][:1].upper()+words[0][2][1:]   # first caption starts with a capital
 groups=[]; cur=[]
 for ww in words:
     cur.append(ww)
@@ -163,16 +170,17 @@ def clip_start(path,du):
         if s+du<=ln-0.2 and not any(s-0.1<c<s+du+0.1 for c in cuts): return round(s,2)
     print("WARN no clean window",path,cuts); return 0.6
 br=[]; hook_end=(kq_end_out if KQ else 0)+1.0
-for st,fn,du in cfg.get('broll',[]):
+for st,fn,du,*opt in cfg.get('broll',[]):   # opt: [crop_x_centre 0-1, forced clip start s]
     t=o(st)
     if t is None or t<hook_end: print("skip broll",fn,st); continue
-    du=min(du,acc-t-0.2); br.append((t,fn,du,clip_start(f"broll/{fn}",du)))
-inp="".join(f" -ss {cs} -i ../broll/{fn}" for _,fn,_,cs in br); fc=""; last="0:v"
-for i,(t,fn,du,cs) in enumerate(br):
-    fc+=(f"[{i+2}:v]fps=25,trim=0:{du:.2f},setpts=PTS-STARTPTS,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
+    du=min(du,acc-t-0.2); cx=opt[0] if opt else 0.5
+    br.append((t,fn,du,opt[1] if len(opt)>1 else clip_start(f"broll/{fn}",du),cx))
+inp="".join(f" -ss {cs} -i ../broll/{fn}" for _,fn,_,cs,_ in br); fc=""; last="0:v"
+for i,(t,fn,du,cs,cx) in enumerate(br):
+    fc+=(f"[{i+2}:v]fps=25,trim=0:{du:.2f},setpts=PTS-STARTPTS,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920:'min(max(0,iw*{cx}-540),iw-1080)':'(ih-1920)/2',"
          f"setpts=PTS+{t:.3f}/TB,format=yuv420p[b{i}];"
          f"[{last}][b{i}]overlay=0:0:enable='between(t,{t:.3f},{t+du-0.02:.3f})':eof_action=pass[o{i}];"); last=f"o{i}"
-print("broll",[(round(t,1),fn,round(du,1),cs) for t,fn,du,cs in br])
+print("broll",[(round(t,1),fn,round(du,1),cs,cx) for t,fn,du,cs,cx in br])
 import shutil; shutil.copy(f"{D}/m_{T}.wav",f"{OUT.rsplit('.',1)[0]}_voice.wav")   # voice stem for music remix
 run(f"cd {D} && ffmpeg -v error -y -f concat -safe 0 -i list_{T}.txt -i m_{T}.wav{inp} -filter_complex \"{fc}[{last}]subtitles=cap_{T}.ass:fontsdir=/usr/share/fonts/truetype/croscore,format=yuv420p[v]\" -map \"[v]\" -map 1:a -c:v libx264 -preset slow -crf 19 -threads 4 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -c:a aac -b:a 256k -movflags +faststart -shortest_buf_duration 1 ../{OUT}")
 print("DONE",OUT,"dur",round(acc,2),"shots",len(shots))
