@@ -25,6 +25,13 @@ import soundfile as sf
 d,sr=sf.read('full_df.wav'); r,_=sf.read('full_dc.wav'); n=min(len(d),len(r))
 sf.write('full_bl.wav',0.85*d[:n]+0.15*r[:n],sr,subtype='FLOAT')"
 ffmpeg -v error -y -i full_bl.wav -af "highpass=f=80,equalizer=f=300:t=o:w=1.2:g=-4,equalizer=f=4200:t=o:w=1.5:g=3,highshelf=f=10000:g=2,acompressor=threshold=-20dB:ratio=3:attack=8:release=120:knee=6,loudnorm=I=-16:TP=-1.5:LRA=8,pan=stereo|c0=c0|c1=c0" -ar 48000 -c:a pcm_s24le full_master.wav
+python3 -I - <<'PY'
+import subprocess,re
+o=subprocess.run("ffmpeg -hide_banner -i full_master.wav -af ebur128 -f null - 2>&1",shell=True,capture_output=True,text=True).stdout
+I=float(re.findall(r"I:\s+(-?[0-9.]+) LUFS",o)[-1]); g=-16-I
+subprocess.run(f"ffmpeg -v error -y -i full_master.wav -af volume={g:.2f}dB -c:a pcm_s24le full_master16.wav && mv full_master16.wav full_master.wav",shell=True,check=True)
+print("loudness trim dB",round(g,2))
+PY
 ffmpeg -hide_banner -i full_master.wav -af ebur128=peak=true -f null - 2>&1 | grep -E "^\s+(I|Peak):" | tail -2
 # video: EDL select, skip same 1.12 s, 9:16 -> 16:9 crop on head+mic, 1080p50
 nice -n 5 ffmpeg -v error -y -i src.mp4 -i full_master.wav -filter_complex "[0:v]select='$(cat select.txt)',setpts=N/50/TB,trim=start=1.12,setpts=PTS-STARTPTS,crop=1080:608:0:380,scale=1920:1080:flags=lanczos,format=yuv420p[v]" -map "[v]" -map 1:a -r 50 -c:v libx264 -preset medium -crf 18 -threads 3 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 256k -movflags +faststart $S/deliver/podcast/Alex_podcast_1_16x9_v2_1080p.mp4
