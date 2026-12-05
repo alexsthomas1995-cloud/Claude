@@ -1,0 +1,113 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: G,Arimo,88,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,2,60,180,0,1
+Style: A,Arimo,88,&H003AFAFA,&H003AFAFA,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,2,60,180,0,1
+Style: SH,Arimo,88,&H48000000,&H70000000,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,2,60,180,0,1
+Style: WM,Arimo,46,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,3,0,1,0,0,7,0,0,0,1
+Style: BUB,Arimo,46,&H00202020,&H00202020,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1
+Style: BOX,Arimo,20,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:03.17,SH,,0,0,0,,{\an2\pos(543,1085)\blur5\fs72}What's a life experience\Nthat changed your life?
+Dialogue: 2,0:00:00.00,0:00:03.17,A,,0,0,0,,{\an2\pos(540,1080)\fs72}What's a life experience\Nthat changed your life?
+Dialogue: 1,0:00:03.17,0:00:04.16,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}Traveling India,
+Dialogue: 2,0:00:03.17,0:00:04.16,G,,0,0,0,,{\an2\pos(540,1320)\fs88}Traveling India,
+Dialogue: 1,0:00:04.16,0:00:05.11,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}I think there is also
+Dialogue: 2,0:00:04.16,0:00:05.11,G,,0,0,0,,{\an2\pos(540,1320)\fs88}I think there is also
+Dialogue: 1,0:00:05.11,0:00:06.25,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}changing my mind
+Dialogue: 2,0:00:05.11,0:00:06.25,G,,0,0,0,,{\an2\pos(540,1320)\fs88}changing my mind
+Dialogue: 1,0:00:06.25,0:00:07.38,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}and my life.
+Dialogue: 2,0:00:06.25,0:00:07.38,G,,0,0,0,,{\an2\pos(540,1320)\fs88}and my life.
+Dialogue: 1,0:00:07.38,0:00:09.26,SH,,0,0,0,,{\an2\pos(543,1085)\blur5\fs75}How, how, how does it\Nchange you,
+Dialogue: 2,0:00:07.38,0:00:09.26,A,,0,0,0,,{\an2\pos(540,1080)\fs75}How, how, how does it\Nchange you,
+Dialogue: 1,0:00:09.26,0:00:10.14,SH,,0,0,0,,{\an2\pos(543,1085)\blur5\fs88}coming to India?
+Dialogue: 2,0:00:09.26,0:00:10.14,A,,0,0,0,,{\an2\pos(540,1080)\fs88}coming to India?
+Dialogue: 1,0:00:10.66,0:00:11.22,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}I feel more
+Dialogue: 2,0:00:10.66,0:00:11.22,G,,0,0,0,,{\an2\pos(540,1320)\fs88}I feel more
+Dialogue: 1,0:00:11.22,0:00:13.36,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}connect to myself.
+Dialogue: 2,0:00:11.22,0:00:13.36,G,,0,0,0,,{\an2\pos(540,1320)\fs88}connect to myself.
+Dialogue: 1,0:00:13.36,0:00:14.55,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}Yeah, and I feel
+Dialogue: 2,0:00:13.36,0:00:14.55,G,,0,0,0,,{\an2\pos(540,1320)\fs88}Yeah, and I feel
+Dialogue: 1,0:00:14.55,0:00:15.63,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}more brave.
+Dialogue: 2,0:00:14.55,0:00:15.63,G,,0,0,0,,{\an2\pos(540,1320)\fs88}more brave.
+Dialogue: 1,0:00:15.63,0:00:17.49,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs86}Brave not traveling,
+Dialogue: 2,0:00:15.63,0:00:17.49,G,,0,0,0,,{\an2\pos(540,1320)\fs86}Brave not traveling,
+Dialogue: 1,0:00:17.49,0:00:18.98,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}but brave to,
+Dialogue: 2,0:00:17.49,0:00:18.98,G,,0,0,0,,{\an2\pos(540,1320)\fs88}but brave to,
+Dialogue: 1,0:00:18.98,0:00:19.65,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}to try to do
+Dialogue: 2,0:00:18.98,0:00:19.65,G,,0,0,0,,{\an2\pos(540,1320)\fs88}to try to do
+Dialogue: 1,0:00:19.65,0:00:20.42,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs86}something different
+Dialogue: 2,0:00:19.65,0:00:20.42,G,,0,0,0,,{\an2\pos(540,1320)\fs86}something different
+Dialogue: 1,0:00:20.42,0:00:21.15,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}my life
+Dialogue: 2,0:00:20.42,0:00:21.15,G,,0,0,0,,{\an2\pos(540,1320)\fs88}my life
+Dialogue: 1,0:00:21.15,0:00:21.89,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}and go out from
+Dialogue: 2,0:00:21.15,0:00:21.89,G,,0,0,0,,{\an2\pos(540,1320)\fs88}and go out from
+Dialogue: 1,0:00:21.89,0:00:23.10,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}the comfort zone,
+Dialogue: 2,0:00:21.89,0:00:23.10,G,,0,0,0,,{\an2\pos(540,1320)\fs88}the comfort zone,
+Dialogue: 1,0:00:23.10,0:00:24.30,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs84}and challenging me,
+Dialogue: 2,0:00:23.10,0:00:24.30,G,,0,0,0,,{\an2\pos(540,1320)\fs84}and challenging me,
+Dialogue: 1,0:00:24.30,0:00:24.83,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}but always
+Dialogue: 2,0:00:24.30,0:00:24.83,G,,0,0,0,,{\an2\pos(540,1320)\fs88}but always
+Dialogue: 1,0:00:24.83,0:00:25.65,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}respecting me.
+Dialogue: 2,0:00:24.83,0:00:25.65,G,,0,0,0,,{\an2\pos(540,1320)\fs88}respecting me.
+Dialogue: 1,0:00:25.65,0:00:27.57,SH,,0,0,0,,{\an2\pos(543,1085)\blur5\fs88}Why, why India\Nis very different?
+Dialogue: 2,0:00:25.65,0:00:27.57,A,,0,0,0,,{\an2\pos(540,1080)\fs88}Why, why India\Nis very different?
+Dialogue: 1,0:00:27.57,0:00:28.51,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}Yeah, but actually
+Dialogue: 2,0:00:27.57,0:00:28.51,G,,0,0,0,,{\an2\pos(540,1320)\fs88}Yeah, but actually
+Dialogue: 1,0:00:28.51,0:00:29.07,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs85}because, you know,
+Dialogue: 2,0:00:28.51,0:00:29.07,G,,0,0,0,,{\an2\pos(540,1320)\fs85}because, you know,
+Dialogue: 1,0:00:29.07,0:00:30.39,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}people call India
+Dialogue: 2,0:00:29.07,0:00:30.39,G,,0,0,0,,{\an2\pos(540,1320)\fs88}people call India
+Dialogue: 1,0:00:30.39,0:00:31.57,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}like 'Mamma India.'
+Dialogue: 2,0:00:30.39,0:00:31.57,G,,0,0,0,,{\an2\pos(540,1320)\fs88}like 'Mamma India.'
+Dialogue: 1,0:00:31.96,0:00:32.90,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}And I really
+Dialogue: 2,0:00:31.96,0:00:32.90,G,,0,0,0,,{\an2\pos(540,1320)\fs88}And I really
+Dialogue: 1,0:00:32.90,0:00:34.18,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs84}figured out how to...
+Dialogue: 2,0:00:32.90,0:00:34.18,G,,0,0,0,,{\an2\pos(540,1320)\fs84}figured out how to...
+Dialogue: 1,0:00:34.18,0:00:34.52,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}I feel
+Dialogue: 2,0:00:34.18,0:00:34.52,G,,0,0,0,,{\an2\pos(540,1320)\fs88}I feel
+Dialogue: 1,0:00:34.52,0:00:35.76,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}really connected,
+Dialogue: 2,0:00:34.52,0:00:35.76,G,,0,0,0,,{\an2\pos(540,1320)\fs88}really connected,
+Dialogue: 1,0:00:35.76,0:00:37.00,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}and I figured out
+Dialogue: 2,0:00:35.76,0:00:37.00,G,,0,0,0,,{\an2\pos(540,1320)\fs88}and I figured out
+Dialogue: 1,0:00:37.00,0:00:39.66,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}how to, to be
+Dialogue: 2,0:00:37.00,0:00:39.66,G,,0,0,0,,{\an2\pos(540,1320)\fs88}how to, to be
+Dialogue: 1,0:00:39.66,0:00:40.79,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}open to receive.
+Dialogue: 2,0:00:39.66,0:00:40.79,G,,0,0,0,,{\an2\pos(540,1320)\fs88}open to receive.
+Dialogue: 1,0:00:40.79,0:00:42.35,SH,,0,0,0,,{\an2\pos(543,1085)\blur5\fs88}Do you lose\Na part of yourself
+Dialogue: 2,0:00:40.79,0:00:42.35,A,,0,0,0,,{\an2\pos(540,1080)\fs88}Do you lose\Na part of yourself
+Dialogue: 1,0:00:42.35,0:00:43.25,SH,,0,0,0,,{\an2\pos(543,1085)\blur5\fs88}along this change?
+Dialogue: 2,0:00:42.35,0:00:43.25,A,,0,0,0,,{\an2\pos(540,1080)\fs88}along this change?
+Dialogue: 1,0:00:43.25,0:00:43.63,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}No.
+Dialogue: 2,0:00:43.25,0:00:43.63,G,,0,0,0,,{\an2\pos(540,1320)\fs88}No.
+Dialogue: 1,0:00:43.63,0:00:45.27,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}I just, like,
+Dialogue: 2,0:00:43.63,0:00:45.27,G,,0,0,0,,{\an2\pos(540,1320)\fs88}I just, like,
+Dialogue: 1,0:00:45.27,0:00:47.49,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}put the sand away
+Dialogue: 2,0:00:45.27,0:00:47.49,G,,0,0,0,,{\an2\pos(540,1320)\fs88}put the sand away
+Dialogue: 1,0:00:47.49,0:00:47.88,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}on something
+Dialogue: 2,0:00:47.49,0:00:47.88,G,,0,0,0,,{\an2\pos(540,1320)\fs88}on something
+Dialogue: 1,0:00:47.88,0:00:48.50,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}that was hidden,
+Dialogue: 2,0:00:47.88,0:00:48.50,G,,0,0,0,,{\an2\pos(540,1320)\fs88}that was hidden,
+Dialogue: 1,0:00:48.50,0:00:49.01,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}you know?
+Dialogue: 2,0:00:48.50,0:00:49.01,G,,0,0,0,,{\an2\pos(540,1320)\fs88}you know?
+Dialogue: 1,0:00:49.01,0:00:50.34,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs87}I didn't lose myself.
+Dialogue: 2,0:00:49.01,0:00:50.34,G,,0,0,0,,{\an2\pos(540,1320)\fs87}I didn't lose myself.
+Dialogue: 1,0:00:50.34,0:00:52.32,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}I just figured out
+Dialogue: 2,0:00:50.34,0:00:52.32,G,,0,0,0,,{\an2\pos(540,1320)\fs88}I just figured out
+Dialogue: 1,0:00:52.32,0:00:52.88,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}another part
+Dialogue: 2,0:00:52.32,0:00:52.88,G,,0,0,0,,{\an2\pos(540,1320)\fs88}another part
+Dialogue: 1,0:00:52.88,0:00:53.94,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}of myself.
+Dialogue: 2,0:00:52.88,0:00:53.94,G,,0,0,0,,{\an2\pos(540,1320)\fs88}of myself.
+Dialogue: 3,0:00:00.00,0:00:55.39,SH,,0,0,0,,{\an7\pos(62,232)\fs46\fsp3\blur4}THE\NCONNECTION\NLAB
+Dialogue: 4,0:00:00.00,0:00:55.39,WM,,0,0,0,,{\an7\pos(60,230)}THE\NCONNECTION\NLAB
+Dialogue: 5,0:00:03.85,0:00:07.35,BOX,,0,0,0,,{\an7\pos(0,0)\p1\1c&HFFFFFF&\1a&H08&\fad(150,150)\shad0\4a&HFF&}m 206 960 l 874 960 b 910 960 910 960 910 996 l 910 1074 b 910 1110 910 1110 874 1110 l 326 1110 l 260 1144 l 270 1110 l 206 1110 b 170 1110 170 1110 170 1074 l 170 996 b 170 960 170 960 206 960{\p0}
+Dialogue: 6,0:00:03.85,0:00:07.35,BUB,,0,0,0,,{\an5\pos(540,1035)\fad(150,150)}This question came from\Nour card game.

@@ -1,0 +1,1 @@
+{"take": "1935", "camb": "1353", "out": "out5/positive-belief-that-changed-your-life_take3_short_v5.mp4", "question": "What's a positive belief that changed your life?", "keep": [[10.0, 32.7], [33.3, 50.3], [78.3, 100.7], [122.6, 128.9]], "highlight": ["attractive", "belief", "beliefs", "self-fulfilling.", "confident"], "fix": {"disbelief": "this belief"}, "kelvin": [6.25, 8.8]}

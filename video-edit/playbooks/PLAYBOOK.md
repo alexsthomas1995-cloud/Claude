@@ -1,0 +1,123 @@
+# The Connection Lab: Street Interview Playbook
+
+Simplified draft (17 Nov 2026). This is a working rulebook, not a research paper. Evidence lives in `research.md`. Tool commands live in the appendix.
+
+One editor at a time. No parallel editors and no rush batches. Quality comes first: fewer than 5 mains a day is fine. QA approves every cut and every booking before it goes out.
+
+---
+
+## A. Automatic fails
+
+These fail QA. Fix them before handover.
+
+**Cuts**
+
+- Every cut lands in a pause. The out-point is at least 150 ms after the last sound on the voice track — fricative tails (/s/, /f/) and exhales count, not just the vowel. The in-point is before the next word starts.
+- Check the waveform and word times at every cut before rendering, and again after 24 fps frame snapping. If snapping moved a cut into a word, move it to the next silent frame.
+- Never patch a clipped word with audio only. Move the cut.
+- Never use a gain dip to hide a clipped word, syllable, laugh or other sound at a segment edge. Move the edge: either out before the sound, with a 150 ms tail from the previous last sound, or out after the whole sound, and caption it if it is a word. Dips are only for clicks or non-speech bumps fully inside kept pauses.
+- Scan the dialog stem for pause clicks, not only the music mix.
+
+**Hook and meaning**
+
+- No filler (um, uh, like, so, you know, I mean, false starts) in the first ~3 seconds. The hook opens on the guest's actual point.
+- Close dead air so the question lands within about 2 seconds.
+- Never change the guest's meaning, and never splice words from different sentences into a new one. Never cut "don't", "not" or "never".
+
+**Captions**
+
+- Check every caption word against the audio. Words are verbatim, including swearing and broken English. Never caption Alex's paraphrase of a guest line.
+- Unclear words: go by the acoustics first, then CTC on the raw and on DF3, plus one Whisper model. If the evidence is split and both readings are harmless, use the best-supported one. If a wrong word would change the meaning, cut the line. Hook and question lines can't be cut, so caption the best-supported reading. SIM and QA settle these from the evidence. Do not send ear checks to Alex.
+
+---
+
+## B. Story
+
+**Emotion (Alex, 17 Nov).** Keep strong emotion that fits the story. Not every small emotion, but a strong one that serves the storyline always stays in:
+- **Hook:** if the guest has a strong emotional reaction to the question (a laugh, a sigh, a pause, tears, a look, a "wow"), it goes right after the question. The 3-second rule only bans filler words, not a real reaction.
+- **Body:** keep strong moments that fit the story: a voice crack, tears, a laugh, the pause before a hard answer, and Alex's reaction to a strong answer. Don't trim them as dead air.
+- Never drop a strong emotional line just because there's no clean pause. Find another edge or keep the whole run.
+- Let the payoff breathe: hold about 1 second on their face after the last line.
+- In edit_notes, list the strong emotional moments kept or cut, with reasons.
+
+- Read the whole transcript first. Map the setup, low point, turn and payoff. Keep every beat the guest said, plus the bridges between them, so no jump lacks setup. A stranger has to be able to follow it: no "he" or "that" pointing at something that was cut.
+- Hook order: Alex's full question, then the guest's emotional reaction if there is one (a blank thinking pause is not a reaction — trim it), then straight into the answer on real words. The first frame is a face. Cut leading setups, the guest repeating the question back, and weak scene-setting openers.
+- **Restated question (Alex, 29 Nov).** Cut the guest restating the question as the start of their answer ("The hardest thing I overcame was…", "What changed me was…"), along with any filler around it. Start on the content ("Something that happened to my family…"). Keep the restatement only if there's real emotion in it (a voice crack, a laugh, a heavy pause). This applies to the bare echo ("Overcome?") and to the full-sentence restatement. A caption must not open on a restated question.
+- Natural opening is the default. Pull a later line to the front only if it (1) hits hard, (2) answers the question on its own, and (3) the story still flows. Any kind of line can qualify. `edit_notes` must say "natural opening" or "pulled hook" with a one-line reason. A pulled line may come from a follow-up answer if it still answers the main question without changing the meaning. A pulled line may replay in its natural place.
+- End on the payoff (where they landed or what changed), never the low point. Cut everything after that last payoff line. Don't move a line to the end to make this work.
+- **Hold the payoff until the end (Alex, 29 Nov).** If the guest gives away the outcome early ("but thankfully he was found"), cut that early reveal so the tension holds through the story, and let the payoff land only at the end, where they said it in context. After the payoff lands, cut repeat confirmations (Alex asking again "so he's fine?", or the guest restating it). End on the first clear payoff line plus about a 1 s hold.
+- Length follows the story. Trim only filler, lectures and repeats, never a beat. Over 60 seconds is fine.
+- Keep Alex's short follow-ups that cause a turn. Cut his long setups, not those short questions. Stay true to what they meant, and keep broken English as spoken. Confessions, tears or surprising admissions can stay even off-thread, if a stranger can still follow.
+
+Guidance, not auto-fails: the turn often lands around 25–50% of the runtime; about 2–4 cuts per 10 seconds is typical, but don't chop a strong flowing moment just to make it feel faster.
+
+---
+
+## C. Look and sound
+
+**Colour.** Check `ColorGammaSxS` on the source, not the filename or stream tags (Osmo Pocket `bt709` tags can be wrong). DJI D-Log gets only the `P4P_DLog_709_V2.cube` LUT — no creative grade, curves or `grade_override`. Rec.709 passes through, no LUT and no grade. iPhone HLG gets a hable tonemap to BT.709 only, with no grade.
+
+**Captions (17 Oct style).** Captions are horizontally centred on the frame (x = 540 on 1080), not on the safe zone. If a phrase is too wide to sit centred inside the safe zone, split it into shorter whole phrases. One bold sans for everyone: Arimo Bold, about 85–90 px on a 1080-wide frame, sentence case. No outline, no box, only a faint soft shadow. No keyword highlights, emoji or karaoke. Alex is yellow `#FAFA3A`, from frame 0. The guest is white `#FFFFFF`, lower in the frame. Captions may overlap the card but never a face. Use 2–5 words on one line, as whole phrases, one caption at a time, cutting on and off with the jump cuts. A line must not span a cut. Short questions (about 8 words or fewer) go on one screen, on up to two lines, held until Alex finishes. Only really long questions (about 9+ words) split into two consecutive screens at full size, at a natural phrase break, each timed to his words.
+
+**Overlays (current practice).** The "THE CONNECTION LAB" wordmark sits top-left for the whole video. The card-game CTA bubble ("This question came from our card game.") comes in at about 7 s and stays fully readable for 3.2 s. It must not cover the card. The yellow pointer line and dot show only when a card is in shot. No location tag overlay. Summit posts get the caption line "📍 We Are Creation Summit" just before the hashtags, and the Summit collaborators. Zoom stays at 1.0x during the CTA bubble. Everything stays in the safe zone (see the appendix). No other stickers, emoji or watermarks.
+
+**Audio.** Clean the guest voice. Leave Alex's questions as raw audio, with only a gentle high-pass and level (about 1.5 dB under the guest). The current working chain is DeepFilterNet3, or an ElevenLabs isolator blended 80/20 with raw; use a gentle high-pass around 90 Hz, and no 3 kHz boost. If a cleaned segment still sounds bad, use raw for that span. Soften a loud or static-y interviewer question. Music is optional and must fit the mood. If used, it should stay clearly audible under the dialogue, duck under speech, and run to the end. Don't repeat the same bed within 14 days — check by md5 or xcorr against posted and scheduled posts, not the log. The reuse scan must cover posted and scheduled Metricool media (the actual audio in those posts), not only local recut packages or the booking log. A package-only scan is not enough. Master at −14 LUFS integrated, true peak ≤ −1.5 dBTP, with linmaster.
+
+**Room-tone fills.** A fill needs a donor of at least 150 ms, or phase-randomised noise taken from the profile. Do not loop a short (~50 ms) donor.
+
+Guidance, not auto-fails: punch-ins only on real reactions; a slow zoom toward a realisation or the final line; don't park a punch next to a slow zoom.
+
+---
+
+## D. Posting and spacing
+
+- **Mains:** at most 5 a day, counting carousels and Facebook-only posts, at least 2 hours apart. Each main goes to Instagram, TikTok, YouTube Shorts and Facebook in the same Metricool post, with collaborator `@thisisalext`. At most 3 collaborators. Summit posts also add `@wearecreationsummit` and `@iamcreationretreat`, plus the guest only if their handle is confirmed. None of those collaborators go on YouTube.
+- **Trials:** normally up to 5 a day (once in a while more is OK, but that is not a new target). Instagram-only, no collaborator, no Facebook.
+- **Spacing:** the same source at least 48 hours apart. A trial of the same clip sits at least 48 hours after its main; hook-test pairs are exempt and post the same day, a few hours apart. The same guest at least 3 days apart. The same music bed at least 14 days apart. The 14-day bed check is against posted and scheduled Metricool media as well as our packages, not the log alone.
+- **Timing:** no fixed timetable. Any slot that fits the spacing rules above is fine.
+- **Before picking a clip:** check the batch LEDGER, check Metricool for both scheduled and published posts, and skip anything already in the Drive "Scheduled" folder. After booking, add it to the LEDGER. Put the expected score in the Content Tracker before the post goes out. When the footage is from a freelancer, fill the freelancer columns.
+- **Skipping:** crude language, swearing or a repeat guest is never on its own a reason to skip. Automatic skips: do-not-post guests, and guests who refuse on camera. If unsure, ask Alex.
+- **Post copy:** line 1 is the exact question; an optional line 2 can be a number or quote that isn't the final line; line 3 is a genuine send prompt. Use 3–5 relevant hashtags. The YouTube title is a short first-person quote or premise from the guest — not the question, and not the final line. Put the question in the description. No promo or "full video on my page" lines in the title or in the video.
+
+---
+
+## E. Trial Reel plan
+
+1. Normally up to 5 trials a day; an occasional extra is fine, not a new target. Mains stay capped at 5, including carousels.
+2. A second-chance trial 2–3 days after a clip posts may make one real tweak (a different hook, tighter cut, slight zoom, small speed change, or different music or text). No mirroring. Keep the meaning, intelligibility and caption timing.
+3. Clips over 10k views get new trial cuts with different openings.
+4. Finish the natural-vs-pulled hook tests (12 pairs) with the existing setup unchanged.
+5. Strong clips can be reposted as mains at 90 and 180 days; check dates and prior scheduling so nothing is duplicated. QA checks every cut. If a trial clearly beats its main or reaches about 10k views, it can be reused as a main or on TikTok after QA, within the main cap. Send Performance Analyst the new or changed trial IDs and times; they read trials at 72 hours.
+
+---
+
+## QA
+
+**Two tiers.** A fail is anything in section A, the wrong colour pipeline, loudness or true peak out of range, an audible click, a broken story (a missing beat, an ending on the low point, or a cut a stranger can't follow), or a spacing break (source, guest, bed, platforms or collaborator). Everything else is a non-blocking note.
+
+**Targeted re-cuts.** Caption-only or dip-only re-cuts get a targeted check: srt diff, audio null or md5, and frame count.
+
+**Booking check.** The Metricool CDN md5 matches the phone file; the networks and collaborator are right; quotes and titles appear in the srt; spacing holds; and the old draft media is gone.
+
+**Package.** Send QA the files, short `edit_notes` (hook type plus reason, the four beats with output times, a cut list, unclear words and rulings) and the self-check results.
+
+**Clicks.** Compare the high-frequency peak to the local median. Fail at about −27 dBFS or louder in a pause.
+
+---
+
+## Appendix: tools and SOP
+
+- **Machine load.** One heavy job (render or face-track) at a time. Clear scratch after each clip. Keep the disk under about 80%. Never skip a check because the disk is full; free space and run it.
+- **Before rendering.** Inspect actual source frames and colour metadata, not filenames. For a new or changed batch config, preview one clip before rendering the rest.
+- **Render and master** with the standard tools (`render_fc`, frametrim v2, pts-aware framecheck, linmaster). Never remux with `-shortest`.
+- **Click scans.** Run pausescan, alexscan and clickscan on the dialog stem, and clickshape any remaining pause hits. Flags and exact thresholds live with the tools.
+- **Dialogue and music tool details** (API calls, cfg keys, credit tracking, trimming a quiet music intro) live with the audio scripts, not here.
+- **Safe zone** for overlays and captions is about x 60–900, y 220–1450 on a 1080×1920 frame. Zoom maths and caption pixel sampling live with the overlay tools.
+- **Post metrics.** Pulling Metricool performance numbers after a post is Performance Analyst's job.
+
+## Usage-saving rules (Alex via Optimus, 2026-11-18)
+- Fine audio-level metrics (LU under the guest, as-heard SNR vs floor+bed, join floors, per-band tails) pass within ~1 dB of target. Never rebuild over fractions of a dB.
+- Hard rules are unchanged: no cut-off words (OUT in a pause >=150 ms after the last word), no filler in the first 3 s, captions word-for-word against the audio, strong emotional beats kept.
+- Self-QA the hard rules before hand-off and fix everything in one pass, so QA is a single final check.
+- If a clip fails QA twice, stop and flag it for Alex; no third loop.
+- Run the 14-day bed scan once per session, not once per clip.

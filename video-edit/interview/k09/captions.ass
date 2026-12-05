@@ -1,0 +1,131 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: G,Arimo,88,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,2,60,180,0,1
+Style: A,Arimo,88,&H003AFAFA,&H003AFAFA,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,2,60,180,0,1
+Style: SH,Arimo,88,&H48000000,&H70000000,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,2,60,180,0,1
+Style: WM,Arimo,46,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,3,0,1,0,0,7,0,0,0,1
+Style: BUB,Arimo,46,&H00202020,&H00202020,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1
+Style: BOX,Arimo,20,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:02.25,SH,,0,0,0,,{\an2\pos(543,1085)\blur5\fs88}What is masculine,\Nwhat is masculine,
+Dialogue: 2,0:00:00.00,0:00:02.25,A,,0,0,0,,{\an2\pos(540,1080)\fs88}What is masculine,\Nwhat is masculine,
+Dialogue: 1,0:00:02.25,0:00:04.09,SH,,0,0,0,,{\an2\pos(543,1085)\blur5\fs82}masculinity for you?
+Dialogue: 2,0:00:02.25,0:00:04.09,A,,0,0,0,,{\an2\pos(540,1080)\fs82}masculinity for you?
+Dialogue: 1,0:00:04.09,0:00:05.02,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}I would say
+Dialogue: 2,0:00:04.09,0:00:05.02,G,,0,0,0,,{\an2\pos(540,1320)\fs88}I would say
+Dialogue: 1,0:00:05.02,0:00:06.07,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}masculinity would
+Dialogue: 2,0:00:05.02,0:00:06.07,G,,0,0,0,,{\an2\pos(540,1320)\fs88}masculinity would
+Dialogue: 1,0:00:06.07,0:00:07.01,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}probably be
+Dialogue: 2,0:00:06.07,0:00:07.01,G,,0,0,0,,{\an2\pos(540,1320)\fs88}probably be
+Dialogue: 1,0:00:07.01,0:00:09.60,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}a man that allows
+Dialogue: 2,0:00:07.01,0:00:09.60,G,,0,0,0,,{\an2\pos(540,1320)\fs88}a man that allows
+Dialogue: 1,0:00:09.60,0:00:10.93,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}his partner
+Dialogue: 2,0:00:09.60,0:00:10.93,G,,0,0,0,,{\an2\pos(540,1320)\fs88}his partner
+Dialogue: 1,0:00:10.93,0:00:12.45,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}to, I guess,
+Dialogue: 2,0:00:10.93,0:00:12.45,G,,0,0,0,,{\an2\pos(540,1320)\fs88}to, I guess,
+Dialogue: 1,0:00:12.45,0:00:13.26,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}to be vulnerable,
+Dialogue: 2,0:00:12.45,0:00:13.26,G,,0,0,0,,{\an2\pos(540,1320)\fs88}to be vulnerable,
+Dialogue: 1,0:00:13.26,0:00:14.85,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}but also to be
+Dialogue: 2,0:00:13.26,0:00:14.85,G,,0,0,0,,{\an2\pos(540,1320)\fs88}but also to be
+Dialogue: 1,0:00:14.85,0:00:15.61,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}to be a woman,
+Dialogue: 2,0:00:14.85,0:00:15.61,G,,0,0,0,,{\an2\pos(540,1320)\fs88}to be a woman,
+Dialogue: 1,0:00:15.61,0:00:16.22,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}to do
+Dialogue: 2,0:00:15.61,0:00:16.22,G,,0,0,0,,{\an2\pos(540,1320)\fs88}to do
+Dialogue: 1,0:00:16.22,0:00:17.17,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}woman things
+Dialogue: 2,0:00:16.22,0:00:17.17,G,,0,0,0,,{\an2\pos(540,1320)\fs88}woman things
+Dialogue: 1,0:00:17.17,0:00:18.97,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}and to be able
+Dialogue: 2,0:00:17.17,0:00:18.97,G,,0,0,0,,{\an2\pos(540,1320)\fs88}and to be able
+Dialogue: 1,0:00:18.97,0:00:20.12,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}to rely on him,
+Dialogue: 2,0:00:18.97,0:00:20.12,G,,0,0,0,,{\an2\pos(540,1320)\fs88}to rely on him,
+Dialogue: 1,0:00:20.12,0:00:20.90,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}like, to be like,
+Dialogue: 2,0:00:20.12,0:00:20.90,G,,0,0,0,,{\an2\pos(540,1320)\fs88}like, to be like,
+Dialogue: 1,0:00:20.90,0:00:21.69,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}he's the guy,
+Dialogue: 2,0:00:20.90,0:00:21.69,G,,0,0,0,,{\an2\pos(540,1320)\fs88}he's the guy,
+Dialogue: 1,0:00:21.69,0:00:22.46,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}like, he's strong,
+Dialogue: 2,0:00:21.69,0:00:22.46,G,,0,0,0,,{\an2\pos(540,1320)\fs88}like, he's strong,
+Dialogue: 1,0:00:22.46,0:00:23.68,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs82}he'll take care of me,
+Dialogue: 2,0:00:22.46,0:00:23.68,G,,0,0,0,,{\an2\pos(540,1320)\fs82}he'll take care of me,
+Dialogue: 1,0:00:23.68,0:00:24.90,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}he's a provider.
+Dialogue: 2,0:00:23.68,0:00:24.90,G,,0,0,0,,{\an2\pos(540,1320)\fs88}he's a provider.
+Dialogue: 1,0:00:24.90,0:00:25.82,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}Yeah, I can just
+Dialogue: 2,0:00:24.90,0:00:25.82,G,,0,0,0,,{\an2\pos(540,1320)\fs88}Yeah, I can just
+Dialogue: 1,0:00:25.82,0:00:26.47,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}look at men,
+Dialogue: 2,0:00:25.82,0:00:26.47,G,,0,0,0,,{\an2\pos(540,1320)\fs88}look at men,
+Dialogue: 1,0:00:26.47,0:00:27.18,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}I'm like, 'Oh no,
+Dialogue: 2,0:00:26.47,0:00:27.18,G,,0,0,0,,{\an2\pos(540,1320)\fs88}I'm like, 'Oh no,
+Dialogue: 1,0:00:27.18,0:00:27.76,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs87}I think I would have
+Dialogue: 2,0:00:27.18,0:00:27.76,G,,0,0,0,,{\an2\pos(540,1320)\fs87}I think I would have
+Dialogue: 1,0:00:27.76,0:00:29.05,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs86}to take care of you.'
+Dialogue: 2,0:00:27.76,0:00:29.05,G,,0,0,0,,{\an2\pos(540,1320)\fs86}to take care of you.'
+Dialogue: 1,0:00:29.05,0:00:29.68,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}And those ones,
+Dialogue: 2,0:00:29.05,0:00:29.68,G,,0,0,0,,{\an2\pos(540,1320)\fs88}And those ones,
+Dialogue: 1,0:00:29.68,0:00:30.09,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}you like,
+Dialogue: 2,0:00:29.68,0:00:30.09,G,,0,0,0,,{\an2\pos(540,1320)\fs88}you like,
+Dialogue: 1,0:00:30.09,0:00:31.24,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs84}'That's a good man.'
+Dialogue: 2,0:00:30.09,0:00:31.24,G,,0,0,0,,{\an2\pos(540,1320)\fs84}'That's a good man.'
+Dialogue: 1,0:00:31.24,0:00:33.66,SH,,0,0,0,,{\an2\pos(543,1085)\blur5\fs77}So do you think\Nmen should do more?
+Dialogue: 2,0:00:31.24,0:00:33.66,A,,0,0,0,,{\an2\pos(540,1080)\fs77}So do you think\Nmen should do more?
+Dialogue: 1,0:00:33.66,0:00:34.82,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}Yes, yes.
+Dialogue: 2,0:00:33.66,0:00:34.82,G,,0,0,0,,{\an2\pos(540,1320)\fs88}Yes, yes.
+Dialogue: 1,0:00:34.82,0:00:35.88,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}I think, like,
+Dialogue: 2,0:00:34.82,0:00:35.88,G,,0,0,0,,{\an2\pos(540,1320)\fs88}I think, like,
+Dialogue: 1,0:00:35.88,0:00:36.51,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}for sure
+Dialogue: 2,0:00:35.88,0:00:36.51,G,,0,0,0,,{\an2\pos(540,1320)\fs88}for sure
+Dialogue: 1,0:00:36.51,0:00:37.27,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}they can both
+Dialogue: 2,0:00:36.51,0:00:37.27,G,,0,0,0,,{\an2\pos(540,1320)\fs88}they can both
+Dialogue: 1,0:00:37.27,0:00:39.03,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs81}do each other's jobs,
+Dialogue: 2,0:00:37.27,0:00:39.03,G,,0,0,0,,{\an2\pos(540,1320)\fs81}do each other's jobs,
+Dialogue: 1,0:00:39.03,0:00:40.87,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}like, for sure.
+Dialogue: 2,0:00:39.03,0:00:40.87,G,,0,0,0,,{\an2\pos(540,1320)\fs88}like, for sure.
+Dialogue: 1,0:00:40.87,0:00:42.72,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs84}I like the old school,
+Dialogue: 2,0:00:40.87,0:00:42.72,G,,0,0,0,,{\an2\pos(540,1320)\fs84}I like the old school,
+Dialogue: 1,0:00:42.72,0:00:43.65,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}that the dad
+Dialogue: 2,0:00:42.72,0:00:43.65,G,,0,0,0,,{\an2\pos(540,1320)\fs88}that the dad
+Dialogue: 1,0:00:43.65,0:00:44.69,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}or the partner
+Dialogue: 2,0:00:43.65,0:00:44.69,G,,0,0,0,,{\an2\pos(540,1320)\fs88}or the partner
+Dialogue: 1,0:00:44.69,0:00:45.15,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}or the husband
+Dialogue: 2,0:00:44.69,0:00:45.15,G,,0,0,0,,{\an2\pos(540,1320)\fs88}or the husband
+Dialogue: 1,0:00:45.15,0:00:45.73,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}or the boyfriend
+Dialogue: 2,0:00:45.15,0:00:45.73,G,,0,0,0,,{\an2\pos(540,1320)\fs88}or the boyfriend
+Dialogue: 1,0:00:45.73,0:00:46.83,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}is the breadwinner,
+Dialogue: 2,0:00:45.73,0:00:46.83,G,,0,0,0,,{\an2\pos(540,1320)\fs88}is the breadwinner,
+Dialogue: 1,0:00:46.83,0:00:47.15,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}and yes,
+Dialogue: 2,0:00:46.83,0:00:47.15,G,,0,0,0,,{\an2\pos(540,1320)\fs88}and yes,
+Dialogue: 1,0:00:47.15,0:00:48.88,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs80}he can do whichever.
+Dialogue: 2,0:00:47.15,0:00:48.88,G,,0,0,0,,{\an2\pos(540,1320)\fs80}he can do whichever.
+Dialogue: 1,0:00:48.88,0:00:49.95,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}I never want to feel
+Dialogue: 2,0:00:48.88,0:00:49.95,G,,0,0,0,,{\an2\pos(540,1320)\fs88}I never want to feel
+Dialogue: 1,0:00:49.95,0:00:51.53,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}like I have to be
+Dialogue: 2,0:00:49.95,0:00:51.53,G,,0,0,0,,{\an2\pos(540,1320)\fs88}like I have to be
+Dialogue: 1,0:00:51.53,0:00:53.55,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs74}the main one providing
+Dialogue: 2,0:00:51.53,0:00:53.55,G,,0,0,0,,{\an2\pos(540,1320)\fs74}the main one providing
+Dialogue: 1,0:00:53.55,0:00:55.91,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}and doing that.
+Dialogue: 2,0:00:53.55,0:00:55.91,G,,0,0,0,,{\an2\pos(540,1320)\fs88}and doing that.
+Dialogue: 1,0:00:55.91,0:00:56.41,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}I want to feel
+Dialogue: 2,0:00:55.91,0:00:56.41,G,,0,0,0,,{\an2\pos(540,1320)\fs88}I want to feel
+Dialogue: 1,0:00:56.41,0:00:57.69,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}like he's
+Dialogue: 2,0:00:56.41,0:00:57.69,G,,0,0,0,,{\an2\pos(540,1320)\fs88}like he's
+Dialogue: 1,0:00:57.69,0:00:58.93,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}that kind of one.
+Dialogue: 2,0:00:57.69,0:00:58.93,G,,0,0,0,,{\an2\pos(540,1320)\fs88}that kind of one.
+Dialogue: 1,0:00:58.93,0:00:59.42,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}So that's
+Dialogue: 2,0:00:58.93,0:00:59.42,G,,0,0,0,,{\an2\pos(540,1320)\fs88}So that's
+Dialogue: 1,0:00:59.42,0:01:00.52,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}the masculine idea
+Dialogue: 2,0:00:59.42,0:01:00.52,G,,0,0,0,,{\an2\pos(540,1320)\fs88}the masculine idea
+Dialogue: 1,0:01:00.52,0:01:01.28,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}I would say
+Dialogue: 2,0:01:00.52,0:01:01.28,G,,0,0,0,,{\an2\pos(540,1320)\fs88}I would say
+Dialogue: 1,0:01:01.28,0:01:02.53,SH,,0,0,0,,{\an2\pos(543,1325)\blur5\fs88}I'm talking about.
+Dialogue: 2,0:01:01.28,0:01:02.53,G,,0,0,0,,{\an2\pos(540,1320)\fs88}I'm talking about.
+Dialogue: 3,0:00:00.00,0:01:03.98,SH,,0,0,0,,{\an7\pos(62,232)\fs46\fsp3\blur4}THE\NCONNECTION\NLAB
+Dialogue: 4,0:00:00.00,0:01:03.98,WM,,0,0,0,,{\an7\pos(60,230)}THE\NCONNECTION\NLAB
+Dialogue: 5,0:00:06.85,0:00:10.50,BOX,,0,0,0,,{\an7\pos(0,0)\p1\1c&HFFFFFF&\1a&H08&\fad(150,150)\shad0\4a&HFF&}m 206 960 l 874 960 b 910 960 910 960 910 996 l 910 1074 b 910 1110 910 1110 874 1110 l 326 1110 l 260 1144 l 270 1110 l 206 1110 b 170 1110 170 1110 170 1074 l 170 996 b 170 960 170 960 206 960{\p0}
+Dialogue: 6,0:00:06.85,0:00:10.50,BUB,,0,0,0,,{\an5\pos(540,1035)\fad(150,150)}This question came from\Nour card game.
