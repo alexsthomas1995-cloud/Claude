@@ -31,4 +31,12 @@ Short trial versions exist for 1934/1935/1937 (`cfg19XXs.json`) — redo those t
 After render: send to Alex, update review page videos, update Talking Head tab rows 12–20 (I:L), report to the other session that asked for the 10-23 trials.
 
 ## Podcast
-"Alex podcast 1.mp4" 16:9 cut done (`podcast/`), chapters in `podcast/chapters.txt`. 1080p master never delivered (too big for chat/Drive upload).
+"Alex podcast 1.mp4" 16:9 cut done (`podcast/build.py`, `edl.json`), chapters in `podcast/chapters.txt`.
+v1 audio was never mastered. v2 audio fix (Alex approved the 2-min test): `podcast/fix/full.sh` — skips the first 1.12 s (keyboard clacking
+before speech), adeclick → DeepFilterNet3 in 60 s chunks (`podcast/fix/df_chunk.py`, avoids OOM; needs a venv with deepfilternet) blended 85/15
+with dry → EQ/compress → loudnorm −16 LUFS / −1.5 dBTP. Rebuild v1 cut with build.py first, then run full.sh (fix paths).
+
+## Drive upload (new)
+`RCLONE_DRIVE_TOKEN` env var (drive.file scope, Alex's account) is on the environment. Install rclone, then e.g.
+`rclone copy FILE ":drive:Claude edits" --drive-scope drive.file --drive-token "$RCLONE_DRIVE_TOKEN"`. drive.file only sees folders rclone created.
+Upload: podcast v2 1080p master, all talking-head redos, interview v2 cuts. Report links to Alex.
