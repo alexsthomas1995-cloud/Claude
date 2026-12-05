@@ -1,6 +1,9 @@
 import sys, torch, soundfile as sf, numpy as np
 from df.enhance import init_df, enhance
-model, state, _ = init_df()
+from safetensors.torch import load_file
+model, state, _ = init_df('/tmp/claude-0/s/721306574645/scratchpad/dfmodel', log_level='ERROR')
+r = model.load_state_dict(load_file('/tmp/claude-0/s/721306574645/scratchpad/dfmodel/model.safetensors'), strict=True); model.eval()
+print('weights', r, flush=True)
 x, sr = sf.read(sys.argv[1], dtype="float32"); assert sr==state.sr()
 C=60*sr; O=sr  # 60 s chunks, 1 s overlap
 out=np.zeros(len(x),dtype=np.float32); w=np.zeros(len(x),dtype=np.float32)
