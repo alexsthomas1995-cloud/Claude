@@ -13,8 +13,13 @@ s0=int(min(30,len(am)/sr/2)*sr); w=a[s0:s0+20*sr].mean(1); bs=s0+int(lag*48)
 seg=bm[max(0,bs-2400):bs+20*sr+2400]; c=fftconvolve(seg,w[::-1],mode='valid')
 fine=np.argmax(np.abs(c))-2400; off=(lag*48+fine)/sr   # B_time = A_time + off
 print("sync offset camB-camA (s):",round(off,4))
-# speech audio = camA ch0 (lav), envelope for cut snapping
-x=a[:,0]; h=sr//100; n=len(x)//h; env=20*np.log10(np.sqrt((x[:n*h].reshape(n,h)**2).mean(1))+1e-9)
+# speech audio = the RØDE track only (cfg 'mic': A0/A1/B0/B1), envelope for cut snapping
+mic=cfg.get('mic','A0'); x=(a if mic[0]=='A' else b)[:,int(mic[1])].copy()
+if mic[0]=='B':   # move camB audio onto camA's timeline
+    sh=int(round(off*sr)); x=x[sh:] if sh>=0 else np.concatenate([np.zeros(-sh),x])
+    x=np.pad(x,(0,max(0,len(a)-len(x))))[:len(a)]
+print("mic",mic)
+h=sr//100; n=len(x)//h; env=20*np.log10(np.sqrt((x[:n*h].reshape(n,h)**2).mean(1))+1e-9)
 floor=np.percentile(env,10)
 W=[w for s in json.load(open(f"aud/w{T}.json")) for w in s['words']]
 def snap_out(t):   # first point >=150ms after sound ends, before next word
@@ -26,9 +31,15 @@ def snap_in(t):
     k=int(t*100)
     while k>0 and env[k-1]>floor+10 and k>int(t*100)-30: k-=1
     return max(0,k/100-0.08)
-keep=[(snap_in(s),snap_out(e)) for s,e in cfg['keep']]
+spk=np.percentile(env,95)-20   # real speech level (breath/room tone stays below)
+def onset(t):   # transcripts start words early: move a cut-in forward to where speech actually starts
+    k=int(t*100)
+    for j in range(k,k+150):
+        if j+3<len(env) and min(env[j:j+3])>spk: return max(t,j/100-0.05)
+    return t
+keep=[(onset(snap_in(s)),snap_out(e)) for s,e in cfg['keep']]
 KQ=cfg.get('kelvin')
-if KQ: keep=[(snap_in(KQ[0]),min(snap_out(KQ[1]),keep[0][0]-0.01) if keep[0][0]>KQ[1] else snap_out(KQ[1]))]+keep
+if KQ: keep=[(onset(snap_in(KQ[0])),min(snap_out(KQ[1]),keep[0][0]-0.01) if keep[0][0]>KQ[1] else snap_out(KQ[1]))]+keep
 FPS=25; keep=[(round(s*FPS)/FPS,round(e*FPS)/FPS) for s,e in keep]
 print("keep",keep)
 # audio: HPF, concat with fades, compress, normalise -14 LUFS
@@ -90,6 +101,8 @@ for s,e in keep: marks.append((s,e,acc)); acc+=e-s
 def o(t):
     for s,e,m in marks:
         if s<=t<e: return m+t-s
+    for s,e,m in marks:   # word stamped just before a cut-in that onset() moved forward: show it at the cut
+        if s-1.0<=t<s: return m
     return None
 fix=cfg.get('fix',{}); hl=set(cfg.get('highlight',[]))
 words=[]
@@ -117,10 +130,8 @@ for i,gp in enumerate(groups):
     en=min(en,st+2.5)
     txt=' '.join((r"{\c&HF7C34F&}"+x[2]+r"{\c&HFFFFFF&}") if x[2].strip('.,?!').lower() in hl else x[2] for x in gp)
     ev.append(f"Dialogue: 1,{ts(st)},{ts(en)},CAP,,0,0,0,,{{\\an5\\pos(540,1270)}}{txt}")
-q=cfg['question']; dur=acc
-lab_end=min(dur,(kq_end_out+2.0) if KQ else 4.0)
-ev.append(f"Dialogue: 2,{ts(0)},{ts(lab_end)},LBLK,,0,0,0,,{{\\an7\\pos(250,330)}}KELVIN:")
-ev.append(f"Dialogue: 2,{ts(0)},{ts(lab_end)},LBLQ,,0,0,0,,{{\\an7\\pos(232,370)}}{q}")
+# hook: Kelvin's question as a centred yellow caption while his voice plays (no label)
+if KQ: ev.append(f"Dialogue: 2,{ts(0)},{ts(kq_end_out)},HOOK,,0,0,0,,{{\\an5\\pos(540,1270)}}{cfg['question']}")
 hdr="""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
@@ -131,12 +142,24 @@ YCbCr Matrix: TV.709
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: CAP,Arimo,84,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,0,3,5,0,0,0,1
-Style: LBLK,Arimo,26,&H00FFFFFF,&H00FFFFFF,&H00000000,&HFF000000,0,0,0,0,100,100,2,0,3,10,0,7,0,0,0,1
-Style: LBLQ,Arimo,50,&H003AFAFA,&H00FFFFFF,&H00000000,&HFF000000,0,-1,0,0,100,100,0,0,3,14,0,7,0,0,0,1
+Style: HOOK,Arimo,76,&H0000E6FF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,0,3,5,90,90,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
 open(f"{D}/cap_{T}.ass","w").write(hdr+"\n".join(ev)+"\n")
-run(f"cd {D} && ffmpeg -v error -y -f concat -safe 0 -i list_{T}.txt -i m_{T}.wav -filter_complex \"[0:v]subtitles=cap_{T}.ass:fontsdir=/usr/share/fonts/truetype/croscore,format=yuv420p[v]\" -map \"[v]\" -map 1:a -c:v libx264 -preset slow -crf 19 -threads 4 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -c:a aac -b:a 256k -movflags +faststart -shortest_buf_duration 1 ../{OUT}")
+# b-roll: cfg 'broll' = [[source_time_of_word, file, dur], ...]; cover-cropped to 9:16, video only, captions stay on top
+br=[]; hook_end=(kq_end_out if KQ else 0)+1.0
+for st,fn,du in cfg.get('broll',[]):
+    t=o(st)
+    if t is None or t<hook_end: print("skip broll",fn,st); continue
+    du=min(du,acc-t-0.2); br.append((t,fn,du))
+inp="".join(f" -i ../broll/{fn}" for _,fn,_ in br); fc=""; last="0:v"
+for i,(t,fn,du) in enumerate(br):
+    fc+=(f"[{i+2}:v]trim=0:{du:.2f},setpts=PTS-STARTPTS,fps=25,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
+         f"fade=in:st=0:d=0.12,fade=out:st={du-0.12:.2f}:d=0.12,setpts=PTS+{t:.3f}/TB,format=yuv420p[b{i}];"
+         f"[{last}][b{i}]overlay=0:0:enable='between(t,{t:.3f},{t+du:.3f})':eof_action=pass[o{i}];"); last=f"o{i}"
+print("broll",[(round(t,1),fn,round(du,1)) for t,fn,du in br])
+import shutil; shutil.copy(f"{D}/m_{T}.wav",f"{OUT.rsplit('.',1)[0]}_voice.wav")   # voice stem for music remix
+run(f"cd {D} && ffmpeg -v error -y -f concat -safe 0 -i list_{T}.txt -i m_{T}.wav{inp} -filter_complex \"{fc}[{last}]subtitles=cap_{T}.ass:fontsdir=/usr/share/fonts/truetype/croscore,format=yuv420p[v]\" -map \"[v]\" -map 1:a -c:v libx264 -preset slow -crf 19 -threads 4 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -c:a aac -b:a 256k -movflags +faststart -shortest_buf_duration 1 ../{OUT}")
 print("DONE",OUT,"dur",round(acc,2),"shots",len(shots))
