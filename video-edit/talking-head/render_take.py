@@ -1,4 +1,4 @@
-import sys, json, re, subprocess, numpy as np, soundfile as sf
+import sys, os, json, re, subprocess, numpy as np, soundfile as sf
 from scipy.signal import fftconvolve, resample_poly, butter, sosfiltfilt
 cfg=json.load(open(sys.argv[1])); T=cfg['take']; D='v'; OUT=cfg['out']
 A=f"{D}/a{T}.MP4"; B=f"{D}/b{cfg['camb']}.MOV"
@@ -93,6 +93,10 @@ for i,(s,e,c) in enumerate(shots):
     cx,cy=(0.50,0.30) if c==0 else (0.47,0.28)
     crop=f"crop=iw/{z}:ih/{z}:max(0\\,min(iw-iw/{z}\\,iw*{cx}-iw/{z}/2)):max(0\\,min(ih-ih/{z}\\,ih*{cy}-ih/{z}*0.3))," if z>1 else ""
     vf=f"fps=25,{crop}scale=1080:1920:in_range=tv:in_color_matrix=bt709:flags=lanczos,format=gbrpf32le,lut3d={lut}:interp=tetrahedral,scale=out_range=tv:out_color_matrix=bt709,format=yuv420p"
+    shf=f"{D}/sh_{T}_{i:02d}.mp4"; key=f"{s:.3f} {e:.3f} {c} {z}"
+    if os.environ.get('REUSE') and os.path.exists(shf+'.key') and open(shf+'.key').read()==key:   # same shot already rendered
+        open(f"{D}/list_{T}.txt","a").write(f"file sh_{T}_{i:02d}.mp4\n"); continue
+    open(shf+'.key','w').write(key)
     run(f"ffmpeg -v error -y -ss {max(0,t0-1):.3f} -i {src} -ss {min(1,t0):.3f} -frames:v {nf} -an -vf \"{vf}\" -c:v libx264 -preset veryfast -crf 10 -threads 4 {D}/sh_{T}_{i:02d}.mp4")
     open(f"{D}/list_{T}.txt","a").write(f"file sh_{T}_{i:02d}.mp4\n")
 # captions (v4 style): 1-3 words, centred, keyword highlight; question label top-left
@@ -148,18 +152,27 @@ Style: HOOK,Arimo,76,&H0000E6FF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,10
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
 open(f"{D}/cap_{T}.ass","w").write(hdr+"\n".join(ev)+"\n")
-# b-roll: cfg 'broll' = [[source_time_of_word, file, dur], ...]; cover-cropped to 9:16, video only, captions stay on top
+# b-roll: cfg 'broll' = [[source_time_of_word, file, dur], ...]; cover-cropped to 9:16, video only, captions stay on top.
+# Hard cuts (no fades). Stock clips often open with stray frames of another shot, so skip the head
+# and pick a window with no scene cut inside it.
+def clip_start(path,du):
+    ln=float(subprocess.run(f"ffprobe -v error -show_entries format=duration -of csv=p=0 {path}",shell=True,capture_output=True,text=True).stdout)
+    r=subprocess.run(f"ffmpeg -hide_banner -i {path} -vf scale=320:-2,scdet=threshold=8 -an -f null - 2>&1",shell=True,capture_output=True,text=True).stdout
+    cuts=[float(x) for x in re.findall(r"lavfi\.scd\.time: ([0-9.]+)",r)]
+    for s in [0.6]+[c+0.2 for c in cuts]:
+        if s+du<=ln-0.2 and not any(s-0.1<c<s+du+0.1 for c in cuts): return round(s,2)
+    print("WARN no clean window",path,cuts); return 0.6
 br=[]; hook_end=(kq_end_out if KQ else 0)+1.0
 for st,fn,du in cfg.get('broll',[]):
     t=o(st)
     if t is None or t<hook_end: print("skip broll",fn,st); continue
-    du=min(du,acc-t-0.2); br.append((t,fn,du))
-inp="".join(f" -i ../broll/{fn}" for _,fn,_ in br); fc=""; last="0:v"
-for i,(t,fn,du) in enumerate(br):
-    fc+=(f"[{i+2}:v]trim=0:{du:.2f},setpts=PTS-STARTPTS,fps=25,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
-         f"fade=in:st=0:d=0.12,fade=out:st={du-0.12:.2f}:d=0.12,setpts=PTS+{t:.3f}/TB,format=yuv420p[b{i}];"
-         f"[{last}][b{i}]overlay=0:0:enable='between(t,{t:.3f},{t+du:.3f})':eof_action=pass[o{i}];"); last=f"o{i}"
-print("broll",[(round(t,1),fn,round(du,1)) for t,fn,du in br])
+    du=min(du,acc-t-0.2); br.append((t,fn,du,clip_start(f"broll/{fn}",du)))
+inp="".join(f" -ss {cs} -i ../broll/{fn}" for _,fn,_,cs in br); fc=""; last="0:v"
+for i,(t,fn,du,cs) in enumerate(br):
+    fc+=(f"[{i+2}:v]fps=25,trim=0:{du:.2f},setpts=PTS-STARTPTS,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
+         f"setpts=PTS+{t:.3f}/TB,format=yuv420p[b{i}];"
+         f"[{last}][b{i}]overlay=0:0:enable='between(t,{t:.3f},{t+du-0.02:.3f})':eof_action=pass[o{i}];"); last=f"o{i}"
+print("broll",[(round(t,1),fn,round(du,1),cs) for t,fn,du,cs in br])
 import shutil; shutil.copy(f"{D}/m_{T}.wav",f"{OUT.rsplit('.',1)[0]}_voice.wav")   # voice stem for music remix
 run(f"cd {D} && ffmpeg -v error -y -f concat -safe 0 -i list_{T}.txt -i m_{T}.wav{inp} -filter_complex \"{fc}[{last}]subtitles=cap_{T}.ass:fontsdir=/usr/share/fonts/truetype/croscore,format=yuv420p[v]\" -map \"[v]\" -map 1:a -c:v libx264 -preset slow -crf 19 -threads 4 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -c:a aac -b:a 256k -movflags +faststart -shortest_buf_duration 1 ../{OUT}")
 print("DONE",OUT,"dur",round(acc,2),"shots",len(shots))
