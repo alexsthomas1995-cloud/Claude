@@ -1,0 +1,1 @@
+Rebuild: download kel/v0005.MP4, v0009.MP4 (kel_11-28_ids.txt), run k05/segs.sh + k09/segs.sh, raw48.wav = ffmpeg -ar 48000, df3_48.wav = df_run.py (DF3 weights from HF fal/DeepFilterNet3), then recut.py k05.json . <abs out>.

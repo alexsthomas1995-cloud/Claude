@@ -1,0 +1,3 @@
+# endimg.sh <clip.mp4> <seconds of clip> <extra vf or "null"> <out.mp4>: clip (trimmed) + 3 s of Story1 v2 image
+c=$1; d=$2; vf=$3; o=$4
+ffmpeg -v error -y -t $d -i $c -loop 1 -t 3 -framerate 30 -i Story1_v2_new-episode.jpg -f lavfi -t 3 -i anullsrc=r=48000:cl=stereo -filter_complex "[0:v]$vf,fps=30,format=yuv420p,setsar=1[v0];[0:a]afade=t=out:st=$(python3 -c "print($d-0.25)"):d=0.25[a0];[1:v]scale=1080:1920,format=yuv420p,setsar=1[v1];[v0][a0][v1][2:a]concat=n=2:v=1:a=1[v][a]" -map "[v]" -map "[a]" -c:v libx264 -preset slow -crf 19 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 256k -movflags +faststart $o
