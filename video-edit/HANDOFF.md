@@ -45,3 +45,11 @@ with dry → EQ/compress → loudnorm −16 LUFS / −1.5 dBTP. Rebuild v1 cut w
 `RCLONE_DRIVE_TOKEN` env var (drive.file scope, Alex's account) is on the environment. Install rclone, then e.g.
 `rclone copy FILE ":drive:Claude edits" --drive-scope drive.file --drive-token "$RCLONE_DRIVE_TOKEN"`. drive.file only sees folders rclone created.
 Upload: podcast v2 1080p master, all talking-head redos, interview v2 cuts. Report links to Alex.
+
+## Podcast ep1 + promos + street interview v2 (session 2026-12-05 → 12-10)
+- Drive: rclone works with `$RCLONE_DRIVE_TOKEN` (base64 JSON: client_id, client_secret, token) → see `drive_upload.sh` (DEST env var picks the subfolder). Folders: "Claude edits", and inside it "Ready to post" (id 10nnoJT0cvPPwch06me2OYs_dmrIAZA5j). Making files public was blocked; Alex shares himself.
+- Episode master: v4 (near-square crop 1080x1215 @ y=340 of the 9:16 source over a blurred fill) = `podcast/fix/render_v4_square_blurfill.sh`. Audio: DF3 + EQ/comp, -16 LUFS. Buzzsprout MP3 128 kbps in "Claude edits".
+- Promos (`podcast/promo/`): reel.py (master→source EDL mapping, word-bounded cuts), endcard.py ("The Connection Lab Podcast w/ Alex T", Link in bio), r1v2/r2v2/s3 specs, story1v3.py, endimg.sh (clip + 3 s Story 1). Reel 1 v2 APPROVED. Alex wants hook text on future Reels.
+- Cover: Alex picked cover_smile_12.jpg (camera 45:18.68). Smile scan = `podcast/cover_stills/lm.py` (MediaPipe blendshapes).
+- Street interviews: kel 0005 v2 APPROVED; 0009 v3 removes "the … in it" from the question (k09.json), awaiting OK. Rebuild notes in `interview/v2_rebuild/`.
+- Review page https://claude.ai/artifact/Q9JZC2rukTKkqgadnqV5x5: `reviews` = Alex's verdicts; `progress/<id>` {wip, note} = Claude marks items in progress (dashed blue card).
