@@ -65,4 +65,4 @@ Upload: podcast v2 1080p master, all talking-head redos, interview v2 cuts. Repo
 ## YouTube podcast playlist (Make)
 - Make adds videos whose description contains `#ConnectionLabPodcast` to playlist PLXOFAM7n_237zLkOU_weUS-Sy2scgujBT every 2 h. Every podcast episode's YouTube description starts with that line; no other long videos get it. Build it with `video-edit/podcast/youtube/yt_description.py body.txt chapters.txt`.
 - About 4 h after an episode goes public on YouTube: `python3 video-edit/podcast/youtube/check_playlist.py <video_id>` (public feed, read-only). Missing = report to Alex that Make's YouTube step may have failed. When publishing, schedule that check with a one-shot send_later into the session for public time + 4 h.
-- Tested 2026-12-11: the playlist lists only ep 1 (yP7J0PcyyHI). Ep 1's description has no tag (it was added to the playlist before the tag existed).
+- Tested 2026-12-11: the playlist lists only ep 1 (yP7J0PcyyHI). Ep 1's description has no tag, but it's in the playlist anyway.
