@@ -53,3 +53,8 @@ Upload: podcast v2 1080p master, all talking-head redos, interview v2 cuts. Repo
 - Cover: Alex picked cover_smile_12.jpg (camera 45:18.68). Smile scan = `podcast/cover_stills/lm.py` (MediaPipe blendshapes).
 - Street interviews: kel 0005 v2 APPROVED; 0009 v3 removes "the … in it" from the question (k09.json), awaiting OK. Rebuild notes in `interview/v2_rebuild/`.
 - Review page https://claude.ai/artifact/Q9JZC2rukTKkqgadnqV5x5: `reviews` = Alex's verdicts; `progress/<id>` {wip, note} = Claude marks items in progress (dashed blue card).
+
+## Buzzsprout (podcast 2273175)
+- Ep 1 = episode 20258417, published 2026-12-11 01:35 EST, artwork = podcast_cover_2b; show cover set to the same image via API (PATCH /api/podcasts/:id artwork_url).
+- New episodes: `video-edit/podcast/buzzsprout/upload_episode.sh "<title>" <audio.mp3>` creates a PRIVATE draft, attaches `podcast_cover_2b.jpg` as episode artwork by default, uploads audio, waits for encoding. Publishing stays a separate step Alex approves.
+- Needs www.buzzsprout.com allowed + its Authorization network secret. storage.buzzsprout.com is not allowed (can't download artwork back to check it).
