@@ -56,5 +56,8 @@ Upload: podcast v2 1080p master, all talking-head redos, interview v2 cuts. Repo
 
 ## Buzzsprout (podcast 2273175)
 - Ep 1 = episode 20258417, published 2026-12-11 01:35 EST, artwork = podcast_cover_2b; show cover set to the same image via API (PATCH /api/podcasts/:id artwork_url).
-- New episodes: `video-edit/podcast/buzzsprout/upload_episode.sh "<title>" <audio.mp3>` creates a PRIVATE draft, attaches `podcast_cover_2b.jpg` as episode artwork by default, uploads audio, waits for encoding. Publishing stays a separate step Alex approves.
+- New episodes publish with no human step: `video-edit/podcast/buzzsprout/upload_episode.sh [--publish-at "<time>"] [--dry-run] "<title>" <audio.mp3> [cover.jpg]`. Creates a private draft, attaches `podcast_cover_2b.jpg` as episode artwork by default, uploads the audio, waits for encoding, then PATCHes `private:false` + `published_at`.
+  - `--publish-at` = planned publish time, any `date -d` string, e.g. `'TZ="America/New_York" 2026-12-18 07:00'` or `2026-12-18T12:00:00Z`; sent as UTC ISO 8601. Omitted = time of upload (goes live at once). A future time is held by Buzzsprout as a scheduled public episode.
+  - If encoding doesn't finish in ~20 min it stays a private draft and exits 1. `--dry-run` prints every API call and sends nothing.
+  - Not yet run live (checked by dry run only, 2026-12-11); ep 1 untouched.
 - Needs www.buzzsprout.com allowed + its Authorization network secret. storage.buzzsprout.com is not allowed (can't download artwork back to check it).
