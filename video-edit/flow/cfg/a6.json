@@ -1,0 +1,115 @@
+{
+ "src": "a6.mp4",
+ "words": "words6.json",
+ "out": "o6",
+ "fps": 25,
+ "segs": [
+  [
+   5.7,
+   14.2
+  ],
+  [
+   15.1,
+   19.0
+  ],
+  [
+   19.5,
+   22.8
+  ],
+  [
+   23.1,
+   27.3
+  ],
+  [
+   27.7,
+   31.7
+  ],
+  [
+   32.2,
+   36.6
+  ],
+  [
+   37.5,
+   43.6
+  ],
+  [
+   44.3,
+   49.1
+  ],
+  [
+   49.8,
+   54.1
+  ],
+  [
+   55.2,
+   57.9
+  ]
+ ],
+ "zoom": [
+  1.6,
+  1.8,
+  1.6,
+  1.8,
+  1.6,
+  1.8,
+  1.6,
+  1.8,
+  1.6,
+  1.8
+ ],
+ "push": 0.006,
+ "cx": 0.524,
+ "cy": 0.395,
+ "broll": [
+  [
+   21.7,
+   "px61299",
+   3.2,
+   2.0,
+   0.5
+  ],
+  [
+   33.4,
+   "px161",
+   3.2,
+   2.0,
+   0.5
+  ],
+  [
+   50.4,
+   "px64729",
+   3.2,
+   3.0,
+   0.5
+  ]
+ ],
+ "hook": [
+  "THE SPACE BETWEEN",
+  "STIMULUS AND RESPONSE"
+ ],
+ "hook_end": 5.0,
+ "keys": [
+  "freedom",
+  "stimulus",
+  "response",
+  "space",
+  "pause",
+  "gap",
+  "anger",
+  "present",
+  "relaxed",
+  "react",
+  "reacting",
+  "regret",
+  "life",
+  "intentionally"
+ ],
+ "fixes": {
+  "victor": "Viktor",
+  "franco": "Frankl"
+ },
+ "denoise": false,
+ "slug": "space-between-stimulus-and-response_take3",
+ "music": "m2",
+ "face_y": 0.36
+}

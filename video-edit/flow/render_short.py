@@ -1,0 +1,102 @@
+# render_short.py <workdir> <cfg.json> — the IMG_9474 style for any single-camera vertical take:
+# VAD pause cuts, alternating jump-cut zoom + slow push, word-pop captions (active word yellow, keywords bigger),
+# hook text only at the start, full-screen Pixabay b-roll with hard cuts. cfg keys:
+#   src, words, out, fps, segs [[a,b]...] (orig s), zoom [per seg], push, cx, cy, broll [[orig_t, file, dur, clip_start, crop_x]],
+#   hook [line1, line2], hook_end, keys [...], fixes {"wrong":"Right"}
+# Writes <out>_nomusic.mp4 and <out>_voice.wav; music goes on with ../talking-head/add_music.py.
+import json, subprocess, sys, os, re
+W = sys.argv[1]; os.chdir(W); C = json.load(open(sys.argv[2]))
+FPS = C.get("fps", 25); SRC = C["src"]; OUT = C["out"]; FIX = {k.lower(): v for k, v in C.get("fixes", {}).items()}
+SEGS = C["segs"]; ZOOM = C["zoom"]; PUSH = C.get("push", 0.006); CX, CY = C["cx"], C["cy"]
+BROLL = C.get("broll", []); HOOK = C["hook"]; HOOK_END = C["hook_end"]; KEY = set(C.get("keys", []))
+
+def o(t):  # original -> output time
+    acc = 0.0
+    for a, b in SEGS:
+        if t < a: return acc
+        if t <= b: return acc + t - a
+        acc += b - a
+    return acc
+TOT = sum(b - a for a, b in SEGS)
+
+# ---- picture + voice: one ffmpeg per segment (input seek; keeps memory low), then concat
+parts = []
+for i, (a, b) in enumerate(SEGS):
+    z0 = ZOOM[i]; fr = round((b - a) * FPS); p = f"{OUT}_seg{i:02d}.mkv"; parts.append(p)
+    vf = (f"fps={FPS},crop=iw/{z0}:ih/{z0}:'min(max(0,iw*{CX}-ow/2),iw-ow)':'min(max(0,ih*{CY + (0.5 - C.get("face_y", 0.5)) / z0:.4f}-oh/2),ih-oh)',"
+          f"scale=1080:1920:flags=lanczos,zoompan=z='1+{PUSH/FPS:.6f}*on':d=1:s=1080x1920:fps={FPS}"
+          f":x='(iw-iw/zoom)/2':y='(ih-ih/zoom)*0.4',trim=end_frame={fr},setsar=1,format=yuv420p")
+    af = f"afade=t=in:d=0.012,afade=t=out:st={b-a-0.015:.3f}:d=0.015,aresample=48000"
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", f"{a}", "-to", f"{b}", "-i", SRC, "-vf", vf, "-af", af,
+                    "-c:v", "libx264", "-preset", "medium", "-crf", "14", "-c:a", "pcm_s16le", "-ac", "1", p], check=True)
+ins = sum((["-i", p] for p in parts), [])
+fc = "".join(f"[{i}:v][{i}:a]" for i in range(len(parts))) + f"concat=n={len(parts)}:v=1:a=1[vc][ac];"
+fc += "[ac]highpass=f=80," + ("afftdn=nr=10:nf=-40," if C.get("denoise", True) else "") + "acompressor=threshold=-20dB:ratio=2.5:attack=10:release=150,loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000[voice]"
+subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", *ins, "-filter_complex", fc,
+                "-map", "[vc]", "-c:v", "libx264", "-preset", "medium", "-crf", "15", "-pix_fmt", "yuv420p", f"{OUT}_base.mp4",
+                "-map", "[voice]", "-c:a", "pcm_s16le", f"{OUT}_voice.wav"], check=True)
+for p in parts: os.remove(p)
+
+# ---- captions (ASS): 1-3 word groups, active word yellow, keywords bigger, pop-in
+def ts(t): t = max(0, t); return f"{int(t//3600)}:{int(t%3600//60):02d}:{t%60:05.2f}"
+words = []
+for w in json.load(open(C["words"])):
+    t = w["w"].strip(); a = o(w["a"])
+    if not t: continue
+    words.append(dict(t=t, a=a, raw=w))
+for i, w in enumerate(words):  # end = next word start (inside a segment) else +0.4
+    w["b"] = min(words[i+1]["a"], w["a"] + 1.0) if i + 1 < len(words) else TOT
+groups, g = [], []
+for i, w in enumerate(words):
+    g.append(w)
+    end_punct = re.search(r"[.,?!]$", w["t"]); gap = i + 1 < len(words) and words[i+1]["a"] - w["b"] > 0.25
+    if len(g) == 3 or end_punct or gap or (i + 1 < len(words) and len(" ".join(x["t"] for x in g + [words[i+1]])) > 18):
+        groups.append(g); g = []
+if g: groups.append(g)
+def clean(t):
+    t = re.sub(r"[.,!]", "", t); t = FIX.get(t.lower(), t); t = re.sub(r"^i('m)?$", lambda m: "I" + (m.group(1) or ""), t)
+    return t.upper()
+ev = []
+for g in groups:
+    for j, w in enumerate(g):
+        parts = []
+        for k, x in enumerate(g):
+            kw = re.sub(r"[^a-z]", "", x["t"].lower()) in KEY
+            col = r"\c&H0000E6FF&" if k == j else r"\c&H00FFFFFF&"
+            sz = r"\fs104" if kw else r"\fs86"
+            parts.append("{" + col + sz + "}" + clean(x["t"]))
+        pop = r"{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}" if j == 0 else ""
+        st, en = w["a"], (g[j+1]["a"] if j + 1 < len(g) else w["b"])
+        ev.append(f"Dialogue: 1,{ts(st)},{ts(en)},CAP,,0,0,0,,{pop}" + " ".join(parts))
+hook = (f"Dialogue: 2,{ts(0)},{ts(HOOK_END)},HOOK,,0,0,0,,{{\\fad(0,150)\\fscx70\\fscy70\\t(0,120,\\fscx100\\fscy100)}}"
+        + HOOK[0] + r"\N{\fs92}" + HOOK[1])
+ass = f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: CAP,Inter Display Black,86,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,7,3,2,60,60,560,1
+Style: HOOK,Inter Display Black,72,&H0047D6FF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,8,3,8,60,60,180,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+{hook}
+""" + "\n".join(ev) + "\n"
+open(f"{OUT}_cap.ass", "w").write(ass)
+
+# ---- b-roll overlays (hard cuts) + captions burned on top
+inputs = ["-i", f"{OUT}_base.mp4"]; fc = []; last = "0:v"
+for i, br in enumerate(BROLL):
+    t, f, du, cs = br[:4]; bx = br[4] if len(br) > 4 else 0.5
+    s = o(t); inputs += ["-i", f"br/{f}.mp4"]
+    fc.append(f"[{i+1}:v]trim={cs}:{cs+du},setpts=PTS-STARTPTS+{s:.3f}/TB,fps={FPS},scale=1080:1920:force_original_aspect_ratio=increase,"
+              f"crop=1080:1920:'(iw-1080)*{bx}':0,setsar=1,format=yuv420p[b{i}]")
+    fc.append(f"[{last}][b{i}]overlay=enable='between(t,{s:.3f},{s+du:.3f})':eof_action=pass[o{i}]"); last = f"o{i}"
+fc.append(f"[{last}]subtitles={OUT}_cap.ass[vf]")
+subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", *inputs, "-i", f"{OUT}_voice.wav", "-filter_complex", ";".join(fc),
+                "-map", "[vf]", "-map", f"{len(BROLL)+1}:a", "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p",
+                "-r", str(FPS), "-c:a", "aac", "-b:a", "256k", "-t", f"{TOT:.3f}", "-movflags", "+faststart", f"{OUT}_nomusic.mp4"], check=True)
+print("total", round(TOT, 2), "s;", len(groups), "caption groups; b-roll at", [round(o(b[0]), 2) for b in BROLL])

@@ -1,0 +1,109 @@
+{
+ "src": "a3.mp4",
+ "words": "words3.json",
+ "out": "o3",
+ "fps": 25,
+ "segs": [
+  [
+   4.8,
+   8.9
+  ],
+  [
+   10.6,
+   12.0
+  ],
+  [
+   12.5,
+   20.2
+  ],
+  [
+   20.5,
+   23.4
+  ],
+  [
+   24.6,
+   28.8
+  ],
+  [
+   29.1,
+   35.6
+  ],
+  [
+   36.1,
+   41.0
+  ],
+  [
+   41.7,
+   44.7
+  ],
+  [
+   45.1,
+   54.1
+  ]
+ ],
+ "zoom": [
+  1.6,
+  1.8,
+  1.6,
+  1.8,
+  1.6,
+  1.8,
+  1.6,
+  1.8,
+  1.6
+ ],
+ "push": 0.006,
+ "cx": 0.525,
+ "cy": 0.39,
+ "broll": [
+  [
+   27.7,
+   "px50312",
+   3.2,
+   3.0,
+   0.45
+  ],
+  [
+   34.7,
+   "px233390",
+   3.2,
+   2.0,
+   0.5
+  ],
+  [
+   51.5,
+   "px107130",
+   3.2,
+   3.0,
+   0.5
+  ]
+ ],
+ "hook": [
+  "HOW YOU REACT TO PAIN",
+  "DECIDES YOUR ENTIRE LIFE"
+ ],
+ "hook_end": 3.8,
+ "keys": [
+  "pain",
+  "react",
+  "life",
+  "triggered",
+  "lash",
+  "phone",
+  "distract",
+  "suppress",
+  "face",
+  "free",
+  "freedom",
+  "alcohol",
+  "drugs"
+ ],
+ "fixes": {
+  "victor": "Viktor",
+  "franco": "Frankl"
+ },
+ "denoise": false,
+ "slug": "how-you-react-to-pain",
+ "music": "m1",
+ "face_y": 0.36
+}
