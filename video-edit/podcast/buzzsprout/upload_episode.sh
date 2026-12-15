@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Upload a podcast episode to Buzzsprout and make it public on its own, with the show cover as episode artwork.
-# Usage: upload_episode.sh [--publish-at "<time>"] [--dry-run] "<title>" <audio.mp3> [cover.jpg]
+# Usage: upload_episode.sh [--publish-at "<time>"] [--description-file desc.txt] [--dry-run] "<title>" <audio.mp3> [cover.jpg]
+#   --description-file  plain-text episode description (newlines kept), set when the draft is created.
 #   --publish-at  planned publish time, anything `date -d` reads, e.g. 'TZ="America/New_York" 2026-12-18 07:00'
 #                 or "2026-12-18T12:00:00Z". Default: the time of upload. A future time stays scheduled:
 #                 Buzzsprout holds a public episode with a future published_at until that time.
@@ -10,11 +11,12 @@
 # Auth: the cloud environment's network secret for www.buzzsprout.com adds the Authorization header; no token here.
 set -euo pipefail
 POD=2273175; API="https://www.buzzsprout.com/api/$POD"
-DRY=0; WHEN=""
+DRY=0; WHEN=""; DESCF=""
 while [ $# -gt 0 ]; do case "$1" in
   --dry-run) DRY=1; shift;;
   --publish-at) WHEN="$2"; shift 2;;
   --publish-at=*) WHEN="${1#*=}"; shift;;
+  --description-file) DESCF="$2"; shift 2;;
   --) shift; break;;
   -*) echo "unknown option $1" >&2; exit 2;;
   *) break;;
@@ -23,6 +25,7 @@ esac; done
 TITLE="$1"; AUDIO="$2"; COVER="${3:-$(dirname "$0")/podcast_cover_2b.jpg}"
 [ -f "$AUDIO" ] || { echo "no audio file: $AUDIO" >&2; exit 2; }
 [ -f "$COVER" ] || { echo "no cover file: $COVER" >&2; exit 2; }
+[ -z "$DESCF" ] || [ -f "$DESCF" ] || { echo "no description file: $DESCF" >&2; exit 2; }
 # publish time -> ISO 8601 UTC (fails early on a time date can't read)
 if [ -n "$WHEN" ]; then PUB=$(date -u -d "$WHEN" +%Y-%m-%dT%H:%M:%SZ) || { echo "can't read --publish-at '$WHEN'" >&2; exit 2; }
 else PUB=""; fi   # empty = the time of upload, taken when publishing
@@ -45,7 +48,11 @@ api(){
 }
 
 # 1. private draft
-EP=$(python3 -c "import json,sys;print(json.dumps({'title':sys.argv[1],'private':True}))" "$TITLE" \
+EP=$(python3 -c "
+import json,sys
+d={'title':sys.argv[1],'private':True}
+if sys.argv[2]: d['description']=open(sys.argv[2],encoding='utf-8').read().strip()
+print(json.dumps(d))" "$TITLE" "$DESCF" \
   | api POST "$API/episodes.json" "${J[@]}" --data-binary @- | py "d['id']")
 echo "episode $EP (private draft)"
 
