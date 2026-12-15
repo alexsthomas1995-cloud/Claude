@@ -11,6 +11,11 @@ Adjust paths when re-running. Source videos are NOT in git — re-download from 
 - Metricool brand blogId 7310401, tz Asia/Makassar, collaborator thisisalext. Content Tracker sheet `1LJ__lNDY1rGM4KlOWU0xgEpJhTWS3IB5nRgGWIqi1fE` (tabs incl. "Talking Head").
 - Drive anonymous download: `https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t`. Google throws "Quota exceeded" after ~20 GB/day per IP; it resets within ~24 h. Copies in the 10-23 folder (`talking-head/ids.txt`, `sizes.txt`) are alternates.
 - Drive connector uploads cap at 10 MB → Alex moves big files himself.
+- **Every finished cut uploaded to Drive "Claude edits" (or a folder inside it) also gets, in the same folder:
+  `PREVIEW <same name without extension>.mp4` (< 9 MB, 540p–720p, H.264+AAC, faststart) and `PREVIEW <same name>.jpg`
+  (poster ~540x960).** The Review page finds cuts there by itself and matches previews on this exact naming.
+  Uploads: rclone with `$RCLONE_DRIVE_TOKEN` (see `drive_upload.sh`; get rclone from its GitHub release, downloads.rclone.org is blocked).
+- Single-camera vertical takes (11-21, flow selfies): `flow/render_short.py <workdir> flow/cfg/<take>.json`, batch `flow/batch1121.sh`.
 
 ## Review page
 https://claude.ai/artifact/Q9JZC2rukTKkqgadnqV5x5 — `reviews` collection in its db holds Alex's per-video notes (read with ArtifactData list).
