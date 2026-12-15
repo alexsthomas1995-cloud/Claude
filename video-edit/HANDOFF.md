@@ -15,6 +15,9 @@ Adjust paths when re-running. Source videos are NOT in git — re-download from 
   `PREVIEW <same name without extension>.mp4` (< 9 MB, 540p–720p, H.264+AAC, faststart) and `PREVIEW <same name>.jpg`
   (poster ~540x960).** The Review page finds cuts there by itself and matches previews on this exact naming.
   Uploads: rclone with `$RCLONE_DRIVE_TOKEN` (see `drive_upload.sh`; get rclone from its GitHub release, downloads.rclone.org is blocked).
+- **Flow folder (raw selfie talking heads, Content/Talking head/Flow): minimal edits, raw and authentic.** Only cut pauses +
+  simple clean captions (white sentence case, 2-4 words, no colour/size/pop). NO b-roll, NO hook text, no zooms, no music
+  unless Alex asks. Config pattern: `flow/cfg/img9474_v2.json` (`"captions": "clean"`, no broll/hook, zoom 1, push 0).
 - Single-camera vertical takes (11-21, flow selfies): `flow/render_short.py <workdir> flow/cfg/<take>.json`, batch `flow/batch1121.sh`.
 
 ## Review page

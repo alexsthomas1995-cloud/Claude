@@ -8,7 +8,7 @@ import json, subprocess, sys, os, re
 W = sys.argv[1]; os.chdir(W); C = json.load(open(sys.argv[2]))
 FPS = C.get("fps", 25); SRC = C["src"]; OUT = C["out"]; FIX = {k.lower(): v for k, v in C.get("fixes", {}).items()}
 SEGS = C["segs"]; ZOOM = C["zoom"]; PUSH = C.get("push", 0.006); CX, CY = C["cx"], C["cy"]
-BROLL = C.get("broll", []); HOOK = C["hook"]; HOOK_END = C["hook_end"]; KEY = set(C.get("keys", []))
+BROLL = C.get("broll", []); HOOK = C.get("hook"); HOOK_END = C.get("hook_end", 0); CLEAN = C.get("captions") == "clean"; KEY = set(C.get("keys", []))
 
 def o(t):  # original -> output time
     acc = 0.0
@@ -50,14 +50,22 @@ groups, g = [], []
 for i, w in enumerate(words):
     g.append(w)
     end_punct = re.search(r"[.,?!]$", w["t"]); gap = i + 1 < len(words) and words[i+1]["a"] - w["b"] > 0.25
-    if len(g) == 3 or end_punct or gap or (i + 1 < len(words) and len(" ".join(x["t"] for x in g + [words[i+1]])) > 18):
+    mx, mc = (4, 24) if CLEAN else (3, 18)
+    if len(g) == mx or end_punct or gap or (i + 1 < len(words) and len(" ".join(x["t"] for x in g + [words[i+1]])) > mc):
         groups.append(g); g = []
 if g: groups.append(g)
 def clean(t):
     t = re.sub(r"[.,!]", "", t); t = FIX.get(t.lower(), t); t = re.sub(r"^i('m)?$", lambda m: "I" + (m.group(1) or ""), t)
-    return t.upper()
+    return t if CLEAN else t.upper()
 ev = []
-for g in groups:
+if CLEAN:  # simple clean captions: whole group, white, sentence case, no colour/size/pop
+    prev_end = True
+    for g in groups:
+        txt = [clean(x["t"]) for x in g]
+        if prev_end and txt[0]: txt[0] = txt[0][0].upper() + txt[0][1:]
+        prev_end = bool(re.search(r"[.?!]$", g[-1]["t"]))
+        ev.append(f"Dialogue: 1,{ts(g[0]['a'])},{ts(g[-1]['b'])},CAPC,,0,0,0,," + " ".join(txt))
+for g in ([] if CLEAN else groups):
     for j, w in enumerate(g):
         parts = []
         for k, x in enumerate(g):
@@ -68,7 +76,7 @@ for g in groups:
         pop = r"{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}" if j == 0 else ""
         st, en = w["a"], (g[j+1]["a"] if j + 1 < len(g) else w["b"])
         ev.append(f"Dialogue: 1,{ts(st)},{ts(en)},CAP,,0,0,0,,{pop}" + " ".join(parts))
-hook = (f"Dialogue: 2,{ts(0)},{ts(HOOK_END)},HOOK,,0,0,0,,{{\\fad(0,150)\\fscx70\\fscy70\\t(0,120,\\fscx100\\fscy100)}}"
+hook = "" if not HOOK else (f"Dialogue: 2,{ts(0)},{ts(HOOK_END)},HOOK,,0,0,0,,{{\\fad(0,150)\\fscx70\\fscy70\\t(0,120,\\fscx100\\fscy100)}}"
         + HOOK[0] + r"\N{\fs92}" + HOOK[1])
 ass = f"""[Script Info]
 ScriptType: v4.00+
@@ -79,6 +87,7 @@ WrapStyle: 2
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: CAP,Inter Display Black,86,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,7,3,2,60,60,560,1
+Style: CAPC,Inter Display,66,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,3.5,1.5,2,90,90,520,1
 Style: HOOK,Inter Display Black,72,&H0047D6FF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,8,3,8,60,60,180,1
 
 [Events]
