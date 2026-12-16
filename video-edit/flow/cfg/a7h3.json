@@ -112,9 +112,9 @@
  "music": "m2",
  "face_y": 0.36,
  "base_from": "o7",
- "hook_style": "Style: HOOK,Inter Display,62,&H00111111,&H00FFFFFF,&H00FFFFFF,&H00000000,-1,0,0,0,100,100,0,0,3,14,0,8,90,90,300,1",
+ "hook_style": "Style: HOOK,Inter Display,78,&H00111111,&H00FFFFFF,&H00FFFFFF,&H00000000,-1,0,0,0,100,100,0,0,3,16,0,8,90,90,270,1",
  "hook_events": [
-  "Dialogue: 2,0:00:00.00,0:00:07.20,HOOK,,0,0,0,,{\\fad(150,200)\\move(380,310,540,310,0,280)\\an8}Pain is inevitable",
-  "Dialogue: 2,0:00:00.90,0:00:07.20,HOOK,,0,0,0,,{\\fad(150,200)\\move(700,420,540,420,0,280)\\an8\\c&H00FFFFFF&\\3c&H00111111&}Suffering is a choice"
+  "Dialogue: 2,0:00:00.00,0:00:07.20,HOOK,,0,0,0,,{\\fad(150,200)\\move(380,286,540,286,0,280)\\an8}Pain is inevitable",
+  "Dialogue: 2,0:00:00.90,0:00:07.20,HOOK,,0,0,0,,{\\fad(150,200)\\move(700,408,540,408,0,280)\\an8\\c&H00FFFFFF&\\3c&H00111111&}Suffering is a choice"
  ]
 }

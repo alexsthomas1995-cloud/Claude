@@ -112,9 +112,9 @@
  "music": "m2",
  "face_y": 0.36,
  "base_from": "o7",
- "hook_style": "Style: HOOK,Inter Display Black,84,&H00DDEBF5,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,2,0,1,4,2,8,90,90,300,1",
+ "hook_style": "Style: HOOK,Inter Display Black,80,&H00DDEBF5,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,2,8,90,90,270,1",
  "hook_events": [
-  "Dialogue: 2,0:00:00.00,0:00:07.20,HOOK,,0,0,0,,{\\fad(0,250)\\pos(540,300)\\an8}{\\alpha&HFF&\\t(0,120,\\alpha&H00&)}PAIN {\\alpha&HFF&\\t(280,400,\\alpha&H00&)}IS {\\alpha&HFF&\\t(560,680,\\alpha&H00&)}INEVITABLE",
-  "Dialogue: 2,0:00:00.00,0:00:07.20,HOOK,,0,0,0,,{\\fad(0,250)\\pos(540,405)\\an8\\c&H006BB8F2&}{\\alpha&HFF&\\t(1000,1120,\\alpha&H00&)}SUFFERING {\\alpha&HFF&\\t(1280,1400,\\alpha&H00&)}IS {\\alpha&HFF&\\t(1560,1680,\\alpha&H00&)}A {\\alpha&HFF&\\t(1840,1960,\\alpha&H00&)}CHOICE"
+  "Dialogue: 2,0:00:00.00,0:00:07.20,HOOK,,0,0,0,,{\\fad(0,250)\\pos(540,270)\\an8}{\\alpha&HFF&\\t(0,120,\\alpha&H00&)}PAIN {\\alpha&HFF&\\t(280,400,\\alpha&H00&)}IS {\\alpha&HFF&\\t(560,680,\\alpha&H00&)}INEVITABLE",
+  "Dialogue: 2,0:00:00.00,0:00:07.20,HOOK,,0,0,0,,{\\fad(0,250)\\pos(540,366)\\an8\\c&H006BB8F2&}{\\alpha&HFF&\\t(1000,1120,\\alpha&H00&)}SUFFERING {\\alpha&HFF&\\t(1280,1400,\\alpha&H00&)}IS {\\alpha&HFF&\\t(1560,1680,\\alpha&H00&)}A {\\alpha&HFF&\\t(1840,1960,\\alpha&H00&)}CHOICE"
  ]
 }
