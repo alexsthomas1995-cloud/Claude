@@ -24,9 +24,10 @@ TOT = sum(b - a for a, b in SEGS)
 BASE = C.get("base_from", OUT)
 parts = []
 for i, (a, b) in enumerate([] if "base_from" in C else SEGS):
+    PZ = "".join(f"+{e}*clip((on/{FPS}+{a}-{p0})/{p1-p0},0,1)" for p0, p1, e in C.get("pushes", []) if p0 < b and p1 > a)
     z0 = ZOOM[i]; fr = round((b - a) * FPS); p = f"{OUT}_seg{i:02d}.mkv"; parts.append(p)
     vf = (f"fps={FPS},crop=iw/{z0}:ih/{z0}:'min(max(0,iw*{CX}-ow/2),iw-ow)':'min(max(0,ih*{CY + (0.5 - C.get("face_y", 0.5)) / z0:.4f}-oh/2),ih-oh)',"
-          f"scale=1080:1920:flags=lanczos,zoompan=z='1+{PUSH/FPS:.6f}*on':d=1:s=1080x1920:fps={FPS}"
+          f"scale=1080:1920:flags=lanczos,zoompan=z='1+{PUSH/FPS:.6f}*on{PZ}':d=1:s=1080x1920:fps={FPS}"
           f":x='(iw-iw/zoom)/2':y='(ih-ih/zoom)*0.4',trim=end_frame={fr},setsar=1,format=yuv420p")
     af = f"afade=t=in:d={C.get('head_fade', 0.012) if i == 0 else 0.012},afade=t=out:st={b-a-0.015:.3f}:d=0.015,aresample=48000"
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", f"{a}", "-to", f"{b}", "-i", SRC, "-vf", vf, "-af", af,
@@ -103,12 +104,14 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 open(f"{OUT}_cap.ass", "w").write(ass)
 
 # ---- b-roll overlays (hard cuts) + captions burned on top
-inputs = ["-i", f"{BASE}_base.mp4"]; fc = []; last = "0:v"; BF = C.get("broll_fade", 0)
+inputs = ["-i", f"{BASE}_base.mp4"]; fc = []; last = "0:v"; BF = C.get("broll_fade", 0); KB = C.get("broll_kb", 0)
 for i, br in enumerate(BROLL):
     t, f, du, cs = br[:4]; bx = br[4] if len(br) > 4 else 0.5
     s = o(t); inputs += ["-i", f"br/{f}.mp4"]
     fc.append(f"[{i+1}:v]trim={cs}:{cs+du},setpts=PTS-STARTPTS+{s:.3f}/TB,fps={FPS},scale=1080:1920:force_original_aspect_ratio=increase,"
-              f"crop=1080:1920:'(iw-1080)*{bx}':0,setsar=1,"
+              f"crop=1080:1920:'(iw-1080)*{bx}':0,"
+              + (f"scale=w='2*trunc(540*if(gte(t-{s:.3f},0),1+{KB}*min((t-{s:.3f})/{du},1),1))':h='2*trunc(960*if(gte(t-{s:.3f},0),1+{KB}*min((t-{s:.3f})/{du},1),1))':eval=frame:flags=bicubic,crop=1080:1920," if KB else "")
+              + "setsar=1,"
               + (f"format=yuva420p,fade=in:st={s:.3f}:d={BF}:alpha=1,fade=out:st={s+du-BF:.3f}:d={BF}:alpha=1[b{i}]" if BF else "format=yuv420p[b{i}]"))
     fc.append(f"[{last}][b{i}]overlay=enable='between(t,{s:.3f},{s+du:.3f})':eof_action=pass[o{i}]"); last = f"o{i}"
 fc.append(f"[{last}]subtitles={OUT}_cap.ass[vf]")

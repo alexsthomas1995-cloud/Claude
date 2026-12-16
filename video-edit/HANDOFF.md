@@ -82,3 +82,9 @@ TRANSCRIPT (whisper large-v3 of the final cut, punctuated) and IG CAPTION in Con
 (talking heads: 1-3 short first-person lines + a question/CTA, 3-5 hashtags incl. #connectionlab; podcast clips add
 "🎙 Full conversations on The Connection Lab Podcast w/ Alex T. Link in bio. / Follow @connectionlabteam for more.").
 Booking (content channel) reads it, so never skip it.
+
+## B-roll motion rules (Alex, 2026-12-16)
+- NEVER use the angry cartoons (`cartoon_lashout`, `cartoon_anger`): "cringe and cheap". Don't put them in any cut.
+- Zooms/push-ins only at meaningful lines (hook, key insight, emotional beat), never random. render_short.py cfg
+  `pushes: [[orig_t0, orig_t1, extra_zoom]]` ramps a slow push-in over that window.
+- Still or near-static b-roll (e.g. meditation shots) always gets gentle motion: cfg `broll_kb: 0.08` = slow Ken Burns zoom.
