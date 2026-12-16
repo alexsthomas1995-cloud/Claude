@@ -1,0 +1,128 @@
+{
+ "src": "a6.mp4",
+ "words": "words6.json",
+ "out": "o6v3A",
+ "fps": 25,
+ "segs": [
+  [
+   5.7,
+   14.2
+  ],
+  [
+   15.1,
+   19.0
+  ],
+  [
+   19.5,
+   22.8
+  ],
+  [
+   23.1,
+   27.3
+  ],
+  [
+   27.7,
+   31.7
+  ],
+  [
+   32.2,
+   36.6
+  ],
+  [
+   37.5,
+   43.6
+  ],
+  [
+   44.3,
+   49.1
+  ],
+  [
+   49.8,
+   54.1
+  ],
+  [
+   55.2,
+   57.9
+  ]
+ ],
+ "zoom": [
+  1.6,
+  1.8,
+  1.6,
+  1.8,
+  1.6,
+  1.8,
+  1.6,
+  1.8,
+  1.6,
+  1.8
+ ],
+ "push": 0.006,
+ "cx": 0.524,
+ "cy": 0.395,
+ "broll": [
+  [
+   21.7,
+   "cartoon_anger",
+   3.2,
+   0.4,
+   0.5
+  ],
+  [
+   33.4,
+   "cartoon_calm",
+   3.2,
+   0.4,
+   0.5
+  ],
+  [
+   50.4,
+   "cartoon_pause",
+   3.2,
+   0.4,
+   0.5
+  ]
+ ],
+ "hook": [
+  "THE SPACE BETWEEN",
+  "STIMULUS AND RESPONSE"
+ ],
+ "hook_end": 5.0,
+ "keys": [
+  "freedom",
+  "stimulus",
+  "response",
+  "space",
+  "pause",
+  "gap",
+  "anger",
+  "present",
+  "relaxed",
+  "react",
+  "reacting",
+  "regret",
+  "life",
+  "intentionally"
+ ],
+ "fixes": {
+  "victor": "Viktor",
+  "franco": "Frankl"
+ },
+ "denoise": false,
+ "slug": "space-between-stimulus-and-response_take3_serif-all_v3_A",
+ "music": "m2",
+ "face_y": 0.36,
+ "base_from": "o6",
+ "hook_style": "Style: HOOK,Source Serif 4,62,&H00FFFFFF,&H00FFFFFF,&H00101418,&H96000000,0,0,0,0,100,100,0,0,1,0,3,8,90,90,270,1",
+ "hook_events": [
+  "Dialogue: 2,0:00:00.00,0:00:05.00,HOOK,,0,0,0,,{\\fad(300,250)\\an8\\pos(540,270)\\fsp2\\bord2.5\\3c&H00101418&\\shad3}The space between",
+  "Dialogue: 2,0:00:00.45,0:00:05.00,HOOK,,0,0,0,,{\\fad(350,250)\\an8\\move(540,372,540,350,0,450)\\fs88\\b1\\c&H0080C8F0&\\bord4\\3c&H00141A24&\\shad5\\4a&H40&}stimulus and response"
+ ],
+ "captions": "clean",
+ "cap_max": [
+  7,
+  34
+ ],
+ "cap_wrap": 20,
+ "capc_style": "Style: CAPC,Source Serif 4,68,&H00FFFFFF,&H00FFFFFF,&H00000000,&H8C000000,0,0,0,0,100,100,0,0,1,0,2,2,90,90,520,1"
+}
