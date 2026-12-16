@@ -20,8 +20,10 @@ def o(t):  # original -> output time
 TOT = sum(b - a for a, b in SEGS)
 
 # ---- picture + voice: one ffmpeg per segment (input seek; keeps memory low), then concat
+# cfg base_from: reuse another render's <base>_base.mp4 / _voice.wav (header-only variants)
+BASE = C.get("base_from", OUT)
 parts = []
-for i, (a, b) in enumerate(SEGS):
+for i, (a, b) in enumerate([] if "base_from" in C else SEGS):
     z0 = ZOOM[i]; fr = round((b - a) * FPS); p = f"{OUT}_seg{i:02d}.mkv"; parts.append(p)
     vf = (f"fps={FPS},crop=iw/{z0}:ih/{z0}:'min(max(0,iw*{CX}-ow/2),iw-ow)':'min(max(0,ih*{CY + (0.5 - C.get("face_y", 0.5)) / z0:.4f}-oh/2),ih-oh)',"
           f"scale=1080:1920:flags=lanczos,zoompan=z='1+{PUSH/FPS:.6f}*on':d=1:s=1080x1920:fps={FPS}"
@@ -29,13 +31,14 @@ for i, (a, b) in enumerate(SEGS):
     af = f"afade=t=in:d=0.012,afade=t=out:st={b-a-0.015:.3f}:d=0.015,aresample=48000"
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", f"{a}", "-to", f"{b}", "-i", SRC, "-vf", vf, "-af", af,
                     "-c:v", "libx264", "-preset", "medium", "-crf", "14", "-c:a", "pcm_s16le", "-ac", "1", p], check=True)
-ins = sum((["-i", p] for p in parts), [])
-fc = "".join(f"[{i}:v][{i}:a]" for i in range(len(parts))) + f"concat=n={len(parts)}:v=1:a=1[vc][ac];"
-fc += "[ac]highpass=f=80," + ("afftdn=nr=10:nf=-40," if C.get("denoise", True) else "") + "acompressor=threshold=-20dB:ratio=2.5:attack=10:release=150,loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000[voice]"
-subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", *ins, "-filter_complex", fc,
-                "-map", "[vc]", "-c:v", "libx264", "-preset", "medium", "-crf", "15", "-pix_fmt", "yuv420p", f"{OUT}_base.mp4",
-                "-map", "[voice]", "-c:a", "pcm_s16le", f"{OUT}_voice.wav"], check=True)
-for p in parts: os.remove(p)
+if "base_from" not in C:
+    ins = sum((["-i", p] for p in parts), [])
+    fc = "".join(f"[{i}:v][{i}:a]" for i in range(len(parts))) + f"concat=n={len(parts)}:v=1:a=1[vc][ac];"
+    fc += "[ac]highpass=f=80," + ("afftdn=nr=10:nf=-40," if C.get("denoise", True) else "") + "acompressor=threshold=-20dB:ratio=2.5:attack=10:release=150,loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000[voice]"
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", *ins, "-filter_complex", fc,
+                    "-map", "[vc]", "-c:v", "libx264", "-preset", "medium", "-crf", "15", "-pix_fmt", "yuv420p", f"{OUT}_base.mp4",
+                    "-map", "[voice]", "-c:a", "pcm_s16le", f"{OUT}_voice.wav"], check=True)
+    for p in parts: os.remove(p)
 
 # ---- captions (ASS): 1-3 word groups, active word yellow, keywords bigger, pop-in
 def ts(t): t = max(0, t); return f"{int(t//3600)}:{int(t%3600//60):02d}:{t%60:05.2f}"
@@ -76,7 +79,7 @@ for g in ([] if CLEAN else groups):
         pop = r"{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}" if j == 0 else ""
         st, en = w["a"], (g[j+1]["a"] if j + 1 < len(g) else w["b"])
         ev.append(f"Dialogue: 1,{ts(st)},{ts(en)},CAP,,0,0,0,,{pop}" + " ".join(parts))
-hook = "" if not HOOK else (f"Dialogue: 2,{ts(0)},{ts(HOOK_END)},HOOK,,0,0,0,,{{\\fad(0,150)\\fscx70\\fscy70\\t(0,120,\\fscx100\\fscy100)}}"
+hook = "\n".join(C["hook_events"]) if C.get("hook_events") else "" if not HOOK else (f"Dialogue: 2,{ts(0)},{ts(HOOK_END)},HOOK,,0,0,0,,{{\\fad(0,150)\\fscx70\\fscy70\\t(0,120,\\fscx100\\fscy100)}}"
         + HOOK[0] + r"\N{\fs92}" + HOOK[1])
 ass = f"""[Script Info]
 ScriptType: v4.00+
@@ -88,7 +91,7 @@ WrapStyle: 2
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: CAP,Inter Display Black,86,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,7,3,2,60,60,560,1
 Style: CAPC,Inter Display,66,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,3.5,1.5,2,90,90,520,1
-Style: HOOK,Inter Display Black,72,&H0047D6FF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,8,3,8,60,60,180,1
+{C.get("hook_style", "Style: HOOK,Inter Display Black,72,&H0047D6FF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,8,3,8,60,60,180,1")}
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -97,7 +100,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 open(f"{OUT}_cap.ass", "w").write(ass)
 
 # ---- b-roll overlays (hard cuts) + captions burned on top
-inputs = ["-i", f"{OUT}_base.mp4"]; fc = []; last = "0:v"
+inputs = ["-i", f"{BASE}_base.mp4"]; fc = []; last = "0:v"
 for i, br in enumerate(BROLL):
     t, f, du, cs = br[:4]; bx = br[4] if len(br) > 4 else 0.5
     s = o(t); inputs += ["-i", f"br/{f}.mp4"]
@@ -105,7 +108,7 @@ for i, br in enumerate(BROLL):
               f"crop=1080:1920:'(iw-1080)*{bx}':0,setsar=1,format=yuv420p[b{i}]")
     fc.append(f"[{last}][b{i}]overlay=enable='between(t,{s:.3f},{s+du:.3f})':eof_action=pass[o{i}]"); last = f"o{i}"
 fc.append(f"[{last}]subtitles={OUT}_cap.ass[vf]")
-subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", *inputs, "-i", f"{OUT}_voice.wav", "-filter_complex", ";".join(fc),
+subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", *inputs, "-i", f"{BASE}_voice.wav", "-filter_complex", ";".join(fc),
                 "-map", "[vf]", "-map", f"{len(BROLL)+1}:a", "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p",
                 "-r", str(FPS), "-c:a", "aac", "-b:a", "256k", "-t", f"{TOT:.3f}", "-movflags", "+faststart", f"{OUT}_nomusic.mp4"], check=True)
 print("total", round(TOT, 2), "s;", len(groups), "caption groups; b-roll at", [round(o(b[0]), 2) for b in BROLL])

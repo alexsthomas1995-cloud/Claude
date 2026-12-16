@@ -7,7 +7,8 @@ for i in ${TAKES:-3 4 5 6 7}; do
   slug=$(python3 -c "import json;print(json.load(open('$C'))['slug'])"); mus=$(python3 -c "import json;print(json.load(open('$C'))['music'])")
   python3 "$H/render_short.py" . "$C"
   off=4; [ "$mus" = m1 ] && off=8
-  python3 "$H/../talking-head/add_music.py" o${i}_nomusic.mp4 o${i}_voice.wav "$H/../talking-head/music/$mus.mp3" "${slug}_v1.mp4" $off </dev/null
+  vb=$(python3 -c "import json;print(json.load(open('$C')).get('base_from','o$i'))")
+  python3 "$H/../talking-head/add_music.py" o${i}_nomusic.mp4 ${vb}_voice.wav "$H/../talking-head/music/$mus.mp3" "${slug}_v1.mp4" $off </dev/null
   d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "${slug}_v1.mp4"); vb=$(python3 -c "print(int(8.4*8*1024/$d - 96))")
   ffmpeg -nostdin -v error -y -i "${slug}_v1.mp4" -vf scale=720:1280 -c:v libx264 -preset slow -b:v ${vb}k -pass 1 -passlogfile p$i -an -f mp4 /dev/null
   ffmpeg -nostdin -v error -y -i "${slug}_v1.mp4" -vf scale=720:1280 -c:v libx264 -preset slow -b:v ${vb}k -pass 2 -passlogfile p$i -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart "PREVIEW ${slug}_v1.mp4"
