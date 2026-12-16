@@ -28,13 +28,13 @@ for i, (a, b) in enumerate([] if "base_from" in C else SEGS):
     vf = (f"fps={FPS},crop=iw/{z0}:ih/{z0}:'min(max(0,iw*{CX}-ow/2),iw-ow)':'min(max(0,ih*{CY + (0.5 - C.get("face_y", 0.5)) / z0:.4f}-oh/2),ih-oh)',"
           f"scale=1080:1920:flags=lanczos,zoompan=z='1+{PUSH/FPS:.6f}*on':d=1:s=1080x1920:fps={FPS}"
           f":x='(iw-iw/zoom)/2':y='(ih-ih/zoom)*0.4',trim=end_frame={fr},setsar=1,format=yuv420p")
-    af = f"afade=t=in:d=0.012,afade=t=out:st={b-a-0.015:.3f}:d=0.015,aresample=48000"
+    af = f"afade=t=in:d={C.get('head_fade', 0.012) if i == 0 else 0.012},afade=t=out:st={b-a-0.015:.3f}:d=0.015,aresample=48000"
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", f"{a}", "-to", f"{b}", "-i", SRC, "-vf", vf, "-af", af,
                     "-c:v", "libx264", "-preset", "medium", "-crf", "14", "-c:a", "pcm_s16le", "-ac", "1", p], check=True)
 if "base_from" not in C:
     ins = sum((["-i", p] for p in parts), [])
     fc = "".join(f"[{i}:v][{i}:a]" for i in range(len(parts))) + f"concat=n={len(parts)}:v=1:a=1[vc][ac];"
-    fc += "[ac]highpass=f=80," + ("afftdn=nr=10:nf=-40," if C.get("denoise", True) else "") + "acompressor=threshold=-20dB:ratio=2.5:attack=10:release=150,loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000[voice]"
+    fc += "[ac]highpass=f=80," + (f"arnndn=m={C['rnn']}:mix=0.85," if C.get("rnn") else "") + ("afftdn=nr=10:nf=-40," if C.get("denoise", True) else "") + "acompressor=threshold=-20dB:ratio=2.5:attack=10:release=150,loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000[voice]"
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", *ins, "-filter_complex", fc,
                     "-map", "[vc]", "-c:v", "libx264", "-preset", "medium", "-crf", "15", "-pix_fmt", "yuv420p", f"{OUT}_base.mp4",
                     "-map", "[voice]", "-c:a", "pcm_s16le", f"{OUT}_voice.wav"], check=True)
