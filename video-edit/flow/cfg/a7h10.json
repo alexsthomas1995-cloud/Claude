@@ -1,0 +1,120 @@
+{
+ "src": "a7.mp4",
+ "words": "words7.json",
+ "out": "o7h10",
+ "fps": 25,
+ "segs": [
+  [
+   11.3,
+   15.0
+  ],
+  [
+   15.5,
+   17.1
+  ],
+  [
+   17.7,
+   18.8
+  ],
+  [
+   19.8,
+   20.9
+  ],
+  [
+   21.6,
+   29.4
+  ],
+  [
+   29.7,
+   35.3
+  ],
+  [
+   36.2,
+   38.3
+  ],
+  [
+   39.7,
+   42.4
+  ],
+  [
+   42.8,
+   46.9
+  ],
+  [
+   47.2,
+   62.1
+  ]
+ ],
+ "zoom": [
+  1.6,
+  1.8,
+  1.6,
+  1.8,
+  1.6,
+  1.8,
+  1.6,
+  1.8,
+  1.6,
+  1.8
+ ],
+ "push": 0.006,
+ "cx": 0.538,
+ "cy": 0.392,
+ "broll": [
+  [
+   32.1,
+   "px198169",
+   3.2,
+   10.0,
+   0.5
+  ],
+  [
+   44.3,
+   "px339847",
+   3.2,
+   1.0,
+   0.5
+  ],
+  [
+   55.2,
+   "px174860",
+   3.2,
+   3.0,
+   0.5
+  ]
+ ],
+ "hook": [
+  "PAIN IS INEVITABLE",
+  "SUFFERING IS A CHOICE"
+ ],
+ "hook_end": 6.0,
+ "keys": [
+  "pain",
+  "suffering",
+  "choice",
+  "inevitable",
+  "attachment",
+  "resistance",
+  "resisting",
+  "mind",
+  "knees",
+  "allowing",
+  "present",
+  "freedom",
+  "vipassana"
+ ],
+ "fixes": {
+  "victor": "Viktor",
+  "franco": "Frankl"
+ },
+ "denoise": false,
+ "slug": "pain-vs-suffering_header-10",
+ "music": "m2",
+ "face_y": 0.36,
+ "base_from": "o7",
+ "hook_style": "Style: HOOK,Poppins,76,&H00FFFFFF,&H50FFFFFF,&H00000000,&H78000000,-1,0,0,0,100,100,0,0,1,0,3,8,90,90,270,1",
+ "hook_events": [
+  "Dialogue: 2,0:00:00.00,0:00:07.20,HOOK,,0,0,0,,{\\fad(200,250)\\an8\\pos(540,275)\\2a&HA0&\\kf30}Pain {\\kf20}is {\\kf55}inevitable,",
+  "Dialogue: 2,0:00:00.00,0:00:07.20,HOOK,,0,0,0,,{\\fad(200,250)\\an8\\pos(540,375)\\1c&H0066FFC8&\\2a&HA0&\\k110\\kf60}suffering {\\kf20}is {\\kf15}a {\\kf50}choice."
+ ]
+}

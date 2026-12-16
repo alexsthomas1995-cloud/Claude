@@ -1,0 +1,159 @@
+{
+ "src": "a7.mp4",
+ "words": "words7.json",
+ "out": "o7h7",
+ "fps": 25,
+ "segs": [
+  [
+   11.3,
+   15.0
+  ],
+  [
+   15.5,
+   17.1
+  ],
+  [
+   17.7,
+   18.8
+  ],
+  [
+   19.8,
+   20.9
+  ],
+  [
+   21.6,
+   29.4
+  ],
+  [
+   29.7,
+   35.3
+  ],
+  [
+   36.2,
+   38.3
+  ],
+  [
+   39.7,
+   42.4
+  ],
+  [
+   42.8,
+   46.9
+  ],
+  [
+   47.2,
+   62.1
+  ]
+ ],
+ "zoom": [
+  1.6,
+  1.8,
+  1.6,
+  1.8,
+  1.6,
+  1.8,
+  1.6,
+  1.8,
+  1.6,
+  1.8
+ ],
+ "push": 0.006,
+ "cx": 0.538,
+ "cy": 0.392,
+ "broll": [
+  [
+   32.1,
+   "px198169",
+   3.2,
+   10.0,
+   0.5
+  ],
+  [
+   44.3,
+   "px339847",
+   3.2,
+   1.0,
+   0.5
+  ],
+  [
+   55.2,
+   "px174860",
+   3.2,
+   3.0,
+   0.5
+  ]
+ ],
+ "hook": [
+  "PAIN IS INEVITABLE",
+  "SUFFERING IS A CHOICE"
+ ],
+ "hook_end": 6.0,
+ "keys": [
+  "pain",
+  "suffering",
+  "choice",
+  "inevitable",
+  "attachment",
+  "resistance",
+  "resisting",
+  "mind",
+  "knees",
+  "allowing",
+  "present",
+  "freedom",
+  "vipassana"
+ ],
+ "fixes": {
+  "victor": "Viktor",
+  "franco": "Frankl"
+ },
+ "denoise": false,
+ "slug": "pain-vs-suffering_header-7",
+ "music": "m2",
+ "face_y": 0.36,
+ "base_from": "o7",
+ "hook_style": "Style: HOOK,JetBrains Mono ExtraBold,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H8C000000,0,0,0,0,100,100,0,0,1,0,3,8,90,90,270,1",
+ "hook_events": [
+  "Dialogue: 2,0:00:00.00,0:00:00.05,HOOK,,0,0,0,,{\\an8\\pos(540,280)}p{\\alpha&HFF&}ain is inevitable.",
+  "Dialogue: 2,0:00:00.05,0:00:00.10,HOOK,,0,0,0,,{\\an8\\pos(540,280)}pa{\\alpha&HFF&}in is inevitable.",
+  "Dialogue: 2,0:00:00.10,0:00:00.15,HOOK,,0,0,0,,{\\an8\\pos(540,280)}pai{\\alpha&HFF&}n is inevitable.",
+  "Dialogue: 2,0:00:00.15,0:00:00.20,HOOK,,0,0,0,,{\\an8\\pos(540,280)}pain{\\alpha&HFF&} is inevitable.",
+  "Dialogue: 2,0:00:00.20,0:00:00.25,HOOK,,0,0,0,,{\\an8\\pos(540,280)}pain {\\alpha&HFF&}is inevitable.",
+  "Dialogue: 2,0:00:00.25,0:00:00.30,HOOK,,0,0,0,,{\\an8\\pos(540,280)}pain i{\\alpha&HFF&}s inevitable.",
+  "Dialogue: 2,0:00:00.30,0:00:00.35,HOOK,,0,0,0,,{\\an8\\pos(540,280)}pain is{\\alpha&HFF&} inevitable.",
+  "Dialogue: 2,0:00:00.35,0:00:00.40,HOOK,,0,0,0,,{\\an8\\pos(540,280)}pain is {\\alpha&HFF&}inevitable.",
+  "Dialogue: 2,0:00:00.40,0:00:00.45,HOOK,,0,0,0,,{\\an8\\pos(540,280)}pain is i{\\alpha&HFF&}nevitable.",
+  "Dialogue: 2,0:00:00.45,0:00:00.50,HOOK,,0,0,0,,{\\an8\\pos(540,280)}pain is in{\\alpha&HFF&}evitable.",
+  "Dialogue: 2,0:00:00.50,0:00:00.55,HOOK,,0,0,0,,{\\an8\\pos(540,280)}pain is ine{\\alpha&HFF&}vitable.",
+  "Dialogue: 2,0:00:00.55,0:00:00.60,HOOK,,0,0,0,,{\\an8\\pos(540,280)}pain is inev{\\alpha&HFF&}itable.",
+  "Dialogue: 2,0:00:00.60,0:00:00.65,HOOK,,0,0,0,,{\\an8\\pos(540,280)}pain is inevi{\\alpha&HFF&}table.",
+  "Dialogue: 2,0:00:00.65,0:00:00.70,HOOK,,0,0,0,,{\\an8\\pos(540,280)}pain is inevit{\\alpha&HFF&}able.",
+  "Dialogue: 2,0:00:00.70,0:00:00.75,HOOK,,0,0,0,,{\\an8\\pos(540,280)}pain is inevita{\\alpha&HFF&}ble.",
+  "Dialogue: 2,0:00:00.75,0:00:00.80,HOOK,,0,0,0,,{\\an8\\pos(540,280)}pain is inevitab{\\alpha&HFF&}le.",
+  "Dialogue: 2,0:00:00.80,0:00:00.85,HOOK,,0,0,0,,{\\an8\\pos(540,280)}pain is inevitabl{\\alpha&HFF&}e.",
+  "Dialogue: 2,0:00:00.85,0:00:00.90,HOOK,,0,0,0,,{\\an8\\pos(540,280)}pain is inevitable{\\alpha&HFF&}.",
+  "Dialogue: 2,0:00:00.90,0:00:07.20,HOOK,,0,0,0,,{\\an8\\pos(540,280)}pain is inevitable.{\\alpha&HFF&}",
+  "Dialogue: 2,0:00:01.10,0:00:01.15,HOOK,,0,0,0,,{\\an8\\pos(540,370)\\c&H00A8E6B4&}s{\\alpha&HFF&}uffering is a choice.",
+  "Dialogue: 2,0:00:01.15,0:00:01.20,HOOK,,0,0,0,,{\\an8\\pos(540,370)\\c&H00A8E6B4&}su{\\alpha&HFF&}ffering is a choice.",
+  "Dialogue: 2,0:00:01.20,0:00:01.25,HOOK,,0,0,0,,{\\an8\\pos(540,370)\\c&H00A8E6B4&}suf{\\alpha&HFF&}fering is a choice.",
+  "Dialogue: 2,0:00:01.25,0:00:01.30,HOOK,,0,0,0,,{\\an8\\pos(540,370)\\c&H00A8E6B4&}suff{\\alpha&HFF&}ering is a choice.",
+  "Dialogue: 2,0:00:01.30,0:00:01.35,HOOK,,0,0,0,,{\\an8\\pos(540,370)\\c&H00A8E6B4&}suffe{\\alpha&HFF&}ring is a choice.",
+  "Dialogue: 2,0:00:01.35,0:00:01.40,HOOK,,0,0,0,,{\\an8\\pos(540,370)\\c&H00A8E6B4&}suffer{\\alpha&HFF&}ing is a choice.",
+  "Dialogue: 2,0:00:01.40,0:00:01.45,HOOK,,0,0,0,,{\\an8\\pos(540,370)\\c&H00A8E6B4&}sufferi{\\alpha&HFF&}ng is a choice.",
+  "Dialogue: 2,0:00:01.45,0:00:01.50,HOOK,,0,0,0,,{\\an8\\pos(540,370)\\c&H00A8E6B4&}sufferin{\\alpha&HFF&}g is a choice.",
+  "Dialogue: 2,0:00:01.50,0:00:01.55,HOOK,,0,0,0,,{\\an8\\pos(540,370)\\c&H00A8E6B4&}suffering{\\alpha&HFF&} is a choice.",
+  "Dialogue: 2,0:00:01.55,0:00:01.60,HOOK,,0,0,0,,{\\an8\\pos(540,370)\\c&H00A8E6B4&}suffering {\\alpha&HFF&}is a choice.",
+  "Dialogue: 2,0:00:01.60,0:00:01.65,HOOK,,0,0,0,,{\\an8\\pos(540,370)\\c&H00A8E6B4&}suffering i{\\alpha&HFF&}s a choice.",
+  "Dialogue: 2,0:00:01.65,0:00:01.70,HOOK,,0,0,0,,{\\an8\\pos(540,370)\\c&H00A8E6B4&}suffering is{\\alpha&HFF&} a choice.",
+  "Dialogue: 2,0:00:01.70,0:00:01.75,HOOK,,0,0,0,,{\\an8\\pos(540,370)\\c&H00A8E6B4&}suffering is {\\alpha&HFF&}a choice.",
+  "Dialogue: 2,0:00:01.75,0:00:01.80,HOOK,,0,0,0,,{\\an8\\pos(540,370)\\c&H00A8E6B4&}suffering is a{\\alpha&HFF&} choice.",
+  "Dialogue: 2,0:00:01.80,0:00:01.85,HOOK,,0,0,0,,{\\an8\\pos(540,370)\\c&H00A8E6B4&}suffering is a {\\alpha&HFF&}choice.",
+  "Dialogue: 2,0:00:01.85,0:00:01.90,HOOK,,0,0,0,,{\\an8\\pos(540,370)\\c&H00A8E6B4&}suffering is a c{\\alpha&HFF&}hoice.",
+  "Dialogue: 2,0:00:01.90,0:00:01.95,HOOK,,0,0,0,,{\\an8\\pos(540,370)\\c&H00A8E6B4&}suffering is a ch{\\alpha&HFF&}oice.",
+  "Dialogue: 2,0:00:01.95,0:00:02.00,HOOK,,0,0,0,,{\\an8\\pos(540,370)\\c&H00A8E6B4&}suffering is a cho{\\alpha&HFF&}ice.",
+  "Dialogue: 2,0:00:02.00,0:00:02.05,HOOK,,0,0,0,,{\\an8\\pos(540,370)\\c&H00A8E6B4&}suffering is a choi{\\alpha&HFF&}ce.",
+  "Dialogue: 2,0:00:02.05,0:00:02.10,HOOK,,0,0,0,,{\\an8\\pos(540,370)\\c&H00A8E6B4&}suffering is a choic{\\alpha&HFF&}e.",
+  "Dialogue: 2,0:00:02.10,0:00:02.15,HOOK,,0,0,0,,{\\an8\\pos(540,370)\\c&H00A8E6B4&}suffering is a choice{\\alpha&HFF&}.",
+  "Dialogue: 2,0:00:02.15,0:00:07.20,HOOK,,0,0,0,,{\\an8\\pos(540,370)\\c&H00A8E6B4&}suffering is a choice.{\\alpha&HFF&}"
+ ]
+}
