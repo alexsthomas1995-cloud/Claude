@@ -1,0 +1,144 @@
+{
+ "src": "a5.mp4",
+ "words": "words5.json",
+ "out": "o5v4",
+ "fps": 25,
+ "segs": [
+  [
+   4.5,
+   6.7
+  ],
+  [
+   7.3,
+   13.4
+  ],
+  [
+   15.3,
+   19.4
+  ],
+  [
+   20.5,
+   29.4
+  ],
+  [
+   29.7,
+   38.2
+  ],
+  [
+   38.6,
+   40.4
+  ],
+  [
+   40.8,
+   46.6
+  ],
+  [
+   47.0,
+   50.5
+  ],
+  [
+   51.2,
+   57.7
+  ],
+  [
+   58.1,
+   60.3
+  ]
+ ],
+ "zoom": [
+  1.6,
+  1.8,
+  1.6,
+  1.8,
+  1.6,
+  1.8,
+  1.6,
+  1.8,
+  1.6,
+  1.8
+ ],
+ "push": 0.006,
+ "cx": 0.532,
+ "cy": 0.391,
+ "broll": [
+  [
+   11.1,
+   "px167506",
+   4.0,
+   1.0,
+   0.5
+  ],
+  [
+   25.5,
+   "px186370",
+   4.0,
+   1.0,
+   0.55
+  ],
+  [
+   38.8,
+   "px129425",
+   4.0,
+   1.0,
+   0.6
+  ],
+  [
+   46.6,
+   "px211901",
+   4.0,
+   1.0,
+   0.5
+  ],
+  [
+   54.3,
+   "px183735",
+   4.0,
+   1.0,
+   0.75
+  ]
+ ],
+ "hook": [
+  "THE SPACE BETWEEN",
+  "THERE LIES YOUR FREEDOM"
+ ],
+ "hook_end": 4.5,
+ "keys": [
+  "freedom",
+  "stimulus",
+  "space",
+  "pause",
+  "reaction",
+  "react",
+  "meditation",
+  "choice",
+  "gap",
+  "intentionally",
+  "pain",
+  "controlled"
+ ],
+ "fixes": {
+  "victor": "Viktor",
+  "franco": "Frankl"
+ },
+ "denoise": false,
+ "slug": "space-between-stimulus-and-response_take2_serif-all_v4",
+ "music": "m4",
+ "face_y": 0.36,
+ "captions": "clean",
+ "cap_max": [
+  7,
+  34
+ ],
+ "cap_wrap": 20,
+ "capc_style": "Style: CAPC,Source Serif 4,68,&H00FFFFFF,&H00FFFFFF,&H00000000,&H8C000000,0,0,0,0,100,100,0,0,1,7,0,2,90,90,520,1",
+ "hook_style": "Style: HOOK,Source Serif 4,62,&H00FFFFFF,&H00FFFFFF,&H00101418,&H96000000,0,0,0,0,100,100,0,0,1,0,3,8,90,90,270,1",
+ "hook_events": [
+  "Dialogue: 1,0:00:00.00,0:00:04.50,HOOK,,0,0,0,,{\\fad(300,250)\\an8\\pos(540,270)\\fsp2\\bord10\\3c&H00000000&\\3a&H60&\\blur12\\shad0}The space between,",
+  "Dialogue: 2,0:00:00.00,0:00:04.50,HOOK,,0,0,0,,{\\fad(300,250)\\an8\\pos(540,270)\\fsp2\\shad0}The space between,",
+  "Dialogue: 1,0:00:00.45,0:00:04.50,HOOK,,0,0,0,,{\\fad(350,250)\\an8\\move(540,372,540,350,0,450)\\fs88\\b1\\c&H0080C8F0&\\bord14\\3c&H00000000&\\3a&H50&\\blur16\\shad0}there lies your freedom",
+  "Dialogue: 2,0:00:00.45,0:00:04.50,HOOK,,0,0,0,,{\\fad(350,250)\\an8\\move(540,372,540,350,0,450)\\fs88\\b1\\c&H0080C8F0&\\shad0}there lies your freedom"
+ ],
+ "base_from": "o5",
+ "broll_fade": 0.25,
+ "cap_tag": "{\\3a&H70&\\blur8}"
+}
