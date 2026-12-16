@@ -84,7 +84,9 @@ TRANSCRIPT (whisper large-v3 of the final cut, punctuated) and IG CAPTION in Con
 Booking (content channel) reads it, so never skip it.
 
 ## B-roll motion rules (Alex, 2026-12-16)
-- NEVER use the angry cartoons (`cartoon_lashout`, `cartoon_anger`): "cringe and cheap". Don't put them in any cut.
+- NO CARTOON B-ROLL IN ANY CUT (Alex, 2026-12-16): none of flow/cartoon/* (angry, phone/scrolling, any). "cringe and cheap".
+- Use high-quality REAL stock footage (Pixabay `type == "film"`, 4K/1080p+) that matches the words. Avoid Pixabay
+  `type == "animation"` (AI/CGI renders, e.g. px183735 waterfall, px167506 lake meditator). Check framing of 16:9 crops.
 - Zooms/push-ins only at meaningful lines (hook, key insight, emotional beat), never random. render_short.py cfg
   `pushes: [[orig_t0, orig_t1, extra_zoom]]` ramps a slow push-in over that window.
 - Still or near-static b-roll (e.g. meditation shots) always gets gentle motion: cfg `broll_kb: 0.08` = slow Ken Burns zoom.
