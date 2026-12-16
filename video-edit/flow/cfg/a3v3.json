@@ -1,0 +1,124 @@
+{
+ "src": "a3.mp4",
+ "words": "words3.json",
+ "out": "o3v3",
+ "fps": 25,
+ "segs": [
+  [
+   4.8,
+   8.9
+  ],
+  [
+   10.6,
+   12.0
+  ],
+  [
+   12.5,
+   20.2
+  ],
+  [
+   20.5,
+   23.4
+  ],
+  [
+   24.6,
+   28.8
+  ],
+  [
+   29.1,
+   35.6
+  ],
+  [
+   36.1,
+   41.0
+  ],
+  [
+   41.7,
+   44.7
+  ],
+  [
+   45.1,
+   54.1
+  ]
+ ],
+ "zoom": [
+  1.6,
+  1.8,
+  1.6,
+  1.8,
+  1.6,
+  1.8,
+  1.6,
+  1.8,
+  1.6
+ ],
+ "push": 0.006,
+ "cx": 0.525,
+ "cy": 0.39,
+ "broll": [
+  [
+   27.7,
+   "cartoon_lashout",
+   3.2,
+   0.4,
+   0.5
+  ],
+  [
+   34.7,
+   "cartoon_phone",
+   3.2,
+   0.4,
+   0.5
+  ],
+  [
+   51.5,
+   "cartoon_free",
+   3.2,
+   0.4,
+   0.5
+  ]
+ ],
+ "hook": [
+  "HOW YOU REACT TO PAIN",
+  "DECIDES YOUR ENTIRE LIFE"
+ ],
+ "hook_end": 3.8,
+ "keys": [
+  "pain",
+  "react",
+  "life",
+  "triggered",
+  "lash",
+  "phone",
+  "distract",
+  "suppress",
+  "face",
+  "free",
+  "freedom",
+  "alcohol",
+  "drugs"
+ ],
+ "fixes": {
+  "victor": "Viktor",
+  "franco": "Frankl"
+ },
+ "denoise": false,
+ "slug": "how-you-react-to-pain_serif-all_v3_B",
+ "music": "m1",
+ "face_y": 0.36,
+ "captions": "clean",
+ "cap_max": [
+  7,
+  34
+ ],
+ "cap_wrap": 20,
+ "capc_style": "Style: CAPC,Source Serif 4,68,&H00FFFFFF,&H00FFFFFF,&H00000000,&H8C000000,0,0,0,0,100,100,0,0,1,0,2,2,90,90,520,1",
+ "hook_style": "Style: HOOK,Source Serif 4,62,&H00FFFFFF,&H00FFFFFF,&H00101418,&H96000000,0,0,0,0,100,100,0,0,1,0,3,8,90,90,270,1",
+ "hook_events": [
+  "Dialogue: 1,0:00:00.00,0:00:03.80,HOOK,,0,0,0,,{\\fad(300,250)\\an8\\pos(540,270)\\fsp2\\bord10\\3c&H00000000&\\3a&H60&\\blur12\\shad0}How you react to pain",
+  "Dialogue: 2,0:00:00.00,0:00:03.80,HOOK,,0,0,0,,{\\fad(300,250)\\an8\\pos(540,270)\\fsp2\\shad0}How you react to pain",
+  "Dialogue: 1,0:00:00.45,0:00:03.80,HOOK,,0,0,0,,{\\fad(350,250)\\an8\\move(540,372,540,350,0,450)\\fs88\\b1\\c&H0080C8F0&\\bord14\\3c&H00000000&\\3a&H50&\\blur16\\shad0}decides your entire life",
+  "Dialogue: 2,0:00:00.45,0:00:03.80,HOOK,,0,0,0,,{\\fad(350,250)\\an8\\move(540,372,540,350,0,450)\\fs88\\b1\\c&H0080C8F0&\\shad0}decides your entire life"
+ ],
+ "base_from": "o3"
+}

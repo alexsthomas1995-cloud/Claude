@@ -1,0 +1,129 @@
+{
+ "src": "a7.mp4",
+ "words": "words7.json",
+ "out": "o7v3",
+ "fps": 25,
+ "segs": [
+  [
+   11.3,
+   15.0
+  ],
+  [
+   15.5,
+   17.1
+  ],
+  [
+   17.7,
+   18.8
+  ],
+  [
+   19.8,
+   20.9
+  ],
+  [
+   21.6,
+   29.4
+  ],
+  [
+   29.7,
+   35.3
+  ],
+  [
+   36.2,
+   38.3
+  ],
+  [
+   39.7,
+   42.4
+  ],
+  [
+   42.8,
+   46.9
+  ],
+  [
+   47.2,
+   62.1
+  ]
+ ],
+ "zoom": [
+  1.6,
+  1.8,
+  1.6,
+  1.8,
+  1.6,
+  1.8,
+  1.6,
+  1.8,
+  1.6,
+  1.8
+ ],
+ "push": 0.006,
+ "cx": 0.538,
+ "cy": 0.392,
+ "broll": [
+  [
+   32.1,
+   "cartoon_calm",
+   3.2,
+   0.4,
+   0.5
+  ],
+  [
+   44.3,
+   "cartoon_knees",
+   3.2,
+   0.4,
+   0.5
+  ],
+  [
+   55.2,
+   "cartoon_free",
+   3.2,
+   0.4,
+   0.5
+  ]
+ ],
+ "hook": [
+  "PAIN IS INEVITABLE",
+  "SUFFERING IS A CHOICE"
+ ],
+ "hook_end": 6.0,
+ "keys": [
+  "pain",
+  "suffering",
+  "choice",
+  "inevitable",
+  "attachment",
+  "resistance",
+  "resisting",
+  "mind",
+  "knees",
+  "allowing",
+  "present",
+  "freedom",
+  "vipassana"
+ ],
+ "fixes": {
+  "victor": "Viktor",
+  "franco": "Frankl"
+ },
+ "denoise": false,
+ "slug": "pain-vs-suffering_serif-all_v3_B",
+ "music": "m2",
+ "face_y": 0.36,
+ "captions": "clean",
+ "cap_max": [
+  7,
+  34
+ ],
+ "cap_wrap": 20,
+ "capc_style": "Style: CAPC,Source Serif 4,68,&H00FFFFFF,&H00FFFFFF,&H00000000,&H8C000000,0,0,0,0,100,100,0,0,1,0,2,2,90,90,520,1",
+ "hook_style": "Style: HOOK,Source Serif 4,62,&H00FFFFFF,&H00FFFFFF,&H00101418,&H96000000,0,0,0,0,100,100,0,0,1,0,3,8,90,90,270,1",
+ "hook_events": [
+  "Dialogue: 1,0:00:00.00,0:00:06.00,HOOK,,0,0,0,,{\\fad(300,250)\\an8\\pos(540,270)\\fsp2\\bord10\\3c&H00000000&\\3a&H60&\\blur12\\shad0}Pain is inevitable,",
+  "Dialogue: 2,0:00:00.00,0:00:06.00,HOOK,,0,0,0,,{\\fad(300,250)\\an8\\pos(540,270)\\fsp2\\shad0}Pain is inevitable,",
+  "Dialogue: 1,0:00:00.45,0:00:06.00,HOOK,,0,0,0,,{\\fad(350,250)\\an8\\move(540,372,540,350,0,450)\\fs88\\b1\\c&H0080C8F0&\\bord14\\3c&H00000000&\\3a&H50&\\blur16\\shad0}suffering is a choice.",
+  "Dialogue: 2,0:00:00.45,0:00:06.00,HOOK,,0,0,0,,{\\fad(350,250)\\an8\\move(540,372,540,350,0,450)\\fs88\\b1\\c&H0080C8F0&\\shad0}suffering is a choice."
+ ],
+ "base_from": "o7"
+}
