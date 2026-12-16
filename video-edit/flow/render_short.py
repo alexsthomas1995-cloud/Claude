@@ -53,7 +53,7 @@ groups, g = [], []
 for i, w in enumerate(words):
     g.append(w)
     end_punct = re.search(r"[.,?!]$", w["t"]); gap = i + 1 < len(words) and words[i+1]["a"] - w["b"] > 0.25
-    mx, mc = (4, 24) if CLEAN else (3, 18)
+    mx, mc = tuple(C["cap_max"]) if C.get("cap_max") else (4, 24) if CLEAN else (3, 18)
     if len(g) == mx or end_punct or gap or (i + 1 < len(words) and len(" ".join(x["t"] for x in g + [words[i+1]])) > mc):
         groups.append(g); g = []
 if g: groups.append(g)
@@ -67,6 +67,9 @@ if CLEAN:  # simple clean captions: whole group, white, sentence case, no colour
         txt = [clean(x["t"]) for x in g]
         if prev_end and txt[0]: txt[0] = txt[0][0].upper() + txt[0][1:]
         prev_end = bool(re.search(r"[.?!]$", g[-1]["t"]))
+        if C.get("cap_wrap") and len(" ".join(txt)) > C["cap_wrap"] and len(txt) > 1:  # balanced 2-line wrap
+            k = min(range(1, len(txt)), key=lambda k: abs(len(" ".join(txt[:k])) - len(" ".join(txt[k:]))))
+            txt = txt[:k] + ["\\N" + txt[k]] + txt[k+1:]
         ev.append(f"Dialogue: 1,{ts(g[0]['a'])},{ts(g[-1]['b'])},CAPC,,0,0,0,," + " ".join(txt))
 for g in ([] if CLEAN else groups):
     for j, w in enumerate(g):
@@ -90,7 +93,7 @@ WrapStyle: 2
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: CAP,Inter Display Black,86,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,7,3,2,60,60,560,1
-Style: CAPC,Inter Display,66,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,3.5,1.5,2,90,90,520,1
+{C.get("capc_style", "Style: CAPC,Inter Display,66,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,3.5,1.5,2,90,90,520,1")}
 {C.get("hook_style", "Style: HOOK,Inter Display Black,72,&H0047D6FF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,8,3,8,60,60,180,1")}
 
 [Events]
