@@ -70,7 +70,7 @@ if CLEAN:  # simple clean captions: whole group, white, sentence case, no colour
         if C.get("cap_wrap") and len(" ".join(txt)) > C["cap_wrap"] and len(txt) > 1:  # balanced 2-line wrap
             k = min(range(1, len(txt)), key=lambda k: abs(len(" ".join(txt[:k])) - len(" ".join(txt[k:]))))
             txt = txt[:k] + ["\\N" + txt[k]] + txt[k+1:]
-        ev.append(f"Dialogue: 1,{ts(g[0]['a'])},{ts(g[-1]['b'])},CAPC,,0,0,0,," + " ".join(txt))
+        ev.append(f"Dialogue: 1,{ts(g[0]['a'])},{ts(g[-1]['b'])},CAPC,,0,0,0,," + C.get("cap_tag", "") + " ".join(txt))
 for g in ([] if CLEAN else groups):
     for j, w in enumerate(g):
         parts = []
@@ -103,12 +103,13 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 open(f"{OUT}_cap.ass", "w").write(ass)
 
 # ---- b-roll overlays (hard cuts) + captions burned on top
-inputs = ["-i", f"{BASE}_base.mp4"]; fc = []; last = "0:v"
+inputs = ["-i", f"{BASE}_base.mp4"]; fc = []; last = "0:v"; BF = C.get("broll_fade", 0)
 for i, br in enumerate(BROLL):
     t, f, du, cs = br[:4]; bx = br[4] if len(br) > 4 else 0.5
     s = o(t); inputs += ["-i", f"br/{f}.mp4"]
     fc.append(f"[{i+1}:v]trim={cs}:{cs+du},setpts=PTS-STARTPTS+{s:.3f}/TB,fps={FPS},scale=1080:1920:force_original_aspect_ratio=increase,"
-              f"crop=1080:1920:'(iw-1080)*{bx}':0,setsar=1,format=yuv420p[b{i}]")
+              f"crop=1080:1920:'(iw-1080)*{bx}':0,setsar=1,"
+              + (f"format=yuva420p,fade=in:st={s:.3f}:d={BF}:alpha=1,fade=out:st={s+du-BF:.3f}:d={BF}:alpha=1[b{i}]" if BF else "format=yuv420p[b{i}]"))
     fc.append(f"[{last}][b{i}]overlay=enable='between(t,{s:.3f},{s+du:.3f})':eof_action=pass[o{i}]"); last = f"o{i}"
 fc.append(f"[{last}]subtitles={OUT}_cap.ass[vf]")
 subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", *inputs, "-i", f"{BASE}_voice.wav", "-filter_complex", ";".join(fc),
