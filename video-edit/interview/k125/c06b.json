@@ -1,0 +1,220 @@
+{
+ "src": "raw/0006.mp4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/k125/a0006.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/k125/t0006.json",
+ "music": "/tmp/claude-0/s/462456470915/scratchpad/k125/mus/bedA.mp3",
+ "music_off": 1,
+ "cta": null,
+ "hold": 1.0,
+ "cuts": [
+  [
+   1.1,
+   2.99,
+   "A",
+   [
+    [
+     "Why did your last\\Nrelationship end?",
+     1.1
+    ]
+   ]
+  ],
+  [
+   171.27,
+   174.65,
+   "G",
+   [
+    [
+     "I think we were",
+     171.3
+    ],
+    [
+     "in different places",
+     171.86
+    ],
+    [
+     "of what we wanted in life.",
+     172.64
+    ]
+   ],
+   [
+    0.015,
+    0.008
+   ]
+  ],
+  [
+   180.72,
+   184.98,
+   "G",
+   [
+    [
+     "I think life purposes",
+     180.74
+    ],
+    [
+     "were a little different,",
+     181.84
+    ],
+    [
+     "not aligned",
+     183.04
+    ],
+    [
+     "as much.",
+     183.84
+    ]
+   ],
+   [
+    0.015,
+    0.008
+   ]
+  ],
+  [
+   203.91,
+   204.66,
+   "G",
+   [
+    [
+     "So I",
+     203.93
+    ]
+   ]
+  ],
+  [
+   205.4,
+   213.54,
+   "G",
+   [
+    [
+     "can love blue",
+     205.45
+    ],
+    [
+     "and you can love red color,",
+     206.36
+    ],
+    [
+     "right?",
+     208.0
+    ],
+    [
+     "But fundamentally in values,",
+     208.62
+    ],
+    [
+     "if they're not aligned,",
+     210.6
+    ],
+    [
+     "it can be a challenge.",
+     211.98
+    ]
+   ]
+  ],
+  [
+   278.48,
+   285.8,
+   "G",
+   [
+    [
+     "If I want to be",
+     278.48
+    ],
+    [
+     "in the Himalayas",
+     279.4
+    ],
+    [
+     "and you want to be in Goa,",
+     280.12
+    ],
+    [
+     "then we're in",
+     281.82
+    ],
+    [
+     "different planets,",
+     282.66
+    ],
+    [
+     "wanting different things,",
+     283.46
+    ],
+    [
+     "right?",
+     285.0
+    ]
+   ],
+   [
+    0.008,
+    0.04
+   ]
+  ],
+  [
+   341.95,
+   344.37,
+   "A",
+   [
+    [
+     "And what did you learn\\Nfrom that relationship?",
+     341.95
+    ]
+   ]
+  ],
+  [
+   345.86,
+   355.79,
+   "G",
+   [
+    [
+     "That I am lovable.",
+     345.86
+    ],
+    [
+     "He gave me",
+     346.94
+    ],
+    [
+     "a lot of love,",
+     348.04
+    ],
+    [
+     "a lot of affection.",
+     349.02
+    ],
+    [
+     "I think still continues",
+     350.2
+    ],
+    [
+     "to be one of my",
+     352.78
+    ],
+    [
+     "best cheerleaders.",
+     354.24
+    ]
+   ]
+  ],
+  [
+   360.4,
+   363.95,
+   "G",
+   [
+    [
+     "I learned",
+     360.4
+    ],
+    [
+     "that I'm lovable.",
+     361.34
+    ],
+    [
+     "He made me realize that.",
+     362.1
+    ]
+   ]
+  ]
+ ],
+ "music_db": -22,
+ "style": "dec17"
+}

@@ -1,0 +1,291 @@
+{
+ "src": "raw/0005.mp4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/k125/a0005.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/k125/t0005.json",
+ "music": "/tmp/claude-0/s/462456470915/scratchpad/k125/mus/bedB.mp3",
+ "music_off": 1,
+ "cta": null,
+ "hold": 1.0,
+ "cuts": [
+  [
+   1.15,
+   2.86,
+   "A",
+   [
+    [
+     "What is your\\Nbiggest battle?",
+     0.76
+    ]
+   ]
+  ],
+  [
+   5.36,
+   13.49,
+   "G",
+   [
+    [
+     "Self-doubt.",
+     5.36
+    ],
+    [
+     "In spite of",
+     6.8
+    ],
+    [
+     "all the self-love",
+     7.95
+    ],
+    [
+     "and good things",
+     9.7
+    ],
+    [
+     "that has happened",
+     11.3
+    ],
+    [
+     "to me and",
+     11.98
+    ]
+   ],
+   [
+    0.008,
+    0.03
+   ]
+  ],
+  [
+   16.19,
+   26.18,
+   "G",
+   [
+    [
+     "where I've reached",
+     16.2
+    ],
+    [
+     "professionally",
+     16.7
+    ],
+    [
+     "and personally as well,",
+     17.08
+    ],
+    [
+     "self-doubt",
+     18.7
+    ],
+    [
+     "always creeps in,",
+     19.64
+    ],
+    [
+     "where you second-guess",
+     20.9
+    ],
+    [
+     "yourself in the choices",
+     22.26
+    ],
+    [
+     "you make,",
+     24.34
+    ],
+    [
+     "decisions you make.",
+     24.96
+    ]
+   ],
+   [
+    0.015,
+    0.04
+   ]
+  ],
+  [
+   134.11,
+   137.58,
+   "G",
+   [
+    [
+     "I was one of the twins,",
+     134.17
+    ],
+    [
+     "so when you're a twin,",
+     135.9
+    ]
+   ]
+  ],
+  [
+   138.15,
+   140.31,
+   "G",
+   [
+    [
+     "you know, there's always",
+     138.2
+    ],
+    [
+     "a comparison.",
+     139.2
+    ]
+   ]
+  ],
+  [
+   149.72,
+   156.65,
+   "G",
+   [
+    [
+     "We had",
+     149.72
+    ],
+    [
+     "different personalities",
+     150.0
+    ],
+    [
+     "with different needs,",
+     150.96
+    ],
+    [
+     "but this constant comparison",
+     152.06
+    ],
+    [
+     "also makes you feel",
+     153.6
+    ],
+    [
+     "not good enough.",
+     155.2
+    ]
+   ]
+  ],
+  [
+   157.45,
+   160.68,
+   "G",
+   [
+    [
+     "So the self-doubt",
+     157.45
+    ],
+    [
+     "came a lot from there",
+     158.64
+    ],
+    [
+     "as well.",
+     159.92
+    ]
+   ]
+  ],
+  [
+   447.18,
+   457.72,
+   "G",
+   [
+    [
+     "But my entire identity",
+     447.23
+    ],
+    [
+     "has always been my job,",
+     448.5
+    ],
+    [
+     "being a CEO of a company.",
+     450.02
+    ],
+    [
+     "My entire identity",
+     452.14
+    ],
+    [
+     "has been that",
+     453.44
+    ],
+    [
+     "for 10 years.",
+     454.24
+    ],
+    [
+     "Now suddenly",
+     455.48
+    ],
+    [
+     "I'm out of a job.",
+     456.48
+    ]
+   ]
+  ],
+  [
+   462.85,
+   470.95,
+   "G",
+   [
+    [
+     "Now the self-doubt",
+     462.85
+    ],
+    [
+     "is coming in",
+     463.76
+    ],
+    [
+     "because my purpose",
+     464.44
+    ],
+    [
+     "and my job and my identity",
+     465.84
+    ],
+    [
+     "is questioned.",
+     467.38
+    ],
+    [
+     "What am I",
+     468.06
+    ],
+    [
+     "if I don't have this?",
+     469.52
+    ]
+   ]
+  ],
+  [
+   492.6,
+   500.52,
+   "G",
+   [
+    [
+     "So I wait patiently",
+     492.6
+    ],
+    [
+     "and tell the self-doubt,",
+     494.24
+    ],
+    [
+     "\"Hold on,",
+     496.1
+    ],
+    [
+     "it'll happen for me.\"",
+     496.9
+    ],
+    [
+     "I will find something",
+     498.34
+    ],
+    [
+     "that aligns.",
+     499.42
+    ]
+   ]
+  ]
+ ],
+ "music_db": -22,
+ "style": "dec17"
+}

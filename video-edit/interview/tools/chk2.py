@@ -18,5 +18,5 @@ for c in s["cuts"]:
     tail=b-last_before(b); lead=first_after(a)-a
     ok=tail>=0.15 and lead>=0.03
     bad+=not ok
-    print(f"{a:8.2f}-{b:8.2f} {c[2]} lead {lead*1000:5.0f}ms tail {tail*1000:5.0f}ms {'OK' if ok else 'FAIL'} | {c[3][0][0][:30] if len(c)>3 else ''}")
+    print(f"{a:8.2f}-{b:8.2f} {c[2]} lead {lead*1000:5.0f}ms tail {tail*1000:5.0f}ms {'OK' if ok else 'FAIL'} | {c[3][0][0][:30] if len(c)>3 and c[3] else ''}")
 print(f"floor {fl:.0f} dB, TH {TH:.0f}; FAIL {bad}")

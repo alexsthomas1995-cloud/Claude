@@ -22,7 +22,7 @@ for i, c in enumerate(cuts):
         z = (1.10 if z == 1.0 else 1.0) if gprev else 1.0; gprev = True
     else:
         z = 1.0; gprev = False
-    plan.append(dict(a=a, n=n, sp=sp, z=z, cap=c[3] if len(c) > 3 else None))
+    plan.append(dict(a=a, n=n, sp=sp, z=z, cap=c[3] if len(c) > 3 else None, fd=c[4] if len(c) > 4 else [0.008, 0.008]))
 SRC = spec["src"]
 for i, p in enumerate(plan):
     fn = f"{W}/segs/n{i}.mp4"
@@ -52,7 +52,8 @@ f = int(0.008 * SR); parts = []; marks = []; t = 0
 for p in plan:
     a = int(round(p["a"] * SR)); m = int(round(p["n"] / FPS * SR))
     seg = (alex * ga if p["sp"] == "A" else guest)[a:a+m].copy()
-    seg[:f] *= np.linspace(0, 1, f); seg[-f:] *= np.linspace(1, 0, f)
+    fi = max(f, int(p["fd"][0] * SR)); fo = max(f, int(p["fd"][1] * SR))  # per-cut fades: cut[4] = [in_s, out_s]
+    seg[:fi] *= np.linspace(0, 1, fi); seg[-fo:] *= np.linspace(1, 0, fo)
     parts.append(seg); marks.append(t); t += p["n"] / FPS
 parts.append(np.zeros(int(round(HOLD * SR)))); y = np.concatenate(parts); END = t + HOLD
 sf.write(f"{W}/dialog_stem.wav", y, SR, subtype="FLOAT")
@@ -115,8 +116,30 @@ POS = {"A": (540, 1080), "G": (540, 1320)}
 ev = []; txtlog = []
 def fsz(t):
     w = max(width(l) for l in t.split("\\N")); return 86 if w <= MAXW else max(66, int(86 * MAXW / w))
+NEW = spec.get("style") == "dec17"   # 17 Dec playbook: BIG 1-2-word opening question, small low answer captions, no bubble
+if NEW: POS = {"A": (540, 1370), "G": (540, 1370)}
+def bigq(p, ws, s_out, e_out):
+    """opening question as BIG centred yellow text, 1-2 words at a time, timed to the spoken words"""
+    toks = (" ".join(t for t, _ in p["cap"]).replace("\\N", " ") if p["cap"] else clean("".join(w["w"] for w in ws))).split()
+    t0 = [w["a"] for w in ws]
+    if len(t0) != len(toks):   # spread evenly over the spoken span when token counts differ
+        a, b = (ws[0]["a"], ws[-1]["b"]) if ws else (p["a"], p["a"] + p["n"] / FPS)
+        t0 = [a + (b - a) * k / len(toks) for k in range(len(toks))]
+    grp = []; k = 0
+    while k < len(toks):
+        n = 1 if len(toks[k]) >= 7 or k + 1 == len(toks) or len(toks[k + 1]) >= 8 else 2
+        grp.append((" ".join(toks[k:k + n]), t0[k])); k += n
+    for j, (txt, a) in enumerate(grp):
+        st = s_out if j == 0 else s_out + max(0, a - p["a"])
+        en = s_out + grp[j + 1][1] - p["a"] if j + 1 < len(grp) else e_out
+        ev.append(f"Dialogue: 1,{ts(st)},{ts(en)},SH,,0,0,0,,{{\\an5\\pos(543,965)\\blur8\\fs116}}{txt}")
+        ev.append(f"Dialogue: 2,{ts(st)},{ts(en)},A,,0,0,0,,{{\\an5\\pos(540,960)\\fs116}}{txt}")
+    return " ".join(t for t, _ in grp)
 for i, p in enumerate(plan):
     s_out = marks[i]; dur = p["n"] / FPS; e_out = s_out + dur + (HOLD if i == len(plan) - 1 else 0)
+    if NEW and i == 0 and p["sp"] == "A":
+        ws0 = [w for w in words if p["a"] - 0.05 <= (w["a"] + w["b"]) / 2 < p["a"] + dur]
+        txtlog.append(("A", bigq(p, ws0, s_out, e_out))); continue
     ws = [w for w in words if p["a"] - 0.05 <= (w["a"] + w["b"]) / 2 < p["a"] + dur]
     if p["cap"]:   # explicit captions: [[text, src_time], ...] (text may hold \\N)
         caps = [(wrap2(t) if "\\N" not in t else t, max(p["a"], st), 0) for t, st in p["cap"]]
@@ -129,12 +152,13 @@ for i, p in enumerate(plan):
     for k, (txt, a, b) in enumerate(caps):
         st = s_out if k == 0 else s_out + max(0, a - p["a"])
         en = (s_out + caps[k+1][1] - p["a"]) if k + 1 < len(caps) else e_out - (0.45 if i == len(plan) - 1 else 0)
-        x, yy = POS[p["sp"]]; fs = fsz(txt)
-        ev.append(f"Dialogue: 1,{ts(st)},{ts(en)},SH,,0,0,0,,{{\\an2\\pos({x+3},{yy+5})\\blur5\\fs{fs}}}{txt}")
+        x, yy = POS[p["sp"]]; fs = 58 if NEW else fsz(txt)
+        if NEW: txt = txt.replace("\\N", " ")
+        ev.append(f"Dialogue: 1,{ts(st)},{ts(en)},SH,,0,0,0,,{{\\an2\\pos({x+2},{yy+3})\\blur{4 if NEW else 5}\\fs{fs}}}{txt}")
         ev.append(f"Dialogue: 2,{ts(st)},{ts(en)},{p['sp']},,0,0,0,,{{\\an2\\pos({x},{yy})\\fs{fs}}}{txt}")
 ev.append(f"Dialogue: 3,{ts(0)},{ts(END+1)},SH,,0,0,0,,{{\\an7\\pos(62,232)\\fs46\\fsp3\\blur4}}THE\\NCONNECTION\\NLAB")
 ev.append(f"Dialogue: 4,{ts(0)},{ts(END+1)},WM,,0,0,0,,{{\\an7\\pos(60,230)}}THE\\NCONNECTION\\NLAB")
-if spec.get("cta") is not None:
+if spec.get("cta") is not None and not NEW:
     s0 = spec["cta"]; s1 = s0 + 3.2 + 0.15
     def rr(x0, y0, x1, y1, r):
         return (f"m {x0+r} {y0} l {x1-r} {y0} b {x1} {y0} {x1} {y0} {x1} {y0+r} l {x1} {y1-r} b {x1} {y1} {x1} {y1} {x1-r} {y1} "

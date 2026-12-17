@@ -1,0 +1,233 @@
+{
+ "src": "raw/0004.mp4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/k125/a0004.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/k125/t0004.json",
+ "music": "/tmp/claude-0/s/462456470915/scratchpad/k125/mus/bedA.mp3",
+ "music_off": 2,
+ "cta": null,
+ "hold": 1.0,
+ "snap_win": 0.08,
+ "cuts": [
+  [
+   0.69,
+   3.0,
+   "A",
+   [
+    [
+     "What's an experience\\Nthat changed your life?",
+     0.6
+    ]
+   ]
+  ],
+  [
+   7.05,
+   26.96,
+   "G",
+   null,
+   [
+    0.04,
+    0.008
+   ]
+  ],
+  [
+   82.4,
+   96.3,
+   "G",
+   [
+    [
+     "What helped me",
+     82.45
+    ],
+    [
+     "was owning all of it,",
+     83.5
+    ],
+    [
+     "owning that these were",
+     86.3
+    ],
+    [
+     "my choices to be married",
+     87.4
+    ],
+    [
+     "to the person.",
+     89.3
+    ],
+    [
+     "These were my choices",
+     89.96
+    ],
+    [
+     "to move away",
+     91.9
+    ],
+    [
+     "from the marriage,",
+     92.6
+    ],
+    [
+     "and so I have to",
+     93.4
+    ],
+    [
+     "take accountability.",
+     94.7
+    ]
+   ]
+  ],
+  [
+   133.275,
+   143.05,
+   "G",
+   [
+    [
+     "I came out of it",
+     133.3
+    ],
+    [
+     "not hating men.",
+     134.5
+    ],
+    [
+     "I didn't come out of it",
+     136.0
+    ],
+    [
+     "hating marriage",
+     137.6
+    ],
+    [
+     "and not believing in",
+     138.5
+    ],
+    [
+     "the institution of marriage.",
+     139.4
+    ],
+    [
+     "I came out of it",
+     140.9
+    ],
+    [
+     "very positively.",
+     141.8
+    ]
+   ]
+  ],
+  [
+   166.42,
+   167.41,
+   "A",
+   [
+    [
+     "How did it change you?",
+     166.05
+    ]
+   ]
+  ],
+  [
+   167.3,
+   170.46,
+   "G",
+   [
+    [
+     "Oh, I got broken",
+     167.3
+    ],
+    [
+     "into million pieces.",
+     169.2
+    ]
+   ],
+   [
+    0.008,
+    0.06
+   ]
+  ],
+  [
+   172.05,
+   190.05,
+   "G",
+   [
+    [
+     "But what I loved",
+     172.05
+    ],
+    [
+     "is how I put those pieces",
+     173.4
+    ],
+    [
+     "back together.",
+     175.3
+    ],
+    [
+     "I was definitely",
+     176.2
+    ],
+    [
+     "not the same person.",
+     177.6
+    ],
+    [
+     "I was definitely",
+     179.2
+    ],
+    [
+     "more evolved,",
+     180.4
+    ],
+    [
+     "more mature,",
+     181.3
+    ],
+    [
+     "and I loved how I put",
+     182.5
+    ],
+    [
+     "the pieces back together.",
+     184.1
+    ],
+    [
+     "Different me,",
+     186.0
+    ],
+    [
+     "but a much more",
+     187.0
+    ],
+    [
+     "grounded me.",
+     188.6
+    ]
+   ]
+  ],
+  [
+   193.4,
+   196.71,
+   "G",
+   [
+    [
+     "I feel in my life",
+     193.49
+    ],
+    [
+     "that divorce was",
+     194.24
+    ],
+    [
+     "the best thing",
+     195.04
+    ],
+    [
+     "that happened to me.",
+     195.54
+    ]
+   ]
+  ]
+ ],
+ "music_db": -22,
+ "style": "dec17"
+}

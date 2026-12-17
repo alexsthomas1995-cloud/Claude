@@ -1,0 +1,229 @@
+{
+ "src": "raw/0009.mp4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/k125/a0009.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/k125/t0009.json",
+ "music": "/tmp/claude-0/s/462456470915/scratchpad/k125/mus/bedB.mp3",
+ "music_off": 45,
+ "cta": null,
+ "hold": 1.0,
+ "cuts": [
+  [
+   1.95,
+   4.62,
+   "A",
+   [
+    [
+     "What are your biggest lessons\\Nfrom being in a relationship?",
+     1.95
+    ]
+   ]
+  ],
+  [
+   14.31,
+   18.79,
+   "G",
+   [
+    [
+     "I know myself better",
+     14.33
+    ],
+    [
+     "since I'm in a relationship,",
+     16.29
+    ]
+   ]
+  ],
+  [
+   19.62,
+   25.93,
+   "G",
+   [
+    [
+     "in a conscious relationship",
+     19.62
+    ],
+    [
+     "where we both",
+     22.0
+    ],
+    [
+     "reflect ourselves.",
+     23.48
+    ]
+   ]
+  ],
+  [
+   30.1,
+   33.42,
+   "G",
+   [
+    [
+     "My partner",
+     30.15
+    ],
+    [
+     "is a mirror for me.",
+     30.8
+    ]
+   ],
+   [
+    0.015,
+    0.008
+   ]
+  ],
+  [
+   34.15,
+   35.13,
+   "G",
+   [
+    [
+     "So I",
+     34.15
+    ]
+   ]
+  ],
+  [
+   36.1,
+   41.87,
+   "G",
+   [
+    [
+     "understand more",
+     36.13
+    ],
+    [
+     "of my insecurities,",
+     37.66
+    ],
+    [
+     "my fears.",
+     39.7
+    ]
+   ]
+  ],
+  [
+   44.45,
+   55.19,
+   "G",
+   [
+    [
+     "For example,",
+     44.45
+    ],
+    [
+     "sometimes when I get angry,",
+     45.04
+    ],
+    [
+     "then I realize",
+     47.56
+    ],
+    [
+     "I'm just angry on myself",
+     49.28
+    ],
+    [
+     "because maybe",
+     50.88
+    ],
+    [
+     "I'm not that confident.",
+     53.24
+    ]
+   ],
+   [
+    0.008,
+    0.04
+   ]
+  ],
+  [
+   95.98,
+   102.72,
+   "G",
+   [
+    [
+     "Because I feel",
+     95.98
+    ],
+    [
+     "to have a harmonious relationship,",
+     96.62
+    ],
+    [
+     "it's important",
+     98.74
+    ],
+    [
+     "to be connected with ourselves",
+     100.3
+    ]
+   ]
+  ],
+  [
+   105.78,
+   108.75,
+   "G",
+   [
+    [
+     "and to be happy within.",
+     105.78
+    ]
+   ]
+  ],
+  [
+   109.05,
+   112.9,
+   "G",
+   [
+    [
+     "And if we project this",
+     109.05
+    ],
+    [
+     "to someone else,",
+     112.04
+    ]
+   ]
+  ],
+  [
+   115.9,
+   119.05,
+   "G",
+   [
+    [
+     "it will always",
+     115.98
+    ],
+    [
+     "lead to suffering.",
+     116.5
+    ]
+   ]
+  ],
+  [
+   348.2,
+   353.09,
+   "G",
+   [
+    [
+     "No one is responsible",
+     348.2
+    ],
+    [
+     "for your confidence",
+     350.22
+    ],
+    [
+     "or happiness.",
+     352.06
+    ]
+   ],
+   [
+    0.008,
+    0.03
+   ]
+  ]
+ ],
+ "music_db": -22,
+ "style": "dec17"
+}
