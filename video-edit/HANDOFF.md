@@ -10,6 +10,8 @@ The playbooks were rewritten today and OVERRIDE any older style notes further do
 - Talking heads → `playbooks/PLAYBOOK_talking_head.md`: headline box naming the topic for the whole video, camera switches on the thought (not a timer), clean serif captions (a3v7 `CAPC`), music always. B-roll: only spiritual figures/sacred imagery (Buddha, Jesus, monks, temples) that match what he's saying; other stock b-roll paused until Alex's own library is ready.
 - Both playbooks are living files: add every Alex correction there (dated, his words) before re-rendering.
 - `playbooks/PLAYBOOK.md` is retired.
+- Street interviews now get music (reuse ElevenLabs library first). Talking-head headline box stays the whole video.
+- Every cut goes through the mandatory Self-review section (fresh-eyes sub-agent + contact sheet + sound checks) before the review page.
 
 ## Rules
 - Read `playbooks/PLAYBOOK_interview.md` (street interviews) and `playbooks/PLAYBOOK_talking_head.md` (talking heads). They are different styles.

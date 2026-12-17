@@ -139,7 +139,7 @@ Guidance, not auto-fails: punch-ins only on real reactions; a slow zoom toward a
 - Lists the guest stumbles through ("the dad or the partner or the husband or the boyfriend"): keep one item.
 - Jump cuts are fine; alternate 1.00/1.10 punch-in on consecutive guest cuts to hide them.
 - Expect ~30–40% shorter than a "natural" cut (0005: 54→38 s, 0009: 63→41 s).
-- No music on street interviews (unless asked).
+- ~~No music on street interviews~~ → superseded 17 Dec: street interviews DO get music (see below).
 
 ## Alex feedback 2026-12-17 (Dose of Society reference)
 - Drop the card-game CTA bubble ("This question came from our card game.") from all street interviews. Do not add it.
@@ -165,3 +165,15 @@ Studied: Beyhan, Istanbul (921K likes, 60 s), Edith, San Diego (186K, 82 s), Vas
 - **Captions inside the safe zone** (flagged twice): check every caption against x 60–900, y 220–1450.
 - **Colour:** if the grade looks off, show Alex 3 looks to pick.
 - **Plug the podcast in the post description** when the topic matches a podcast episode (e.g. masculine energy).
+
+## Music on street interviews (Alex, 17 Dec)
+- Every street interview gets a music bed that fits the mood, clearly audible under the voice, ducked under speech, added LAST after the cut is locked.
+- REUSE tracks already made on ElevenLabs first (talking-head/music/ library + Drive music folder). Generate a new track only when nothing in the library fits, to save credits. Keep the 14-day same-bed spacing rule by rotating through the library.
+
+## Self-review — mandatory before the review page (Alex, 17 Dec)
+The editor reviews its own work like a second editor would. A cut only goes to the review page after all of this passes; write the results in edit_notes.
+1. **Fresh-eyes pass:** after rendering, start a separate reviewer (a sub-agent with no editing context) and give it only this playbook, the final video, its stills and the transcript. It lists every rule broken. Fix everything it finds, then re-run it once.
+2. **Look at it:** make a contact sheet of stills (first frame, every cut, every caption change, headline/question text, last frame) and actually view it: faces not covered, text readable and inside the safe zone, no black/frozen frames, warm first frame.
+3. **Measure the sound:** chk.py on every cut (all OK), loudness −14 LUFS / ≤ −1.5 dBTP, music audible under voice, no clicks or static in the first 3 s.
+4. **Check against Alex's past notes:** read the "Repeat feedback" and dated Alex sections of this playbook and confirm none of those mistakes are in this cut.
+5. If a cut fails the same check twice, stop and flag it for Alex instead of looping.
