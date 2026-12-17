@@ -4,18 +4,24 @@
 
 
 ## Look & audio
-- Two cameras (camA Sony a7 IV S-Log3, camB Fuji X-S20 F-Log2) → LUT to Rec.709; A/B switch every ~2.5–4 s, punch-in zooms 1.15–1.18.
+- Two cameras (camA Sony a7 IV S-Log3, camB Fuji X-S20 F-Log2) → LUT to Rec.709; A/B camera switch on the THOUGHT, not a timer (Alex, 17 Dec): switch at a sentence or idea change, or to land a punchline; hold one angle through an emotional or key line (no cut mid-sentence on those). Typical hold 3–8 s. Punch-in 1.15–1.18 only on punchlines/key lines.
 - AUDIO: only the camera carrying the RØDE mic is ever heard. The other camera's audio is muted (used for sync only). Verify which channel/camera is the RØDE before every take.
 - Music under every talking head (−18 to −22 LU under voice, ducked when speaking). Source order: (1) tracks already downloaded from the ElevenLabs library / Drive music folder, (2) ElevenLabs generation only when credits allow. Reuse a small library across videos.
-- B-roll: 3–6 inserts per minute on concrete nouns/ideas (poison ivy, brain, crowd, nature, meditation). Pexels API (key in network secrets, no "Bearer" prefix). Alex stays the anchor; b-roll 1.5–3 s each, never over the hook line.
+- B-roll: PAUSED (Alex, 17 Dec). No b-roll in talking heads until Alex's own b-roll library is ready (stock looks cheap). The "B-roll taste" rules below apply when it comes back.
 
 ## Hook / opening
 - First frame = first word. No dead air (even 0.5 s is too long), no head-scratching, no setup.
 - Kelvin's question: do NOT show a "KELVIN:" label (nobody knows Kelvin). Put the question as a centered caption in the middle, in a different color from Alex's captions (yellow vs white), with his voice audible.
 - Cut cues to the operator ("continue", "again", "Grokbot…") and restarts.
 
-## Captions
-- Centered, 1–3 words, Arimo Bold; keywords highlighted. Check every caption against the audio — obvious transcription errors are unacceptable.
+## Captions — "clean" style (Alex, 17 Dec: keep the font from how-you-react v7)
+- Source Serif 4, 68 px on 1080 wide, white, sentence case, soft dark glow (outline 7, blur 8, ~55% alpha), no box, no keyword highlights, no pops. Low in the frame (MarginV 520). Max ~7 words / 34 chars, wrap at 20. Config: `"captions": "clean"` (see flow/cfg/a3v7.json `CAPC` style).
+- Check every caption against the audio; obvious transcription errors are unacceptable.
+
+## Headline box (Alex, 17 Dec — modelled on Quinlan Walther, Mel Robbins, Chris Williamson)
+- A box naming the topic as a hook ("Why you can't stop people-pleasing", "The #1 sign you're healing") stays on screen for the WHOLE video.
+- White rounded box, black text, Source Serif 4 semibold ~56–60 px, title case, max 2 lines, centred x = 540, sitting just above the captions (around y 1150–1250), inside the safe zone, never over the face.
+- Write it from the take's core idea in plain words, ≤ 8 words. Not the first spoken line, not clickbait. Put it in edit notes so Alex can change it.
 
 ## Bleeps
 - Swearing gets a 1 kHz bleep; caption masked ("f***").
@@ -39,3 +45,6 @@ Before a cut goes on the review page, check it yourself and fix in one pass:
 4. Loudness about −14 LUFS, true peak ≤ −1.5 dBTP; music audible but under the voice.
 5. First frame = first word.
 If a cut fails the same check twice, stop and flag it for Alex.
+
+## Reference accounts (17 Dec)
+Quinlan Walther, Mel Robbins, Chris Williamson (headline box + small captions + long holds), Diary of a CEO (hook headline, reactions), Jay Shetty (cinematic B&W + music; reference for voiceover/lifestyle reels, not talking heads). Music stays under every talking head.
