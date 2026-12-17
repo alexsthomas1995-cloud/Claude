@@ -1,5 +1,8 @@
 # The Connection Lab: Street Interview Playbook
 
+> **Living file.** Read this before every edit of this format. After Alex gives a correction, add it here as a dated line in his words before re-rendering, so the next edit already knows.
+
+
 Simplified draft (17 Nov 2026). This is a working rulebook, not a research paper. Evidence lives in `research.md`. Tool commands live in the appendix.
 
 One editor at a time. No parallel editors and no rush batches. Quality comes first: fewer than 5 mains a day is fine. QA approves every cut and every booking before it goes out.
@@ -57,9 +60,13 @@ Guidance, not auto-fails: the turn often lands around 25–50% of the runtime; a
 
 **Colour.** Check `ColorGammaSxS` on the source, not the filename or stream tags (Osmo Pocket `bt709` tags can be wrong). DJI D-Log gets only the `P4P_DLog_709_V2.cube` LUT — no creative grade, curves or `grade_override`. Rec.709 passes through, no LUT and no grade. iPhone HLG gets a hable tonemap to BT.709 only, with no grade.
 
-**Captions (17 Oct style).** Captions are horizontally centred on the frame (x = 540 on 1080), not on the safe zone. If a phrase is too wide to sit centred inside the safe zone, split it into shorter whole phrases. One bold sans for everyone: Arimo Bold, about 85–90 px on a 1080-wide frame, sentence case. No outline, no box, only a faint soft shadow. No keyword highlights, emoji or karaoke. Alex is yellow `#FAFA3A`, from frame 0. The guest is white `#FFFFFF`, lower in the frame. Captions may overlap the card but never a face. Use 2–5 words on one line, as whole phrases, one caption at a time, cutting on and off with the jump cuts. A line must not span a cut. Short questions (about 8 words or fewer) go on one screen, on up to two lines, held until Alex finishes. Only really long questions (about 9+ words) split into two consecutive screens at full size, at a natural phrase break, each timed to his words.
+**Captions (17 Dec style, Dose of Society-inspired, our own look).**
+- **Opening question:** while Alex asks the question, show it as BIG centered text (Arimo Bold ~110-120 px on 1080 wide), 1-2 words at a time, timed to his words, Alex yellow `#FAFA3A`, faint soft shadow, centred around mid-frame (y ~ 900-1000). Never over the face.
+- **Guest answer captions:** small and low, sitting just above the mic: Arimo Bold ~55-60 px, white `#FFFFFF`, sentence case, 2-4 words per caption as whole phrases, faint soft shadow, no outline/box, centred x = 540, baseline around y ~ 1300-1400 (inside the safe zone). Short follow-ups from Alex mid-video use the same small size in yellow.
+- Not a copy of Dose of Society: keep our font, yellow/white colours and the top-left wordmark.
+- Unchanged: no keyword highlights, emoji or karaoke; one caption at a time; a line must not span a cut; check every word against the audio.
 
-**Overlays (current practice).** The "THE CONNECTION LAB" wordmark sits top-left for the whole video. The card-game CTA bubble ("This question came from our card game.") comes in at about 7 s and stays fully readable for 3.2 s. It must not cover the card. The yellow pointer line and dot show only when a card is in shot. No location tag overlay. Summit posts get the caption line "📍 We Are Creation Summit" just before the hashtags, and the Summit collaborators. Zoom stays at 1.0x during the CTA bubble. Everything stays in the safe zone (see the appendix). No other stickers, emoji or watermarks.
+**Overlays (current practice).** The "THE CONNECTION LAB" wordmark sits top-left for the whole video. No card-game CTA bubble (dropped by Alex, 17 Dec). The yellow pointer line and dot show only when a card is in shot. No location tag overlay. Summit posts get the caption line "📍 We Are Creation Summit" just before the hashtags, and the Summit collaborators. Everything stays in the safe zone (see the appendix). No other stickers, emoji or watermarks.
 
 **Audio.** Clean the guest voice. Leave Alex's questions as raw audio, with only a gentle high-pass and level (about 1.5 dB under the guest). The current working chain is DeepFilterNet3, or an ElevenLabs isolator blended 80/20 with raw; use a gentle high-pass around 90 Hz, and no 3 kHz boost. If a cleaned segment still sounds bad, use raw for that span. Soften a loud or static-y interviewer question. Music is optional and must fit the mood. If used, it should stay clearly audible under the dialogue, duck under speech, and run to the end. Don't repeat the same bed within 14 days — check by md5 or xcorr against posted and scheduled posts, not the log. The reuse scan must cover posted and scheduled Metricool media (the actual audio in those posts), not only local recut packages or the booking log. A package-only scan is not enough. Master at −14 LUFS integrated, true peak ≤ −1.5 dBTP, with linmaster.
 
@@ -132,4 +139,42 @@ Guidance, not auto-fails: punch-ins only on real reactions; a slow zoom toward a
 - Lists the guest stumbles through ("the dad or the partner or the husband or the boyfriend"): keep one item.
 - Jump cuts are fine; alternate 1.00/1.10 punch-in on consecutive guest cuts to hide them.
 - Expect ~30–40% shorter than a "natural" cut (0005: 54→38 s, 0009: 63→41 s).
-- No music on street interviews (unless asked).
+- ~~No music on street interviews~~ → superseded 17 Dec: street interviews DO get music (see below).
+
+## Alex feedback 2026-12-17 (Dose of Society reference)
+- Drop the card-game CTA bubble ("This question came from our card game.") from all street interviews. Do not add it.
+- No "what's your name?" ending.
+- KEEP the top-left "THE CONNECTION LAB" wordmark.
+- KEEP punch-ins (1.00/1.10 alternating); they keep it engaging.
+- Captions: new style above (big centered opening question, small low answer captions). Similar to Dose of Society, not a copy.
+- Pacing: slow down and let it breathe ONLY around strong emotion (tears, voice crack, heavy pause, the payoff). Where there's no emotion, keep the tight "straight to the point" cut from 5 Dec.
+
+## Reference breakdown 2026-12-17: Dose of Society top reels, everyday people (Alex asked to study these)
+Studied: Beyhan, Istanbul (921K likes, 60 s), Edith, San Diego (186K, 82 s), Vasily, Brooklyn (70K, 62 s). All non-famous.
+- **Opening = the guest's face reacting while the question is asked.** Mic out of frame, big centered question text over their face. Their silent reaction (looking down, a small smile, a breath) during the question IS the hook. Pick the take/frame range where the face reacts; don't cover the face with the text.
+- **Follow-up questions:** a short follow-up ("someone else?") uses the small answer-caption size, in Alex yellow. A NEW main question mid-video (a second topic) gets the big centered treatment again.
+- **One angle, tight chest-up, handheld.** No b-roll, no cutaways, no graphics beyond captions + our wordmark.
+- **Length 60–85 s is fine** when it's a real story; the strongest ones are confessions.
+- **Ending:** end on the guest's last strong line. No name/"where are you from" ending (Alex, 17 Dec).
+- Content note (for shooting, not editing): all three top reels are relationship confessions/regret ("Your last breakup… your fault or theirs?").
+
+## Repeat feedback from the review page (Dec 5–16, added 17 Dec)
+- **#1 repeat failure: sentences cut off before the guest finishes** (flagged on 0302, 0311, 0102, 0207). Run `chk.py` on EVERY cut before hand-off, every cut must show OK (≥150 ms tail). Paste the chk.py output into edit_notes. A cut with any FAIL does not go to the review page.
+- **Get straight to the point** (flagged 6+ times): interviewer stutters/repeats, guest restating the question, "I guess", "yeah and", trailing "that's the one I'm talking about" — cut. See the 5 Dec section.
+- **No dead air before the question** (0102 had 1 s): the question starts on frame 1.
+- **Captions inside the safe zone** (flagged twice): check every caption against x 60–900, y 220–1450.
+- **Colour:** if the grade looks off, show Alex 3 looks to pick.
+- **Plug the podcast in the post description** when the topic matches a podcast episode (e.g. masculine energy).
+
+## Music on street interviews (Alex, 17 Dec)
+- Every street interview gets a music bed that fits the mood, clearly audible under the voice, ducked under speech, added LAST after the cut is locked.
+- REUSE tracks already made on ElevenLabs first (talking-head/music/ library + Drive music folder). Generate a new track only when nothing in the library fits, to save credits. Keep the 14-day same-bed spacing rule by rotating through the library.
+
+## Self-review — mandatory before the review page (Alex, 17 Dec)
+The editor reviews its own work like a second editor would. A cut only goes to the review page after all of this passes; write the results in edit_notes.
+1. **Fresh-eyes pass:** after rendering, start a separate reviewer (a sub-agent with no editing context) and give it only this playbook, the final video, its stills and the transcript. It lists every rule broken. Fix everything it finds, then re-run it once.
+2. **Look at it:** make a contact sheet of stills (first frame, every cut, every caption change, headline/question text, last frame) and actually view it: faces not covered, text readable and inside the safe zone, no black/frozen frames, warm first frame.
+3. **Measure the sound:** chk.py on every cut (all OK), loudness −14 LUFS / ≤ −1.5 dBTP, music audible under voice, no clicks or static in the first 3 s.
+4. If a cut fails the same check twice, stop and flag it for Alex instead of looping.
+
+_Past review notes are NOT re-read per cut (usage). A weekly check suggests new rules from repeat notes; Alex approves before they are added here. Just follow the file._
