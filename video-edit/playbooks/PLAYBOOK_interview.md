@@ -145,3 +145,12 @@ Guidance, not auto-fails: punch-ins only on real reactions; a slow zoom toward a
 - KEEP punch-ins (1.00/1.10 alternating); they keep it engaging.
 - Captions: new style above (big centered opening question, small low answer captions). Similar to Dose of Society, not a copy.
 - Pacing: slow down and let it breathe ONLY around strong emotion (tears, voice crack, heavy pause, the payoff). Where there's no emotion, keep the tight "straight to the point" cut from 5 Dec.
+
+## Reference breakdown 2026-12-17: Dose of Society top reels, everyday people (Alex asked to study these)
+Studied: Beyhan, Istanbul (921K likes, 60 s), Edith, San Diego (186K, 82 s), Vasily, Brooklyn (70K, 62 s). All non-famous.
+- **Opening = the guest's face reacting while the question is asked.** Mic out of frame, big centered question text over their face. Their silent reaction (looking down, a small smile, a breath) during the question IS the hook. Pick the take/frame range where the face reacts; don't cover the face with the text.
+- **Follow-up questions:** a short follow-up ("someone else?") uses the small answer-caption size, in Alex yellow. A NEW main question mid-video (a second topic) gets the big centered treatment again.
+- **One angle, tight chest-up, handheld.** No b-roll, no cutaways, no graphics beyond captions + our wordmark.
+- **Length 60–85 s is fine** when it's a real story; the strongest ones are confessions.
+- **Ending:** end on the guest's last strong line. No name/"where are you from" ending (Alex, 17 Dec).
+- Content note (for shooting, not editing): all three top reels are relationship confessions/regret ("Your last breakup… your fault or theirs?").
