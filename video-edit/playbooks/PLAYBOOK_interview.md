@@ -172,9 +172,12 @@ Studied: Beyhan, Istanbul (921K likes, 60 s), Edith, San Diego (186K, 82 s), Vas
 
 ## Self-review — mandatory before the review page (Alex, 17 Dec)
 The editor reviews its own work like a second editor would. A cut only goes to the review page after all of this passes; write the results in edit_notes.
-1. **Fresh-eyes pass:** after rendering, start a separate reviewer (a sub-agent with no editing context) and give it only this playbook, the final video, its stills and the transcript. It lists every rule broken. Fix everything it finds, then re-run it once.
-2. **Look at it:** make a contact sheet of stills (first frame, every cut, every caption change, headline/question text, last frame) and actually view it: faces not covered, text readable and inside the safe zone, no black/frozen frames, warm first frame.
+1. **Fresh-eyes pass:** after rendering, start a separate reviewer (a sub-agent with no editing context, on the top model — never a cheaper one) and give it only this playbook, the final video, its contact sheets and the transcript. It lists every rule broken. Fix everything it finds. Re-run it only if it found something, and then only on the fixes (changed spans + neighbouring cuts), not the whole video.
+2. **Look at it:** make contact sheets of stills (first frame, every cut, every caption change, headline/question text, last frame), ~12 stills tiled per image with timestamps, and actually view them; open a full-size still only where something looks off: faces not covered, text readable and inside the safe zone, no black/frozen frames, warm first frame.
 3. **Measure the sound:** chk.py on every cut (all OK), loudness −14 LUFS / ≤ −1.5 dBTP, music audible under voice, no clicks or static in the first 3 s.
 4. If a cut fails the same check twice, stop and flag it for Alex instead of looping.
 
 _Past review notes are NOT re-read per cut (usage). A weekly check suggests new rules from repeat notes; Alex approves before they are added here. Just follow the file._
+
+_Usage rules (17 Dec): see HANDOFF.md "Usage rules" — fresh session per batch, contact sheets, reviewer second pass only on fixes, revisions re-check only changed parts + their joins + music continuity, quiet tool output. Same checks, less usage._
+
