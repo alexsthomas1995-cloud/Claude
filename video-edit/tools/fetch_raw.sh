@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # fetch_raw.sh <drive_file_id> [link_path]
 # Signed-in Drive download as Alex (read-only scope). Each raw is downloaded ONCE and kept.
-# - Needs env RCLONE_DRIVE_READ_TOKEN: the JSON line `rclone authorize` printed. Never print it.
+# - Needs env RCLONE_DRIVE_READ_TOKEN (the JSON line `rclone authorize` printed) plus DRIVE_READ_CLIENT_ID and
+#   DRIVE_READ_CLIENT_SECRET (Alex's own Google sign-in app, so the token can refresh). Never print them.
 # - Cache: $RAW_CACHE (default ~/raw-cache). rclone skips a file whose size and md5 already match Drive,
 #   and checks the md5 after each download.
 # - manifest.tsv in the cache: id, file, bytes, when, session. Check it before fetching anything.
@@ -10,11 +11,13 @@ set -euo pipefail
 ID=$1; LINK=${2:-}
 C=${RAW_CACHE:-$HOME/raw-cache}; mkdir -p "$C/.p"
 RC=${RCLONE:-$(command -v rclone || echo /tmp/claude-0/s/462456470915/scratchpad/bin/rclone)}
-[ -n "${RCLONE_DRIVE_READ_TOKEN:-}" ] || { echo "RCLONE_DRIVE_READ_TOKEN is not set: Alex's read sign-in is missing (HANDOFF.md, Drive downloads)."; exit 2; }
+for v in RCLONE_DRIVE_READ_TOKEN DRIVE_READ_CLIENT_ID DRIVE_READ_CLIENT_SECRET; do
+  [ -n "${!v:-}" ] || { echo "$v is not set: Alex's read sign-in is missing (HANDOFF.md, Drive downloads)."; exit 2; }; done
 hit=$(awk -F'\t' -v i="$ID" '$1==i{print $2}' "$C/manifest.tsv" 2>/dev/null | tail -1)
 if [ -z "$hit" ] || [ ! -s "$C/$hit" ]; then
   # download into a per-id folder so the Drive name is kept, then move into the cache
   "$RC" --config /dev/null --drive-scope drive.readonly --drive-token "$RCLONE_DRIVE_READ_TOKEN" \
+    --drive-client-id "$DRIVE_READ_CLIENT_ID" --drive-client-secret "$DRIVE_READ_CLIENT_SECRET" \
     backend copyid :drive: "$ID" "$C/.p/$ID/" --retries 10 --low-level-retries 20 \
     --multi-thread-streams 4 -q 2>&1 | grep -v -i token || true
   f=$(ls "$C/.p/$ID" 2>/dev/null | head -1)
