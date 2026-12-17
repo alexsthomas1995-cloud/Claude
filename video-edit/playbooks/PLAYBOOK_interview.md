@@ -1,5 +1,8 @@
 # The Connection Lab: Street Interview Playbook
 
+> **Living file.** Read this before every edit of this format. After Alex gives a correction, add it here as a dated line in his words before re-rendering, so the next edit already knows.
+
+
 Simplified draft (17 Nov 2026). This is a working rulebook, not a research paper. Evidence lives in `research.md`. Tool commands live in the appendix.
 
 One editor at a time. No parallel editors and no rush batches. Quality comes first: fewer than 5 mains a day is fine. QA approves every cut and every booking before it goes out.
