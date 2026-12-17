@@ -7,11 +7,16 @@ Usage: yt_description.py <body.txt> [chapters.txt] > description.txt
 """
 import sys
 TAG = "#ConnectionLabPodcast"
+# Footer rule (Alex, 17 Dec): every podcast description tags both Instagram accounts
+FOOTER = "Follow along: Instagram @connectionlabteam and @thisisalext"
+OLD_FOOTER = "Follow along: Instagram @connectionlabteam"
 
 def build(body, chapters=""):
     lines = [l for l in body.strip().splitlines() if l.strip() != TAG]   # no duplicate tag
+    lines = [FOOTER if l.strip() == OLD_FOOTER else l for l in lines]
     out = [TAG, ""] + lines
     if chapters.strip(): out += ["", "Chapters:"] + chapters.strip().splitlines()
+    if not any(FOOTER in l for l in out): out += ["", FOOTER]
     d = "\n".join(out).rstrip() + "\n"
     if len(d) > 5000: sys.exit(f"description is {len(d)} chars; YouTube allows 5000")
     if "<" in d or ">" in d: sys.exit("YouTube rejects < or > in descriptions")

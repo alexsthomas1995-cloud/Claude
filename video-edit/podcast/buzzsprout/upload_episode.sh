@@ -51,7 +51,13 @@ api(){
 EP=$(python3 -c "
 import json,sys
 d={'title':sys.argv[1],'private':True}
-if sys.argv[2]: d['description']=open(sys.argv[2],encoding='utf-8').read().strip()
+if sys.argv[2]:
+  t=open(sys.argv[2],encoding='utf-8').read().strip()
+  # Footer rule (Alex, 17 Dec): every episode tags both Instagram accounts
+  F='Follow along: Instagram @connectionlabteam and @thisisalext'
+  t=t.replace('Follow along: Instagram @connectionlabteam and @thisisalext','\x00').replace('Follow along: Instagram @connectionlabteam',F).replace('\x00',F)
+  if F not in t: t+='\n\n'+F
+  d['description']=t
 print(json.dumps(d))" "$TITLE" "$DESCF" \
   | api POST "$API/episodes.json" "${J[@]}" --data-binary @- | py "d['id']")
 echo "episode $EP (private draft)"

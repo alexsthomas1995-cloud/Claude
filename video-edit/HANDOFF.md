@@ -47,5 +47,6 @@ https://claude.ai/artifact/Q9JZC2rukTKkqgadnqV5x5 — `reviews` collection holds
 - Street-interview recut: `interview/recut.py` + `interview/<id>.json`; chk.py for cut tails.
 - Podcast promo Reels: Alex wants hook text on them (shown only at the start, long enough to read).
 - Podcast: episode master `podcast/fix/render_v4_square_blurfill.sh`; audio DF3 + EQ/comp, −16 LUFS; promos in `podcast/promo/`.
+- Podcast descriptions (Buzzsprout + YouTube) always end with "Follow along: Instagram @connectionlabteam and @thisisalext" (Alex, 17 Dec); upload_episode.sh and yt_description.py add it.
 - Buzzsprout (podcast 2273175): `podcast/buzzsprout/upload_episode.sh [--publish-at "<time>"] [--dry-run] [--description-file f] "<title>" <audio.mp3> [cover.jpg]` — no human step. Needs www.buzzsprout.com allowed + its Authorization secret.
 - YouTube podcast playlist: every episode description starts with `#ConnectionLabPodcast` (build with `podcast/youtube/yt_description.py body.txt chapters.txt`); ~4 h after an episode goes public run `podcast/youtube/check_playlist.py <video_id>` (schedule with send_later); missing = tell Alex Make's YouTube step may have failed.
