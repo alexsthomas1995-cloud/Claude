@@ -24,5 +24,5 @@ Headline box "How to Change in a Single Moment" (Alex can change it): white roun
 - Open, for Alex: first frame has downcast eyes (the first word lands on frame 1; the poster uses the warm frame at 16.8 s). A possible tiny fragment/click at 16.63 s, 220 ms before a cut (timing passes). The 1.6/1.8 framing step may read as a jump cut (same as the approved a3v7).
 - −14.0 LUFS, −2.7 dBTP, no black or frozen frames, no caption spans a cut.
 
-## More clips in Alex 2 (not cut yet)
-In the downloaded part: comfort zone / resistance (6:34–7:17), personal story about surrendering into a relationship (7:17–9:50, don't name the partner), advice for people afraid of pain (12:34–…, continues past the downloaded part). The remaining ~29 min still needs to be downloaded once the Drive quota resets.
+## Alex 2 is the podcast recording (Alex, 17 Dec)
+Alex 2.mp4 is the podcast recording, not a talking head take. Alex: "Stop, keep the Reel". Don't cut more clips from it; this Reel stays on the review page.
