@@ -7,7 +7,7 @@ Adjust paths when re-running. Source videos are NOT in git — re-download from 
 ## READ FIRST — style update 2026-12-17 (Alex)
 The playbooks were rewritten today and OVERRIDE any older style notes further down this file (b-roll, caption styles, hook text, CTA bubble).
 - Street interviews → `playbooks/PLAYBOOK_interview.md`: Dose of Society-inspired. Big centered question at the start (Alex yellow) over the guest's reacting face, small low answer captions above the mic, keep top-left wordmark + punch-ins, NO card-game bubble, no name ending, slower only around strong emotion.
-- Talking heads → `playbooks/PLAYBOOK_talking_head.md`: headline box naming the topic for the whole video, camera switches on the thought (not a timer), clean serif captions (a3v7 `CAPC`), music always, NO b-roll until Alex's own library is ready.
+- Talking heads → `playbooks/PLAYBOOK_talking_head.md`: headline box naming the topic for the whole video, camera switches on the thought (not a timer), clean serif captions (a3v7 `CAPC`), music always. B-roll: only spiritual figures/sacred imagery (Buddha, Jesus, monks, temples) that match what he's saying; other stock b-roll paused until Alex's own library is ready.
 - Both playbooks are living files: add every Alex correction there (dated, his words) before re-rendering.
 - `playbooks/PLAYBOOK.md` is retired.
 

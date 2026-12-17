@@ -7,7 +7,7 @@
 - Two cameras (camA Sony a7 IV S-Log3, camB Fuji X-S20 F-Log2) → LUT to Rec.709; A/B camera switch on the THOUGHT, not a timer (Alex, 17 Dec): switch at a sentence or idea change, or to land a punchline; hold one angle through an emotional or key line (no cut mid-sentence on those). Typical hold 3–8 s. Punch-in 1.15–1.18 only on punchlines/key lines.
 - AUDIO: only the camera carrying the RØDE mic is ever heard. The other camera's audio is muted (used for sync only). Verify which channel/camera is the RØDE before every take.
 - Music under every talking head (−18 to −22 LU under voice, ducked when speaking). Source order: (1) tracks already downloaded from the ElevenLabs library / Drive music folder, (2) ElevenLabs generation only when credits allow. Reuse a small library across videos.
-- B-roll: PAUSED (Alex, 17 Dec). No b-roll in talking heads until Alex's own b-roll library is ready (stock looks cheap). The "B-roll taste" rules below apply when it comes back.
+- B-roll (Alex, 17 Dec): general stock b-roll is PAUSED until Alex's own b-roll library is ready. EXCEPTION, still allowed now: real footage/images of spiritual figures and sacred imagery (Buddha statues, Jesus, saints, meditating monks, temples) when it matches what he's saying. Held longer, gentle movement on stills, never over the hook line, never cartoon. The "B-roll taste" rules below apply.
 
 ## Hook / opening
 - First frame = first word. No dead air (even 0.5 s is too long), no head-scratching, no setup.
