@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# fetch_raw.sh <drive_file_id> [link_path]
+# Signed-in Drive download as Alex (read-only scope). Each raw is downloaded ONCE and kept.
+# - Needs env RCLONE_DRIVE_READ_TOKEN: the JSON line `rclone authorize` printed. Never print it.
+# - Cache: $RAW_CACHE (default ~/raw-cache). rclone skips a file whose size and md5 already match Drive,
+#   and checks the md5 after each download.
+# - manifest.tsv in the cache: id, file, bytes, when, session. Check it before fetching anything.
+# - Never use anonymous share links (drive.usercontent) or Drive copies to get around quota.
+set -euo pipefail
+ID=$1; LINK=${2:-}
+C=${RAW_CACHE:-$HOME/raw-cache}; mkdir -p "$C/.p"
+RC=${RCLONE:-$(command -v rclone || echo /tmp/claude-0/s/462456470915/scratchpad/bin/rclone)}
+[ -n "${RCLONE_DRIVE_READ_TOKEN:-}" ] || { echo "RCLONE_DRIVE_READ_TOKEN is not set: Alex's read sign-in is missing (HANDOFF.md, Drive downloads)."; exit 2; }
+hit=$(awk -F'\t' -v i="$ID" '$1==i{print $2}' "$C/manifest.tsv" 2>/dev/null | tail -1)
+if [ -z "$hit" ] || [ ! -s "$C/$hit" ]; then
+  # download into a per-id folder so the Drive name is kept, then move into the cache
+  "$RC" --config /dev/null --drive-scope drive.readonly --drive-token "$RCLONE_DRIVE_READ_TOKEN" \
+    backend copyid :drive: "$ID" "$C/.p/$ID/" --retries 10 --low-level-retries 20 \
+    --multi-thread-streams 4 -q 2>&1 | grep -v -i token || true
+  f=$(ls "$C/.p/$ID" 2>/dev/null | head -1)
+  [ -n "$f" ] || { echo "FAILED $ID"; exit 1; }
+  mv "$C/.p/$ID/$f" "$C/$f"; rmdir "$C/.p/$ID"; hit=$f
+  printf '%s\t%s\t%s\t%s\t%s\n' "$ID" "$f" "$(stat -c%s "$C/$f")" "$(date -u +%FT%TZ)" "${CLAUDE_SESSION:-?}" >> "$C/manifest.tsv"
+  echo "downloaded $f ($(stat -c%s "$C/$f") bytes)"
+else
+  echo "kept $hit (already downloaded)"
+fi
+[ -n "$LINK" ] && ln -sf "$C/$hit" "$LINK"
+echo "$C/$hit"

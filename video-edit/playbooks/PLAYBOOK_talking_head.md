@@ -76,3 +76,6 @@ _Past review notes are NOT re-read per cut (usage). A weekly check suggests new 
 
 _Usage rules (17 Dec): see HANDOFF.md "Usage rules" — fresh session per batch, contact sheets, reviewer second pass only on fixes, revisions re-check only changed parts + their joins + music continuity, quiet tool output. Same checks, less usage._
 
+
+## Raw downloads — rule 2026-12-17 (Alex)
+Raws come only through `tools/fetch_raw.sh` (signed in as Alex, downloaded once, kept in ~/raw-cache). No anonymous share links, no Drive copies. Check the tracker and `~/raw-cache/manifest.tsv` first; never pull a raw another editor owns. Details: HANDOFF.md.

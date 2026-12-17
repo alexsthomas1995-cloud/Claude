@@ -198,3 +198,6 @@ Causes and the process fixes now required:
 ### Edge checks — lesson 2026-12-17 (v2 prep for 12-5)
 - The filler-prompted Whisper pass (ftx.py) invents a leading "I"/"Uh"/"Yeah" at the start of a window. Use it to *find* fillers, then confirm every cut start with the plain pass (ptx.py) plus the 20 ms energy profile (edge.py). Example: in 0005 the "uh" after "twin" was actually the word "twin".
 - When a word runs straight into a filler with no silence between them (e.g. 0004 "pieces"+"uh"), end the cut at the word's end and give that cut a 40–60 ms fade-out (cut[4] = [fade_in, fade_out]). Don't push the tail into the filler to reach 150 ms.
+
+## Raw downloads — rule 2026-12-17 (Alex)
+Raws come only through `tools/fetch_raw.sh` (signed in as Alex, downloaded once, kept in ~/raw-cache). No anonymous share links, no Drive copies. Check the tracker and `~/raw-cache/manifest.tsv` first; never pull a raw another editor owns. Details: HANDOFF.md.
