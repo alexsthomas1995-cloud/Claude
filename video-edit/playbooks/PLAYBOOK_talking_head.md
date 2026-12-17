@@ -62,5 +62,6 @@ The editor reviews its own work like a second editor would. A cut only goes to t
 1. **Fresh-eyes pass:** after rendering, start a separate reviewer (a sub-agent with no editing context) and give it only this playbook, the final video, its stills and the transcript. It lists every rule broken. Fix everything it finds, then re-run it once.
 2. **Look at it:** make a contact sheet of stills (first frame, every cut, every caption change, headline/question text, last frame) and actually view it: faces not covered, text readable and inside the safe zone, no black/frozen frames, warm first frame.
 3. **Measure the sound:** chk.py on every cut (all OK), loudness −14 LUFS / ≤ −1.5 dBTP, music audible under voice, no clicks or static in the first 3 s.
-4. **Check against Alex's past notes:** read the "Repeat feedback" and dated Alex sections of this playbook and confirm none of those mistakes are in this cut.
-5. If a cut fails the same check twice, stop and flag it for Alex instead of looping.
+4. If a cut fails the same check twice, stop and flag it for Alex instead of looping.
+
+_Past review notes are NOT re-read per cut (usage). A weekly check turns repeat notes into new rules in this file; just follow the file._
