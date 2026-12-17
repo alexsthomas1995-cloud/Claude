@@ -57,7 +57,11 @@ Guidance, not auto-fails: the turn often lands around 25–50% of the runtime; a
 
 **Colour.** Check `ColorGammaSxS` on the source, not the filename or stream tags (Osmo Pocket `bt709` tags can be wrong). DJI D-Log gets only the `P4P_DLog_709_V2.cube` LUT — no creative grade, curves or `grade_override`. Rec.709 passes through, no LUT and no grade. iPhone HLG gets a hable tonemap to BT.709 only, with no grade.
 
-**Captions (17 Oct style).** Captions are horizontally centred on the frame (x = 540 on 1080), not on the safe zone. If a phrase is too wide to sit centred inside the safe zone, split it into shorter whole phrases. One bold sans for everyone: Arimo Bold, about 85–90 px on a 1080-wide frame, sentence case. No outline, no box, only a faint soft shadow. No keyword highlights, emoji or karaoke. Alex is yellow `#FAFA3A`, from frame 0. The guest is white `#FFFFFF`, lower in the frame. Captions may overlap the card but never a face. Use 2–5 words on one line, as whole phrases, one caption at a time, cutting on and off with the jump cuts. A line must not span a cut. Short questions (about 8 words or fewer) go on one screen, on up to two lines, held until Alex finishes. Only really long questions (about 9+ words) split into two consecutive screens at full size, at a natural phrase break, each timed to his words.
+**Captions (17 Dec style, Dose of Society-inspired, our own look).**
+- **Opening question:** while Alex asks the question, show it as BIG centered text (Arimo Bold ~110-120 px on 1080 wide), 1-2 words at a time, timed to his words, Alex yellow `#FAFA3A`, faint soft shadow, centred around mid-frame (y ~ 900-1000). Never over the face.
+- **Guest answer captions:** small and low, sitting just above the mic: Arimo Bold ~55-60 px, white `#FFFFFF`, sentence case, 2-4 words per caption as whole phrases, faint soft shadow, no outline/box, centred x = 540, baseline around y ~ 1300-1400 (inside the safe zone). Short follow-ups from Alex mid-video use the same small size in yellow.
+- Not a copy of Dose of Society: keep our font, yellow/white colours and the top-left wordmark.
+- Unchanged: no keyword highlights, emoji or karaoke; one caption at a time; a line must not span a cut; check every word against the audio.
 
 **Overlays (current practice).** The "THE CONNECTION LAB" wordmark sits top-left for the whole video. No card-game CTA bubble (dropped by Alex, 17 Dec). The yellow pointer line and dot show only when a card is in shot. No location tag overlay. Summit posts get the caption line "📍 We Are Creation Summit" just before the hashtags, and the Summit collaborators. Everything stays in the safe zone (see the appendix). No other stickers, emoji or watermarks.
 
@@ -137,4 +141,7 @@ Guidance, not auto-fails: punch-ins only on real reactions; a slow zoom toward a
 ## Alex feedback 2026-12-17 (Dose of Society reference)
 - Drop the card-game CTA bubble ("This question came from our card game.") from all street interviews. Do not add it.
 - No "what's your name?" ending.
-- Other Dose of Society differences (small low captions, big centered question opener, no logo, no punch-ins, slower pacing) are still undecided; keep current rules until Alex chooses.
+- KEEP the top-left "THE CONNECTION LAB" wordmark.
+- KEEP punch-ins (1.00/1.10 alternating); they keep it engaging.
+- Captions: new style above (big centered opening question, small low answer captions). Similar to Dose of Society, not a copy.
+- Pacing: slow down and let it breathe ONLY around strong emotion (tears, voice crack, heavy pause, the payoff). Where there's no emotion, keep the tight "straight to the point" cut from 5 Dec.
