@@ -1,0 +1,92 @@
+{
+ "src": "a2.mp4",
+ "words": "words2.json",
+ "out": "o2",
+ "fps": 25,
+ "segs": [
+  [
+   191.74,
+   208.63
+  ],
+  [
+   216.45,
+   224.3
+  ],
+  [
+   227.95,
+   231.02
+  ],
+  [
+   231.33,
+   240.52
+  ],
+  [
+   240.7,
+   251.38
+  ],
+  [
+   254.3,
+   267.55
+  ],
+  [
+   283.12,
+   298.75
+  ],
+  [
+   300.95,
+   309.95
+  ]
+ ],
+ "zoom": [
+  1.8,
+  1.6,
+  1.8,
+  1.6,
+  1.8,
+  1.6,
+  1.95,
+  1.6
+ ],
+ "push": 0.004,
+ "cx": 0.525,
+ "cy": 0.39,
+ "face_y": 0.36,
+ "pushes": [
+  [
+   254.3,
+   267.55,
+   0.08
+  ],
+  [
+   300.95,
+   309.95,
+   0.06
+  ]
+ ],
+ "broll": [],
+ "fixes": {
+  "tony": "Tony",
+  "robbins": "Robbins"
+ },
+ "denoise": false,
+ "rnn": "/tmp/claude-0/s/916096220063/scratchpad/rnn/bd.rnnn",
+ "slug": "how-to-change-in-a-moment_v1",
+ "music": "m4",
+ "captions": "clean",
+ "cap_max": [
+  7,
+  34
+ ],
+ "cap_wrap": 20,
+ "capc_style": "Style: CAPC,Source Serif 4,68,&H00FFFFFF,&H00FFFFFF,&H00000000,&H8C000000,0,0,0,0,100,100,0,0,1,7,0,2,90,90,520,1",
+ "cap_tag": "{\\3a&H70&\\blur8}",
+ "hook_style": "Style: HOOK,Source Serif 4 SemiBold,58,&H00000000,&H00000000,&H00FFFFFF,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1",
+ "hook_events": [
+  "Dialogue: 3,0:00:00.00,0:01:25.56,HOOK,,0,0,0,,{\\an7\\pos(238,1022)\\p1\\bord0\\shad0\\1c&H00FFFFFF&\\1a&H00&}m 22 0 l 583 0 b 605 0 605 0 605 22 l 605 154 b 605 176 605 176 583 176 l 22 176 b 0 176 0 176 0 154 l 0 22 b 0 0 0 0 22 0",
+  "Dialogue: 4,0:00:00.00,0:01:25.56,HOOK,,0,0,0,,{\\an5\\pos(540,1110)\\q2}How to Change\\Nin a Single Moment"
+ ],
+ "head_fade": 0.05,
+ "cap_clamp_seg": true,
+ "cap_no_orphan": true,
+ "base_from": "o2"
+}

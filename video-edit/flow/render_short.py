@@ -50,6 +50,11 @@ for w in json.load(open(C["words"])):
     words.append(dict(t=t, a=a, raw=w))
 for i, w in enumerate(words):  # end = next word start (inside a segment) else +0.4
     w["b"] = min(words[i+1]["a"], w["a"] + 1.0) if i + 1 < len(words) else TOT
+    if C.get("cap_clamp_seg"):  # never let a caption run past the cut that ends its segment
+        acc = 0.0
+        for a, b in SEGS:
+            if a <= w["raw"]["a"] <= b or w["a"] < acc + b - a: w["b"] = min(w["b"], acc + b - a); break
+            acc += b - a
 groups, g = [], []
 for i, w in enumerate(words):
     g.append(w)
@@ -58,6 +63,11 @@ for i, w in enumerate(words):
     if len(g) == mx or end_punct or gap or (i + 1 < len(words) and len(" ".join(x["t"] for x in g + [words[i+1]])) > mc):
         groups.append(g); g = []
 if g: groups.append(g)
+if C.get("cap_no_orphan"):  # a lone word borrows the previous group's last word (same sentence, no cut between)
+    for k in range(1, len(groups)):
+        p, q = groups[k-1], groups[k]
+        if len(q) == 1 and len(p) >= 3 and not re.search(r"[.,?!]$", p[-1]["t"]) and q[0]["a"] - p[-1]["b"] < 0.05:
+            q.insert(0, p.pop())
 def clean(t):
     t = re.sub(r"[.,!]", "", t); t = FIX.get(t.lower(), t); t = re.sub(r"^i('m)?$", lambda m: "I" + (m.group(1) or ""), t)
     return t if CLEAN else t.upper()
