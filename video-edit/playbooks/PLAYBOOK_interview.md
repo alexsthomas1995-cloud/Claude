@@ -9,6 +9,12 @@ One editor at a time. No parallel editors and no rush batches. Quality comes fir
 
 ---
 
+## Content Tracker rule (Alex, 17 Dec) — check before, record after
+Tracker: Content Tracker sheet `1LJ__lNDY1rGM4KlOWU0xgEpJhTWS3IB5nRgGWIqi1fE`.
+Alex: "It has to check the tracker to see if this video is already edited. So it knows it's not redoing something." / "every edited video should be properly recorded in the tracker. And then before doing a video, it should be checked to make sure it wasn't already done. So this is important."
+1. **Before editing any raw video**, search the tracker (all tabs) for that raw's file name / source. If a row says it's already edited, don't redo it. Revisions Alex asked for are fine; note them on the same row.
+2. **Every edited video gets recorded in the tracker** when its cut is delivered: the source raw file name, the cut name, the Drive link(s) and the status. Update the same row on every new version.
+
 ## A. Automatic fails
 
 These fail QA. Fix them before handover.

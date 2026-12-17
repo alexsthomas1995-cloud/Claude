@@ -11,6 +11,12 @@ must rebuild an old cut or look up a past detail. Paths are relative to `video-e
 - `playbooks/PLAYBOOK.md` is retired. Playbooks are living files: add every Alex correction there right away (dated, his words).
 - Every cut passes the playbook's Self-review before the review page.
 
+## Content Tracker rule (Alex, 17 Dec) — check before, record after
+Tracker: Content Tracker sheet `1LJ__lNDY1rGM4KlOWU0xgEpJhTWS3IB5nRgGWIqi1fE`.
+Alex: "It has to check the tracker to see if this video is already edited. So it knows it's not redoing something." / "every edited video should be properly recorded in the tracker. And then before doing a video, it should be checked to make sure it wasn't already done. So this is important."
+1. **Before editing any raw video**, search the tracker (all tabs) for that raw's file name / source. If a row says it's already edited, don't redo it. Revisions Alex asked for are fine; note them on the same row.
+2. **Every edited video gets recorded in the tracker** when its cut is delivered: the source raw file name, the cut name, the Drive link(s) and the status. Update the same row on every new version.
+
 ## Usage rules (Alex, 17 Dec) — same quality, less usage
 1. **One fresh session per batch** (a day's footage or one revision round), not one endless chat. Memory lives in this file and the playbooks; write any correction into the playbook immediately so nothing lives only in chat.
 2. **Look at stills as contact sheets**: tile ~12 stills per image (e.g. ffmpeg `tile=4x3`, each still ~270 px wide, with timestamps). Open a full-size still only where something looks off or a caption must be read exactly. Captions are still verified word by word against the audio separately.
