@@ -177,4 +177,4 @@ The editor reviews its own work like a second editor would. A cut only goes to t
 3. **Measure the sound:** chk.py on every cut (all OK), loudness −14 LUFS / ≤ −1.5 dBTP, music audible under voice, no clicks or static in the first 3 s.
 4. If a cut fails the same check twice, stop and flag it for Alex instead of looping.
 
-_Past review notes are NOT re-read per cut (usage). A weekly check turns repeat notes into new rules in this file; just follow the file._
+_Past review notes are NOT re-read per cut (usage). A weekly check suggests new rules from repeat notes; Alex approves before they are added here. Just follow the file._
