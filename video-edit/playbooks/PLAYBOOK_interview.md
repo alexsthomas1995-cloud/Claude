@@ -181,3 +181,10 @@ _Past review notes are NOT re-read per cut (usage). A weekly check suggests new 
 
 _Usage rules (17 Dec): see HANDOFF.md "Usage rules" — fresh session per batch, contact sheets, reviewer second pass only on fixes, revisions re-check only changed parts + their joins + music continuity, quiet tool output. Same checks, less usage._
 
+
+## Alex correction 2026-12-17 (DJI 12-5 #0004): "she said uh at 4 second. remove. at 50 seconds it gets cutoff, she doesnt said it, are you checking audio too? remove the card game promotion (as per new playbook rules did you check?)" + "but find out why its happening"
+Causes and the process fixes now required:
+- **Filler missed:** Whisper large-v3 silently drops "uh/um", so a filler check that only reads the Whisper words passes. Fix: run filler detection on audio, not words: transcribe each cut's first 3 s and every join with `initial_prompt="Um, uh, like, you know, I, I mean..."` (verbatim-prompted) AND flag any voiced span ≥120 ms with no Whisper word; cut or re-time anything found.
+- **Sentence cut off at a join:** out-points were picked from Whisper word ends (often early) and snapped to the quietest 30 ms nearby, which can be a dip *inside* a word; the QA re-transcription "read through" the clipped word. Fix: `interview/tools/chk2.py <spec>` (≥150 ms tail after the last sound, quiet at the out) must print OK for every cut before upload — a FAIL blocks the upload; when there is no pause to cut in, move the join to the next real pause instead. Also re-transcribe a 3 s window around every join and compare word-for-word with the caption.
+- **Card-game bubble kept:** the 17 Dec playbook changes were pushed after the batch started and the branch wasn't re-pulled before rendering/uploading (queued notifications weren't read either). Fix: `git pull` + re-read HANDOFF + this playbook, and read queued notifications, right before every render batch AND again right before upload.
+- **Naming (17 Dec):** every cut's file name contains its source DJI file name (e.g. `DJI_20261207132226_0004_D cut v2.mp4`) so the review page links the cut to its raw.
