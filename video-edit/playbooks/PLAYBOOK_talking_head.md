@@ -48,3 +48,11 @@ If a cut fails the same check twice, stop and flag it for Alex.
 
 ## Reference accounts (17 Dec)
 Quinlan Walther, Mel Robbins, Chris Williamson (headline box + small captions + long holds), Diary of a CEO (hook headline, reactions), Jay Shetty (cinematic B&W + music; reference for voiceover/lifestyle reels, not talking heads). Music stays under every talking head.
+
+## Repeat feedback from the review page (Dec 5–16, added 17 Dec) — these came up again and again
+- **Cut filler and repeats.** "I think", "like", stutters, false starts, a line said twice, and Kelvin lines that add nothing ("stimulus and reaction"). Go straight to the point; keep a pause/word only if it carries real emotion.
+- **Clean the voice every time.** Alex flagged "not crispy / background noise / low voice / staticky start" 4 times. Run DeepFilterNet3 (blend ~85/15 with dry), gentle high-pass ~90 Hz, master −14 LUFS. Listen to the first 3 s for static.
+- **Music must fit the mood** (playful vs peaceful vs dramatic) and be clearly audible under the voice. When unsure of the mood, give Alex 3 options on the review page.
+- **Teaching videos plug the podcast:** a CTA in the post description to hear more on the podcast, and an end-screen callout to "The Connection Lab Podcast w/ Alex T".
+- **Covers/thumbnails/first frame:** pick a warm, inviting frame (smile, open face), never a serious or mid-blink face.
+- **Subjective look changes** (header style, colours, music, covers): show 3–5 options on the review page for Alex to pick, instead of one guess.

@@ -157,3 +157,11 @@ Studied: Beyhan, Istanbul (921K likes, 60 s), Edith, San Diego (186K, 82 s), Vas
 - **Length 60–85 s is fine** when it's a real story; the strongest ones are confessions.
 - **Ending:** end on the guest's last strong line. No name/"where are you from" ending (Alex, 17 Dec).
 - Content note (for shooting, not editing): all three top reels are relationship confessions/regret ("Your last breakup… your fault or theirs?").
+
+## Repeat feedback from the review page (Dec 5–16, added 17 Dec)
+- **#1 repeat failure: sentences cut off before the guest finishes** (flagged on 0302, 0311, 0102, 0207). Run `chk.py` on EVERY cut before hand-off, every cut must show OK (≥150 ms tail). Paste the chk.py output into edit_notes. A cut with any FAIL does not go to the review page.
+- **Get straight to the point** (flagged 6+ times): interviewer stutters/repeats, guest restating the question, "I guess", "yeah and", trailing "that's the one I'm talking about" — cut. See the 5 Dec section.
+- **No dead air before the question** (0102 had 1 s): the question starts on frame 1.
+- **Captions inside the safe zone** (flagged twice): check every caption against x 60–900, y 220–1450.
+- **Colour:** if the grade looks off, show Alex 3 looks to pick.
+- **Plug the podcast in the post description** when the topic matches a podcast episode (e.g. masculine energy).
