@@ -4,6 +4,13 @@ Paths below are relative to `video-edit/`. Scripts were written for a scratchpad
 `th/` = `talking-head/`, `th/aud/` = `talking-head/words/`, `k05`/`k09` = `interview/k05|k09`, `rc/` = `interview/`.
 Adjust paths when re-running. Source videos are NOT in git — re-download from Drive.
 
+## READ FIRST — style update 2026-12-17 (Alex)
+The playbooks were rewritten today and OVERRIDE any older style notes further down this file (b-roll, caption styles, hook text, CTA bubble).
+- Street interviews → `playbooks/PLAYBOOK_interview.md`: Dose of Society-inspired. Big centered question at the start (Alex yellow) over the guest's reacting face, small low answer captions above the mic, keep top-left wordmark + punch-ins, NO card-game bubble, no name ending, slower only around strong emotion.
+- Talking heads → `playbooks/PLAYBOOK_talking_head.md`: headline box naming the topic for the whole video, camera switches on the thought (not a timer), clean serif captions (a3v7 `CAPC`), music always, NO b-roll until Alex's own library is ready.
+- Both playbooks are living files: add every Alex correction there (dated, his words) before re-rendering.
+- `playbooks/PLAYBOOK.md` is retired.
+
 ## Rules
 - Read `playbooks/PLAYBOOK_interview.md` (street interviews) and `playbooks/PLAYBOOK_talking_head.md` (talking heads). They are different styles.
 - Never use Descript for anything posted (720p, colour shift, logo).
