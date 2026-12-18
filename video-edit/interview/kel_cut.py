@@ -170,6 +170,6 @@ open(f"{W}/caption_text.txt", "w").write("\n".join(f"[{s}] {t}" for s, t in txtl
 run(f"cd {W} && ffmpeg -nostdin -v error -y -f concat -safe 0 -i segs/list.txt -i master.wav -filter_complex "
     f"\"[0:v]subtitles=captions.ass:fontsdir=/usr/share/fonts/truetype/croscore,format=yuv420p[v]\" -map \"[v]\" -map 1:a "
     f"-t {END:.3f} -c:v libx264 -preset medium -crf 17 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 "
-    f"-color_range tv -c:a aac -b:a 256k -movflags +faststart {OUT}")
-d = subprocess.run(f"ffprobe -v error -show_entries format=duration -of csv=p=0 {OUT}", shell=True, capture_output=True, text=True).stdout.strip()
+    f"-color_range tv -c:a aac -b:a 256k -movflags +faststart \"{OUT}\"")
+d = subprocess.run(f"ffprobe -v error -show_entries format=duration -of csv=p=0 \"{OUT}\"", shell=True, capture_output=True, text=True).stdout.strip()
 print("DONE", OUT, "dur", d, "cuts", len(plan), "END", round(END, 2))
