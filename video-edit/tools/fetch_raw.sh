@@ -7,16 +7,23 @@
 #   and checks the md5 after each download.
 # - manifest.tsv in the cache: id, file, bytes, when, session. Check it before fetching anything.
 # - Never use anonymous share links (drive.usercontent) or Drive copies to get around quota.
-set -euo pipefail
+set -euo pipefail; set +x  # never trace: the sign-in values must not be printed
 ID=$1; LINK=${2:-}
 C=${RAW_CACHE:-$HOME/raw-cache}; mkdir -p "$C/.p"
 RC=${RCLONE:-$(command -v rclone || echo /tmp/claude-0/s/462456470915/scratchpad/bin/rclone)}
 for v in RCLONE_DRIVE_READ_TOKEN DRIVE_READ_CLIENT_ID DRIVE_READ_CLIENT_SECRET; do
   [ -n "${!v:-}" ] || { echo "$v is not set: Alex's read sign-in is missing (HANDOFF.md, Drive downloads)."; exit 2; }; done
-hit=$(awk -F'\t' -v i="$ID" '$1==i{print $2}' "$C/manifest.tsv" 2>/dev/null | tail -1)
+# newer rclone prints the token wrapped in base64 ({"token": "..."}); accept both forms
+TOKJ=$(python3 -I -c '
+import os,json,base64
+t=os.environ["RCLONE_DRIVE_READ_TOKEN"].strip()
+try: json.loads(t); print(t)
+except Exception:
+    d=json.loads(base64.b64decode(t+"=="))["token"]; print(d if isinstance(d,str) else json.dumps(d))')
+hit=$(awk -F'\t' -v i="$ID" '$1==i{print $2}' "$C/manifest.tsv" 2>/dev/null | tail -1 || true)
 if [ -z "$hit" ] || [ ! -s "$C/$hit" ]; then
   # download into a per-id folder so the Drive name is kept, then move into the cache
-  "$RC" --config /dev/null --drive-scope drive.readonly --drive-token "$RCLONE_DRIVE_READ_TOKEN" \
+  "$RC" --config /dev/null --drive-scope drive.readonly --drive-token "$TOKJ" \
     --drive-client-id "$DRIVE_READ_CLIENT_ID" --drive-client-secret "$DRIVE_READ_CLIENT_SECRET" \
     backend copyid :drive: "$ID" "$C/.p/$ID/" --retries 10 --low-level-retries 20 \
     --multi-thread-streams 4 -q 2>&1 | grep -v -i token || true
