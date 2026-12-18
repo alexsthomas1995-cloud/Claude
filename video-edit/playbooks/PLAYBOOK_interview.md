@@ -201,3 +201,9 @@ Causes and the process fixes now required:
 
 ## Raw downloads — rule 2026-12-17 (Alex)
 Raws come only through `tools/fetch_raw.sh` (signed in as Alex, downloaded once, kept in ~/raw-cache). No anonymous share links, no Drive copies. Check the tracker and `~/raw-cache/manifest.tsv` first; never pull a raw another editor owns. Details: HANDOFF.md.
+
+### Lessons 2026-12-18 (12-5 v2 and the 0009 podcast)
+- **Question placement:** the big question must never cover a face. For group or low-framed shots (e.g. 0007, a parent holding a baby) set `q_y` in the spec (0007 uses 1560) and check stills at each question.
+- **Follow-up questions:** show long follow-ups one line at a time (kel_cut.py does this for A cuts with `\N`, timed by line length) so they never overflow the frame.
+- **Long-form A/V sync:** slice audio and video on the same frame grid. Selecting video by time (`between(t, a, b-0.5/fps)`) drops about half a frame per join; over 128 joins that is ~2 s of lip-sync drift, and `-shortest` then cuts off the ending. `podcast/p0009/build.sh` now selects by frame number (`between(n, i0, i0+nf-1)`) and cuts the audio on the same frames. After every long-form build, check that the video frame count equals the audio length × fps and that the closing line is present.
+- **Reviewer false positives:** a 0.04 s word, or a low-confidence (<0.5) echo such as "ourselves. self", is a Whisper artefact. Confirm against the raw word list and the audio before cutting.

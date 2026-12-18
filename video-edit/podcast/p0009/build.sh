@@ -13,11 +13,13 @@ import json, sys, numpy as np, soundfile as sf
 E = json.load(open(sys.argv[1])); keep = E["keep"]; FPS = E["fps"]
 x, sr = sf.read("a48.wav", dtype="float64"); x = x.mean(1)          # dual-mono lav -> mono
 out = []; fd = int(0.008 * sr)
-for a, b in keep:
-    n = int(round((b - a) * FPS) * sr / FPS); s = x[int(round(a * sr)):int(round(a * sr)) + n].copy()
+sel = []
+for a, b in keep:                                   # slice audio and video on the SAME frame grid (no A/V drift)
+    i0 = int(round(a * FPS)); nf = int(round((b - a) * FPS)); sel.append(f"between(n,{i0},{i0 + nf - 1})")
+    st = int(round(i0 * sr / FPS)); n = int(round((i0 + nf) * sr / FPS)) - st; s = x[st:st + n].copy()
     s[:fd] *= np.linspace(0, 1, fd); s[-fd:] *= np.linspace(1, 0, fd); out.append(s)
 y = np.concatenate(out); sf.write("cut.wav", y, sr, subtype="FLOAT"); print("audio", round(len(y) / sr, 2))
-expr = "+".join(f"between(t,{a:.4f},{b - 0.5 / FPS:.4f})" for a, b in keep)
+expr = "+".join(sel)
 open("select.txt", "w").write(expr)
 PY
 ffmpeg -nostdin -v error -y -i cut.wav -af "highpass=f=80,arnndn=m=$RNN:mix=0.85,equalizer=f=250:t=o:w=1.2:g=-3,equalizer=f=3500:t=o:w=1.5:g=2,highshelf=f=10000:g=1.5,deesser=i=0.4:m=0.5:f=0.5,acompressor=threshold=-20dB:ratio=3:attack=8:release=120:knee=6,loudnorm=I=-14:TP=-1.5:LRA=8" -ar 48000 -c:a pcm_f32le m1.wav
