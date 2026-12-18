@@ -118,6 +118,7 @@ def fsz(t):
     w = max(width(l) for l in t.split("\\N")); return 86 if w <= MAXW else max(66, int(86 * MAXW / w))
 NEW = spec.get("style") == "dec17"   # 17 Dec playbook: BIG 1-2-word opening question, small low answer captions, no bubble
 if NEW: POS = {"A": (540, 1370), "G": (540, 1370)}
+QY = spec.get("q_y", 960)   # opening-question centre y; move it when a face sits at mid-frame
 def bigq(p, ws, s_out, e_out):
     """opening question as BIG centred yellow text, 1-2 words at a time, timed to the spoken words"""
     toks = (" ".join(t for t, _ in p["cap"]).replace("\\N", " ") if p["cap"] else clean("".join(w["w"] for w in ws))).split()
@@ -132,8 +133,8 @@ def bigq(p, ws, s_out, e_out):
     for j, (txt, a) in enumerate(grp):
         st = s_out if j == 0 else s_out + max(0, a - p["a"])
         en = s_out + grp[j + 1][1] - p["a"] if j + 1 < len(grp) else e_out
-        ev.append(f"Dialogue: 1,{ts(st)},{ts(en)},SH,,0,0,0,,{{\\an5\\pos(543,965)\\blur8\\fs116}}{txt}")
-        ev.append(f"Dialogue: 2,{ts(st)},{ts(en)},A,,0,0,0,,{{\\an5\\pos(540,960)\\fs116}}{txt}")
+        ev.append(f"Dialogue: 1,{ts(st)},{ts(en)},SH,,0,0,0,,{{\\an5\\pos(543,{QY+5})\\blur8\\fs116}}{txt}")
+        ev.append(f"Dialogue: 2,{ts(st)},{ts(en)},A,,0,0,0,,{{\\an5\\pos(540,{QY})\\fs116}}{txt}")
     return " ".join(t for t, _ in grp)
 for i, p in enumerate(plan):
     s_out = marks[i]; dur = p["n"] / FPS; e_out = s_out + dur + (HOLD if i == len(plan) - 1 else 0)
@@ -148,6 +149,10 @@ for i, p in enumerate(plan):
         caps = [(wrap2(clean("".join(w["w"] for w in ws).strip())), ws[0]["a"], ws[-1]["b"])]
     elif not p["cap"]:
         caps = phrases(ws)
+    if NEW and p["sp"] == "A" and len(caps) == 1 and "\\N" in caps[0][0]:
+        # follow-up questions: one short line at a time (safe zone x 60-900), timed by length over the cut
+        ls = caps[0][0].split("\\N"); tot = sum(len(l) for l in ls); t0 = p["a"]; span = p["n"] / FPS - 0.2; caps = []
+        for l in ls: caps.append((l, t0, 0)); t0 += span * len(l) / tot
     txtlog.append((p["sp"], " ".join(c[0].replace("\\N", " ") for c in caps)))
     for k, (txt, a, b) in enumerate(caps):
         st = s_out if k == 0 else s_out + max(0, a - p["a"])

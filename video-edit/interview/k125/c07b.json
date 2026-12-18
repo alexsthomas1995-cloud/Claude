@@ -225,29 +225,26 @@
    ]
   ],
   [
-   161.25,
+   162.31,
    166.1,
    "G",
    [
     [
-     "That would be",
-     161.25
-    ],
-    [
-     "afraid of change?",
-     161.7
-    ],
-    [
      "Don't have babies",
-     162.44
+     162.33
     ],
     [
      "if you're afraid of change.",
      163.88
     ]
+   ],
+   [
+    0.02,
+    0.008
    ]
   ]
  ],
  "music_db": -22,
- "style": "dec17"
+ "style": "dec17",
+ "q_y": 1560
 }
