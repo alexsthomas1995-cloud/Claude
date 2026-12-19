@@ -226,3 +226,16 @@ Raws come only through `tools/fetch_raw.sh` (signed in as Alex, downloaded once,
 - This is a test until Alex approves it. Don't make it the default for other cuts yet.
 - 0006 v4 note (Alex): "I actually liked the part where she said blue and red." When you shorten a cut, keep vivid, concrete lines (an image or an example) ahead of abstract ones. Cut the abstract line first.
 - This applies to every dec17 cut: the big opening question is now timed the same way. Before, whenever the word counts didn't match, the words were spaced evenly, which put the 0006 and 0008 questions about 0.3 s late.
+
+### Podcast audio (Alex 19 Dec, 0009 podcast v2): "the audio in the original sounds better"
+- He was right. We compared the v1 master with the same cut taken straight from the raw at the same loudness:
+  - RNNoise 85 %, EQ (−3 dB at 250 Hz, +2 dB at 3.5 kHz, +1.5 dB shelf at 10 kHz) and the de-esser left the voice 3–4 dB brighter above 3 kHz and 2.6 dB thinner below 150 Hz.
+  - 3:1 compression flattened the dynamics: the spread between normal and loud speech dropped from 7.7 to 4.9 dB.
+  - RNNoise didn't lower the noise in the pauses at all (−47.8 vs −47.5 dB), so it only added artifacts.
+- Rule for long-form podcasts with a good lav:
+  - Keep the raw sound. No RNNoise, EQ or de-esser.
+  - Use only `highpass=f=60` and gentle compression (`acompressor` threshold −18 dB, ratio 1.5, attack 20, release 250).
+  - Set the gain to −14 LUFS and finish with `alimiter limit=0.7`. Its overshoot lands true peak around −2 dBTP.
+- Only add noise reduction or EQ when a measurement shows the problem: hiss or hum in the pauses, boom, harsh S's. Always A/B against the raw at the same loudness before you keep it.
+- Audio-only fix: swap the new track onto the old master (`-map 0:v -map 1:a -c:v copy`). That's safe because audio and video come from the same frame grid; check that the durations match.
+- Long-form preview under 9 MB: 640×360 at about 22 kbps video, plus 56 kbps mono AAC, so the audio can still be judged.

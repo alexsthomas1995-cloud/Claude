@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # build.sh <src.mp4> <edl.json> <workdir> <out_master.mp4>
 # Kel 12-5 raw 0009 long-form podcast: EDL cut (frame-exact, 8 ms audio fades), clean audio
-# (RNNoise 85 % + EQ + de-ess + comp, -14 LUFS / -1 dBTP), 16:9 1920x1080 with the guest framed head-to-waist
+# (light: highpass 60 + gentle 1.5:1 comp, -14 LUFS, ~-2 dBTP; v1 used RNNoise+EQ+de-ess, Alex preferred the raw sound), 16:9 1920x1080 with the guest framed head-to-waist
 # (crop 1728x1900 @ y 480 of the 1728x3072 source, scaled to 1080 high) over a blurred fill of the same footage.
 set -euo pipefail
 SRC=$1; EDL=$2; W=$3; OUT=$4
@@ -22,14 +22,18 @@ y = np.concatenate(out); sf.write("cut.wav", y, sr, subtype="FLOAT"); print("aud
 expr = "+".join(sel)
 open("select.txt", "w").write(expr)
 PY
-ffmpeg -nostdin -v error -y -i cut.wav -af "highpass=f=80,arnndn=m=$RNN:mix=0.85,equalizer=f=250:t=o:w=1.2:g=-3,equalizer=f=3500:t=o:w=1.5:g=2,highshelf=f=10000:g=1.5,deesser=i=0.4:m=0.5:f=0.5,acompressor=threshold=-20dB:ratio=3:attack=8:release=120:knee=6,loudnorm=I=-14:TP=-1.5:LRA=8" -ar 48000 -c:a pcm_f32le m1.wav
-python3 -I - <<'PY'
+ffmpeg -nostdin -v error -y -i cut.wav -af "highpass=f=60,acompressor=threshold=-18dB:ratio=1.5:attack=20:release=250:knee=6" -ac 2 -c:a pcm_f32le m1.wav
+python3 - <<'PY'
 import subprocess, re
-o = subprocess.run("ffmpeg -hide_banner -i m1.wav -af ebur128=peak=true -f null - 2>&1", shell=True, capture_output=True, text=True).stdout
-I = float(re.findall(r"I:\s+(-?[0-9.]+) LUFS", o)[-1]); P = float(re.findall(r"Peak:\s+(-?[0-9.]+) dBFS", o)[-1])
-g = min(-14 - I, -1.0 - P)
-subprocess.run(f"ffmpeg -nostdin -v error -y -i m1.wav -af volume={g:.2f}dB,alimiter=limit=0.89:level=false -ac 2 -c:a pcm_s24le master.wav", shell=True, check=True)
-print("I", I, "peak", P, "gain", round(g, 2))
+def meas(f):
+    o = subprocess.run(f"ffmpeg -hide_banner -i {f} -af ebur128=peak=true -f null - 2>&1", shell=True, capture_output=True, text=True).stdout
+    return float(re.findall(r"I:\s+(-?[0-9.]+) LUFS", o)[-1])
+g = -14 - meas("m1.wav")
+for _ in range(4):   # the limiter eats a little loudness: iterate to -14 +-0.1
+    subprocess.run(f"ffmpeg -v error -y -i m1.wav -af volume={g:.2f}dB,alimiter=limit=0.7:level=false:attack=3:release=80 -c:a pcm_s24le master.wav", shell=True, check=True)
+    I = meas("master.wav"); print("I", I)
+    if abs(I + 14) < 0.12: break
+    g += -14 - I
 PY
 ffmpeg -hide_banner -i master.wav -af ebur128=peak=true -f null - 2>&1 | grep -E "^\s+(I|Peak):" | tail -2
 nice -n 5 ffmpeg -nostdin -v error -y -i "$SRC" -i master.wav -filter_complex \
