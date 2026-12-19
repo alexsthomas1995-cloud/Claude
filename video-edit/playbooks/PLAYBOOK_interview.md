@@ -239,3 +239,9 @@ Raws come only through `tools/fetch_raw.sh` (signed in as Alex, downloaded once,
 - Only add noise reduction or EQ when a measurement shows the problem: hiss or hum in the pauses, boom, harsh S's. Always A/B against the raw at the same loudness before you keep it.
 - Audio-only fix: swap the new track onto the old master (`-map 0:v -map 1:a -c:v copy`). That's safe because audio and video come from the same frame grid; check that the durations match.
 - Long-form preview under 9 MB: 640×360 at about 22 kbps video, plus 56 kbps mono AAC, so the audio can still be judged.
+
+### Lessons 19 Dec (12-17 cuts: 0007, 0001, 0011)
+- An answer to a later follow-up (advice, "what would you tell someone…") needs Kel's follow-up kept as a small yellow A cut in front of it. Without it a stranger can't tell why the guest switches topic (the reviewer flagged both 0007 and 0011).
+- Music at `music_db` −6 measured about −39 dBFS in pauses on a quiet speaker. Measure the pauses on every cut and aim for about −36 (0007 needed −3).
+- Whisper invents a filler at hard joins ("like", "and", "to", "think") even when the energy shows silence. Settle each one with edge.py before moving a cut. Real leaks found this way: the /st/ of "just" and the /s/ of "else" run 0.2–0.3 s past Whisper's word end, so put the out-point after the hiss, not at the word end.
+- Big DJI raws: extract the cut WAV at 48 kHz (kel_cut asserts it). A 16 kHz WAV is only for Whisper.
