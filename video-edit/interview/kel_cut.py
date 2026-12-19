@@ -139,14 +139,51 @@ def fsz(t):
     w = max(width(l) for l in t.split("\\N")); return 86 if w <= MAXW else max(66, int(86 * MAXW / w))
 NEW = spec.get("style") == "dec17"   # 17 Dec playbook: BIG 1-2-word opening question, small low answer captions, no bubble
 if NEW: CY = spec.get("cap_y", 1370); POS = {"A": (540, CY), "G": (540, CY)}   # cap_y: lower the answer captions when a face sits at 1370 (e.g. close-ups with a child on a lap)
+BIGG = NEW and spec.get("g_big", False); BFS = spec.get("g_fs", 100)   # big interviewee captions (style test, 19 Dec)
 QY = spec.get("q_y", 960)   # opening-question centre y; move it when a face sits at mid-frame
+WEAK = set("a an the of to in on at for with and but or so as my your our their his her its I how what which who when where is are was".split())
+def align(toks, ws, a0, b0):
+    """start time of each caption token, taken from the transcript word it matches (char-level alignment); gaps interpolated"""
+    import difflib
+    nz = lambda x: re.sub(r"[^a-z0-9]", "", x.lower())
+    tc, ti = "", []
+    for k, t in enumerate(toks): n = nz(t); tc += n; ti += [k] * len(n)
+    wc, wt = "", []
+    for w in ws: n = nz(w["w"]); wc += n; wt += [w["a"]] * len(n)
+    out = [None] * len(toks)
+    for bl in difflib.SequenceMatcher(None, tc, wc, autojunk=False).get_matching_blocks():
+        for d in range(bl.size):
+            k = ti[bl.a + d]
+            if out[k] is None and (bl.a + d == 0 or ti[bl.a + d - 1] != k): out[k] = wt[bl.b + d]
+    known = [(k, t) for k, t in enumerate(out) if t is not None]
+    if not known: return [a0 + (b0 - a0) * k / max(1, len(toks)) for k in range(len(toks))]
+    for k in range(len(toks)):
+        if out[k] is None:
+            lo = max([q for q in known if q[0] < k], default=None, key=lambda q: q[0]); hi = min([q for q in known if q[0] > k], default=None, key=lambda q: q[0])
+            if lo and hi: out[k] = lo[1] + (hi[1] - lo[1]) * (k - lo[0]) / (hi[0] - lo[0])
+            else: out[k] = (lo or hi)[1]
+    for k in range(1, len(out)): out[k] = max(out[k], out[k-1])
+    return out
+def chunks(toks):
+    """split one caption phrase into 1-3-word lines: few lines, no 1-word orphans, never end a line on a weak word"""
+    T = len(toks); best = {T: (0, [])}
+    for j in range(T - 1, -1, -1):
+        cands = []
+        for n in (1, 2, 3):
+            if j + n > T: break
+            s = " ".join(toks[j:j + n]); last = toks[j + n - 1]; c = 1 + best[j + n][0]
+            if n == 1 and T > 1: c += 0.5 if len(last) >= 8 else 2.5
+            if j + n < T and nz0(last) in WEAK: c += 3
+            if j + n < T and any(t[-1] in ",.?!" for t in toks[j:j + n - 1]): c += 2
+            if width(s, 80) > MAXW: c += 100
+            cands.append((c, [n] + best[j + n][1]))
+        best[j] = min(cands)
+    return best[0][1]
+nz0 = lambda x: re.sub(r"[^A-Za-z']", "", x).lower() if re.sub(r"[^A-Za-z']", "", x) != "I" else "I"
 def bigq(p, ws, s_out, e_out):
     """opening question as BIG centred yellow text, 1-2 words at a time, timed to the spoken words"""
     toks = (" ".join(t for t, _ in p["cap"]).replace("\\N", " ") if p["cap"] else clean("".join(w["w"] for w in ws))).split()
-    t0 = [w["a"] for w in ws]
-    if len(t0) != len(toks):   # spread evenly over the spoken span when token counts differ
-        a, b = (ws[0]["a"], ws[-1]["b"]) if ws else (p["a"], p["a"] + p["n"] / FPS)
-        t0 = [a + (b - a) * k / len(toks) for k in range(len(toks))]
+    t0 = align(toks, ws, p["a"], p["a"] + p["n"] / FPS)
     grp = []; k = 0
     while k < len(toks):
         n = 1 if len(toks[k]) >= 7 or k + 1 == len(toks) or len(toks[k + 1]) >= 8 else 2
@@ -162,9 +199,10 @@ for i, p in enumerate(plan):
     if NEW and i == 0 and p["sp"] == "A":
         ws0 = [w for w in words if p["a"] - 0.05 <= (w["a"] + w["b"]) / 2 < p["a"] + dur]
         txtlog.append(("A", bigq(p, ws0, s_out, e_out))); continue
-    ws = [w for w in words if p["a"] - 0.05 <= (w["a"] + w["b"]) / 2 < p["a"] + dur]
+    ws = [w for w in words if p["a"] - 0.05 <= (w["a"] + w["b"]) / 2 < p["a"] + dur]; PIN = set()
     if p["cap"]:   # explicit captions: [[text, src_time], ...] (text may hold \\N)
-        caps = [(wrap2(t) if "\\N" not in t else t, max(p["a"], st), 0) for t, st in p["cap"]]
+        PIN = {t.lstrip("!") for t, _ in p["cap"] if t.startswith("!")}   # "!text": keep the spec time (Whisper start was wrong)
+        caps = [(wrap2(t.lstrip("!")) if "\\N" not in t else t.lstrip("!"), max(p["a"], st), 0) for t, st in p["cap"]]
     elif not ws: continue
     elif p["sp"] == "A":   # whole question on one screen (up to 2 lines), held for the segment
         caps = [(wrap2(clean("".join(w["w"] for w in ws).strip())), ws[0]["a"], ws[-1]["b"])]
@@ -175,13 +213,24 @@ for i, p in enumerate(plan):
         ls = caps[0][0].split("\\N"); tot = sum(len(l) for l in ls); t0 = p["a"]; span = p["n"] / FPS - 0.2; caps = []
         for l in ls: caps.append((l, t0, 0)); t0 += span * len(l) / tot
     txtlog.append((p["sp"], " ".join(c[0].replace("\\N", " ") for c in caps)))
+    if BIGG and p["sp"] == "G":   # 19 Dec (Alex): interviewee captions much bigger, 1-3 words per line, word-timed
+        seg_end = p["a"] + dur; big = []
+        alltok = [(k, t) for k, (txt, _, _) in enumerate(caps) for t in txt.replace("\\N", " ").split()]
+        tt = align([t for _, t in alltok], ws, p["a"], seg_end); j = 0
+        for k, (txt, a, _) in enumerate(caps):
+            toks = txt.replace("\\N", " ").split(); tms = tt[j:j + len(toks)]; j += len(toks); q = 0
+            for n in chunks(toks):
+                big.append((" ".join(toks[q:q + n]), max(a, tms[q]) if q == 0 and txt.replace("\\N", " ") in PIN else tms[q], 0)); q += n
+        caps = big
     for k, (txt, a, b) in enumerate(caps):
         st = s_out if k == 0 else s_out + max(0, a - p["a"])
         en = (s_out + caps[k+1][1] - p["a"]) if k + 1 < len(caps) else e_out - (0.45 if i == len(plan) - 1 else 0)
         x, yy = POS[p["sp"]]; fs = 58 if NEW else fsz(txt)
+        if BIGG and p["sp"] == "G": fs = min(BFS, int(BFS * MAXW / max(1, width(txt, BFS))))
         if NEW: txt = txt.replace("\\N", " ")
         ev.append(f"Dialogue: 1,{ts(st)},{ts(en)},SH,,0,0,0,,{{\\an2\\pos({x+2},{yy+3})\\blur{4 if NEW else 5}\\fs{fs}}}{txt}")
-        ev.append(f"Dialogue: 2,{ts(st)},{ts(en)},{p['sp']},,0,0,0,,{{\\an2\\pos({x},{yy})\\fs{fs}}}{txt}")
+        ol = "\\bord5\\3c&H000000&" if BIGG and p["sp"] == "G" else ""
+        ev.append(f"Dialogue: 2,{ts(st)},{ts(en)},{p['sp']},,0,0,0,,{{\\an2\\pos({x},{yy})\\fs{fs}{ol}}}{txt}")
 ev.append(f"Dialogue: 3,{ts(0)},{ts(END+1)},SH,,0,0,0,,{{\\an7\\pos(62,232)\\fs46\\fsp3\\blur4}}THE\\NCONNECTION\\NLAB")
 ev.append(f"Dialogue: 4,{ts(0)},{ts(END+1)},WM,,0,0,0,,{{\\an7\\pos(60,230)}}THE\\NCONNECTION\\NLAB")
 if spec.get("cta") is not None and not NEW:

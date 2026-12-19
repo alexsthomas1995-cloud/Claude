@@ -214,3 +214,15 @@ Raws come only through `tools/fetch_raw.sh` (signed in as Alex, downloaded once,
 - When you remove an interviewer question, re-check the next answer's start: an echo of the question's last word ("…afraid of change") can sit right before it.
 - "is there music? make it louder": the bed at −22 dB is ducked so hard it reads as no music. For an audible bed use about −6 dB in the spec (pauses ≈ −36 dBFS) and measure pauses before and after.
 - Long single-speaker cuts (0008, 19 Dec "do more zoom ins, closer"): `zooms[i]` can be a list of `[t_abs, zoom, cx, cy]` keyframes, giving several framings inside one cut (video only, audio untouched). Change framing only in a word gap at a sentence break; alternate zooms so neighbouring shots never share a zoom (same zoom = jump cut), including across cut boundaries. Pieces are cut by frame number, so there is no repeated frame at the change; check with a tblend near-duplicate scan.
+
+### 19 Dec — big interviewee captions (Alex, testing on 0008 v4)
+- Alex: "new caption style for interviewee, where its much bigger, 1-3 words max per line." In kel_cut.py, set spec `"g_big": true` (with `style: dec17`). The interviewee captions are then white at about 100 px (`g_fs`, normally 58), one line, 1–3 words.
+- Each caption phrase is split into the fewest 1–3-word lines that read naturally. Avoid one-word leftovers, and don't end a line on a weak word (a, the, of, in, I, how, what…): "We have | a lot | of conditioning", not "We have a | lot of conditioning".
+- Each line appears on its first spoken word. Times come from matching the caption text to the Whisper words, not from even spacing.
+- Whisper sometimes starts a word too early, stretching it back over the pause before it (0008: "and" at 85.72, really 86.42). Fix by hand: put "!" before that caption text in the spec ("!And what that means is") and set its time; the "!" pins that time. Don't detect silences inside words automatically: on 0008 that moved "really" a full second late.
+- White interviewee captions get a 5 px black outline (`\bord5`), so they stay readable over light clothes.
+- A long chunk shrinks to fit the safe zone (width ≤ 740 around x 540, so x 170–910). Keep the minimum around 80 px; if it would go smaller, use more chunks.
+- Interviewer captions stay as they were: the big yellow opening question, and small yellow follow-ups.
+- This is a test until Alex approves it. Don't make it the default for other cuts yet.
+- 0006 v4 note (Alex): "I actually liked the part where she said blue and red." When you shorten a cut, keep vivid, concrete lines (an image or an example) ahead of abstract ones. Cut the abstract line first.
+- This applies to every dec17 cut: the big opening question is now timed the same way. Before, whenever the word counts didn't match, the words were spaced evenly, which put the 0006 and 0008 questions about 0.3 s late.

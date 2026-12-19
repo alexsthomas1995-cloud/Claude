@@ -1,0 +1,320 @@
+{
+ "src": "raw/0008.mp4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/k125/a0008.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/k125/t0008.json",
+ "music": "/tmp/claude-0/s/462456470915/scratchpad/k125/mus/bedA.mp3",
+ "music_off": 30,
+ "cta": null,
+ "hold": 1.0,
+ "cuts": [
+  [
+   0.7,
+   3.95,
+   "A",
+   [
+    [
+     "How does having a baby\\Nchange your perspective\\Non self-love?",
+     0.7
+    ]
+   ]
+  ],
+  [
+   24.3,
+   32.08,
+   "G",
+   [
+    [
+     "Having a baby",
+     24.36
+    ],
+    [
+     "really helps me see",
+     25.34
+    ],
+    [
+     "how much our conditioning",
+     27.9
+    ],
+    [
+     "comes from",
+     30.28
+    ],
+    [
+     "our early childhood.",
+     30.88
+    ]
+   ],
+   [
+    0.015,
+    0.008
+   ]
+  ],
+  [
+   74.72,
+   95.83,
+   "G",
+   [
+    [
+     "It keeps giving me",
+     74.8
+    ],
+    [
+     "this constant reminder.",
+     76.0
+    ],
+    [
+     "It shows me",
+     77.88
+    ],
+    [
+     "what self-love",
+     78.5
+    ],
+    [
+     "actually looks like,",
+     79.92
+    ],
+    [
+     "because for babies",
+     80.96
+    ],
+    [
+     "it's not a concept",
+     82.3
+    ],
+    [
+     "that you have to teach them.",
+     83.36
+    ],
+    [
+     "They're embodying it fully.",
+     84.26
+    ],
+    [
+     "!And what that means is",
+     86.42
+    ],
+    [
+     "they don't reject",
+     87.34
+    ],
+    [
+     "their own needs.",
+     88.28
+    ],
+    [
+     "!They're expressing their needs",
+     89.92
+    ],
+    [
+     "instantly in real time.",
+     91.12
+    ],
+    [
+     "If they like it,",
+     92.92
+    ],
+    [
+     "they like it.",
+     93.72
+    ],
+    [
+     "If they don't like it,",
+     94.2
+    ],
+    [
+     "they don't like it.",
+     94.96
+    ]
+   ]
+  ],
+  [
+   108.98,
+   115.03,
+   "G",
+   [
+    [
+     "We have a lot of conditioning",
+     108.98
+    ],
+    [
+     "on how you need to be,",
+     110.4
+    ],
+    [
+     "how you shouldn't be,",
+     111.78
+    ],
+    [
+     "what's okay,",
+     112.82
+    ],
+    [
+     "what's not okay.",
+     113.54
+    ]
+   ]
+  ],
+  [
+   118.0,
+   123.75,
+   "G",
+   [
+    [
+     "And what this conditioning does",
+     118.0
+    ],
+    [
+     "is it's essentially",
+     119.68
+    ],
+    [
+     "putting you",
+     120.88
+    ],
+    [
+     "in a war with yourself.",
+     121.72
+    ]
+   ]
+  ],
+  [
+   133.64,
+   136.25,
+   "G",
+   [
+    [
+     "And so there's two parts of you",
+     133.71
+    ],
+    [
+     "which are fighting each other.",
+     134.86
+    ]
+   ]
+  ],
+  [
+   136.58,
+   143.72,
+   "G",
+   [
+    [
+     "And when I see a baby",
+     136.58
+    ],
+    [
+     "and I'm living with a baby,",
+     137.72
+    ],
+    [
+     "I see a pure being",
+     139.9
+    ],
+    [
+     "who doesn't have",
+     141.38
+    ],
+    [
+     "this conflict.",
+     142.66
+    ]
+   ]
+  ]
+ ],
+ "music_db": -22,
+ "style": "dec17",
+ "zooms": [
+  null,
+  [
+   [
+    24.3,
+    1.55,
+    0.505,
+    0.41
+   ],
+   [
+    27.85,
+    2.05,
+    0.505,
+    0.41
+   ]
+  ],
+  [
+   [
+    74.72,
+    1.55,
+    0.505,
+    0.41
+   ],
+   [
+    77.71,
+    2.05,
+    0.505,
+    0.41
+   ],
+   [
+    81.08,
+    1.55,
+    0.505,
+    0.41
+   ],
+   [
+    84.34,
+    2.05,
+    0.505,
+    0.41
+   ],
+   [
+    89.85,
+    1.55,
+    0.505,
+    0.41
+   ],
+   [
+    92.87,
+    2.05,
+    0.505,
+    0.41
+   ]
+  ],
+  [
+   [
+    108.98,
+    1.55,
+    0.505,
+    0.41
+   ],
+   [
+    112.77,
+    2.05,
+    0.505,
+    0.41
+   ]
+  ],
+  [
+   1.55,
+   0.505,
+   0.41
+  ],
+  [
+   2.05,
+   0.505,
+   0.41
+  ],
+  [
+   [
+    136.58,
+    1.55,
+    0.505,
+    0.41
+   ],
+   [
+    139.85,
+    2.05,
+    0.505,
+    0.41
+   ]
+  ]
+ ],
+ "g_big": true
+}
