@@ -29,6 +29,22 @@ for i, p in enumerate(plan):
     if os.path.exists(fn) and spec.get("reuse"): continue
     vf = "scale=1080:1920:flags=lanczos:in_color_matrix=bt709:out_color_matrix=bt709"
     ZS = spec.get("zooms")   # optional per-cut close-ups: [zoom, face_cx, face_cy] (fractions of the source frame) or null
+    if ZS and ZS[i] and isinstance(ZS[i][0], list):   # several framings inside one cut: [[t_abs, zoom, cx, cy], ...] (video only)
+        ks = ZS[i]; last = i == len(plan) - 1; pieces = []
+        bnd = [round((k[0] - p["a"]) * FPS) for k in ks] + [p["n"]]; bnd[0] = 0
+        for j, k in enumerate(ks):
+            _, zz, fx, fy = k; nf = bnd[j + 1] - bnd[j] + (round(HOLD * FPS) if last and j == len(ks) - 1 else 0)
+            v2 = (f"crop=iw/{zz}:ih/{zz}:'min(max(0,iw*{fx}-iw/{zz}/2),iw-iw/{zz})':'min(max(0,ih*{fy}-ih/{zz}*0.36),ih-ih/{zz})',"
+                  "scale=1080:1920:flags=lanczos:in_color_matrix=bt709:out_color_matrix=bt709")
+            if last and j == len(ks) - 1 and HOLD > 0: v2 += f",tpad=stop_mode=clone:stop_duration={HOLD}"
+            pf = f"{W}/segs/n{i}_{j}.mp4"; pieces.append(pf)
+            # same seek as an unsplit cut, then pick frames by number: splits are frame-exact (no repeated/skipped frame)
+            run(f"ffmpeg -nostdin -v error -y -ss {p['a']:.4f} -i \"{SRC}\" -an -frames:v {nf} "
+                f"-vf \"fps=24000/1001,trim=start_frame={bnd[j]},setpts=PTS-STARTPTS,{v2},format=yuv420p\" -r 24000/1001 -c:v libx264 -preset veryfast -crf 12 "
+                f"-colorspace bt709 -color_primaries bt709 -color_trc bt709 {pf}")
+        open(f"{W}/segs/k{i}.txt", "w").write("".join(f"file '{os.path.basename(x)}'\n" for x in pieces))
+        run(f"ffmpeg -nostdin -v error -y -f concat -safe 0 -i {W}/segs/k{i}.txt -c copy {fn}")
+        continue
     if ZS and ZS[i]:         # crop around the speaker's face, face kept at 36 % of the frame height
         zz, fx, fy = ZS[i]
         vf = (f"crop=iw/{zz}:ih/{zz}:'min(max(0,iw*{fx}-iw/{zz}/2),iw-iw/{zz})':'min(max(0,ih*{fy}-ih/{zz}*0.36),ih-ih/{zz})',"
