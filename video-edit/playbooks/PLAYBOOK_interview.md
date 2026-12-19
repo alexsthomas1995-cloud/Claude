@@ -245,3 +245,9 @@ Raws come only through `tools/fetch_raw.sh` (signed in as Alex, downloaded once,
 - Music at `music_db` −6 measured about −39 dBFS in pauses on a quiet speaker. Measure the pauses on every cut and aim for about −36 (0007 needed −3).
 - Whisper invents a filler at hard joins ("like", "and", "to", "think") even when the energy shows silence. Settle each one with edge.py before moving a cut. Real leaks found this way: the /st/ of "just" and the /s/ of "else" run 0.2–0.3 s past Whisper's word end, so put the out-point after the hiss, not at the word end.
 - Big DJI raws: extract the cut WAV at 48 kHz (kel_cut asserts it). A 16 kHz WAV is only for Whisper.
+
+### Alex note 19 Dec (12-17 #0001 v2): "last 20 seconds is just going on and not real value… a lot of times we could cut out unnecessary parts of the script that aren't adding value"
+- **Value pass (every interview cut):** after the first assembly, read the caption transcript line by line and ask of each line: does it add a NEW idea, a concrete image, or real emotion? Cut it if it repeats an earlier point in other words, is a generic platitude, is a half-sentence fragment, or is a wind-down after the point has landed. Default is cut.
+- The ending is where this bites most: once the guest's point has landed, stop. Don't keep a "summary" or "life lesson" stretch that restates it (0001: "everything is temporary… when you can adjust to the change, life gets easy" was cut; it ends on "He's no longer here, he is somewhere else").
+- Typical results on 12-17: 0007 42→26 s (dropped the fragment "all of the challenge…", the repeat "I can deal with someone else", and the generic advice ending), 0001 56→39 s, 0011 54→47 s (dropped "forget about romantic movies… be realistic", kept the real advice).
+- Note in edit_notes which lines the value pass cut and why. This overrides "end on the payoff" when the only later payoff is a restatement: ending on a strong emotional line is fine.
