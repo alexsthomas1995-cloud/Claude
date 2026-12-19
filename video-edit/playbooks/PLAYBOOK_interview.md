@@ -207,3 +207,9 @@ Raws come only through `tools/fetch_raw.sh` (signed in as Alex, downloaded once,
 - **Follow-up questions:** show long follow-ups one line at a time (kel_cut.py does this for A cuts with `\N`, timed by line length) so they never overflow the frame.
 - **Long-form A/V sync:** slice audio and video on the same frame grid. Selecting video by time (`between(t, a, b-0.5/fps)`) drops about half a frame per join; over 128 joins that is ~2 s of lip-sync drift, and `-shortest` then cuts off the ending. `podcast/p0009/build.sh` now selects by frame number (`between(n, i0, i0+nf-1)`) and cuts the audio on the same frames. After every long-form build, check that the video frame count equals the audio length × fps and that the closing line is present.
 - **Reviewer false positives:** a 0.04 s word, or a low-confidence (<0.5) echo such as "ourselves. self", is a Whisper artefact. Confirm against the raw word list and the audio before cutting.
+
+### Alex notes 2026-12-19 (12-5 v3: 0006, 0007)
+- "do more close up zooms of speaker, more engagement": kel_cut.py spec `zooms` = per-cut `[zoom, face_cx, face_cy]` (source fractions, face kept at 36 % height; find the face with the OpenCV Haar cascade in ~/.shorts-skill python). Use 1.4–1.9x, alternate between cuts, tightest on the punchline; keep the opening question wide.
+- With close-ups the answer captions can land on another face (a child on a lap): spec `cap_y` lowers them (0007 uses 1500); ease that cut's zoom if a face still crosses.
+- When you remove an interviewer question, re-check the next answer's start: an echo of the question's last word ("…afraid of change") can sit right before it.
+- "is there music? make it louder": the bed at −22 dB is ducked so hard it reads as no music. For an audible bed use about −6 dB in the spec (pauses ≈ −36 dBFS) and measure pauses before and after.

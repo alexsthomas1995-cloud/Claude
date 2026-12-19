@@ -28,7 +28,12 @@ for i, p in enumerate(plan):
     fn = f"{W}/segs/n{i}.mp4"
     if os.path.exists(fn) and spec.get("reuse"): continue
     vf = "scale=1080:1920:flags=lanczos:in_color_matrix=bt709:out_color_matrix=bt709"
-    if p["z"] != 1.0:
+    ZS = spec.get("zooms")   # optional per-cut close-ups: [zoom, face_cx, face_cy] (fractions of the source frame) or null
+    if ZS and ZS[i]:         # crop around the speaker's face, face kept at 36 % of the frame height
+        zz, fx, fy = ZS[i]
+        vf = (f"crop=iw/{zz}:ih/{zz}:'min(max(0,iw*{fx}-iw/{zz}/2),iw-iw/{zz})':'min(max(0,ih*{fy}-ih/{zz}*0.36),ih-ih/{zz})',"
+              "scale=1080:1920:flags=lanczos:in_color_matrix=bt709:out_color_matrix=bt709")
+    elif p["z"] != 1.0:
         zz = p["z"]; vf += f",crop=iw/{zz}:ih/{zz}:(iw-iw/{zz})/2:(ih-ih/{zz})*0.30,scale=1080:1920:flags=lanczos"
     if i == len(plan) - 1 and HOLD > 0: vf += f",tpad=stop_mode=clone:stop_duration={HOLD}"
     run(f"ffmpeg -nostdin -v error -y -ss {p['a']:.4f} -i \"{SRC}\" -an -frames:v {p['n'] + (round(HOLD*FPS) if i == len(plan)-1 else 0)} "
@@ -117,7 +122,7 @@ ev = []; txtlog = []
 def fsz(t):
     w = max(width(l) for l in t.split("\\N")); return 86 if w <= MAXW else max(66, int(86 * MAXW / w))
 NEW = spec.get("style") == "dec17"   # 17 Dec playbook: BIG 1-2-word opening question, small low answer captions, no bubble
-if NEW: POS = {"A": (540, 1370), "G": (540, 1370)}
+if NEW: CY = spec.get("cap_y", 1370); POS = {"A": (540, CY), "G": (540, CY)}   # cap_y: lower the answer captions when a face sits at 1370 (e.g. close-ups with a child on a lap)
 QY = spec.get("q_y", 960)   # opening-question centre y; move it when a face sits at mid-frame
 def bigq(p, ws, s_out, e_out):
     """opening question as BIG centred yellow text, 1-2 words at a time, timed to the spoken words"""

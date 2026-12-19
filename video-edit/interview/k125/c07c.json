@@ -1,0 +1,293 @@
+{
+ "src": "raw/0007.mp4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/k125/a0007.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/k125/t0007.json",
+ "music": "/tmp/claude-0/s/462456470915/scratchpad/k125/mus/bedB.mp3",
+ "music_off": 20,
+ "cta": null,
+ "hold": 1.0,
+ "cuts": [
+  [
+   1.45,
+   3.82,
+   "A",
+   [
+    [
+     "What's an experience\\Nthat changed your life?",
+     1.0
+    ]
+   ]
+  ],
+  [
+   6.92,
+   8.0,
+   "G",
+   [
+    [
+     "Having a baby.",
+     6.92
+    ]
+   ]
+  ],
+  [
+   11.9,
+   12.51,
+   "G",
+   [
+    [
+     "It's something that",
+     11.92
+    ]
+   ],
+   [
+    0.015,
+    0.03
+   ]
+  ],
+  [
+   14.36,
+   20.36,
+   "G",
+   [
+    [
+     "permanently",
+     14.42
+    ],
+    [
+     "changes your life",
+     14.84
+    ],
+    [
+     "in ways that most people",
+     15.74
+    ],
+    [
+     "have not really",
+     18.26
+    ],
+    [
+     "been prepared for.",
+     18.74
+    ]
+   ]
+  ],
+  [
+   27.9,
+   32.82,
+   "G",
+   [
+    [
+     "You've never really",
+     27.9
+    ],
+    [
+     "been used to having",
+     28.52
+    ],
+    [
+     "a person who needs",
+     29.5
+    ],
+    [
+     "your attention",
+     31.04
+    ],
+    [
+     "all the time.",
+     31.58
+    ]
+   ]
+  ],
+  [
+   102.3,
+   104.0,
+   "G",
+   [
+    [
+     "You transition completely,",
+     102.3
+    ]
+   ],
+   [
+    0.008,
+    0.03
+   ]
+  ],
+  [
+   104.44,
+   111.06,
+   "G",
+   [
+    [
+     "the you before",
+     104.46
+    ],
+    [
+     "a baby is born",
+     105.28
+    ],
+    [
+     "and the you after",
+     106.52
+    ],
+    [
+     "the baby is born",
+     107.3
+    ],
+    [
+     "are two very",
+     108.2
+    ],
+    [
+     "different beings.",
+     109.7
+    ]
+   ],
+   [
+    0.015,
+    0.008
+   ]
+  ],
+  [
+   125.55,
+   128.3,
+   "A",
+   [
+    [
+     "Do you lose anything\\Nalong the way?",
+     125.55
+    ]
+   ]
+  ],
+  [
+   128.6,
+   133.56,
+   "G",
+   [
+    [
+     "I wouldn't say",
+     128.6
+    ],
+    [
+     "you lose anything.",
+     130.14
+    ],
+    [
+     "I would say",
+     131.22
+    ],
+    [
+     "you gain a lot of things.",
+     132.06
+    ]
+   ]
+  ],
+  [
+   138.22,
+   145.14,
+   "G",
+   [
+    [
+     "Like how when you work out,",
+     138.27
+    ],
+    [
+     "you lift weights,",
+     139.42
+    ],
+    [
+     "you get stronger.",
+     140.14
+    ],
+    [
+     "It's kind of like that.",
+     141.4
+    ],
+    [
+     "It's like a spiritual",
+     142.94
+    ],
+    [
+     "weight lifting.",
+     143.9
+    ]
+   ]
+  ],
+  [
+   163.15,
+   166.1,
+   "G",
+   [
+    [
+     "Don't have babies",
+     163.18
+    ],
+    [
+     "if you're afraid of change.",
+     163.86
+    ]
+   ],
+   [
+    0.015,
+    0.008
+   ]
+  ]
+ ],
+ "music_db": -22,
+ "style": "dec17",
+ "q_y": 1560,
+ "zooms": [
+  null,
+  [
+   1.6,
+   0.295,
+   0.343
+  ],
+  [
+   1.85,
+   0.28,
+   0.36
+  ],
+  [
+   1.6,
+   0.27,
+   0.34
+  ],
+  [
+   1.85,
+   0.285,
+   0.362
+  ],
+  [
+   1.6,
+   0.36,
+   0.363
+  ],
+  [
+   1.45,
+   0.376,
+   0.358
+  ],
+  [
+   1.4,
+   0.3,
+   0.375
+  ],
+  [
+   1.6,
+   0.27,
+   0.38
+  ],
+  [
+   1.45,
+   0.3,
+   0.37
+  ],
+  [
+   1.9,
+   0.26,
+   0.405
+  ]
+ ],
+ "cap_y": 1500
+}
