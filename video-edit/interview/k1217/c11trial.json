@@ -1,0 +1,100 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1217/raw/0011.mp4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1217/a0011.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/k1217/t0011.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m2.mp3",
+ "music_off": 2,
+ "cta": null,
+ "hold": 1.0,
+ "music_db": -6,
+ "style": "dec17",
+ "zooms": [
+  null,
+  [
+   1.3,
+   0.47,
+   0.28
+  ],
+  [
+   1.55,
+   0.47,
+   0.28
+  ]
+ ],
+ "cuts": [
+  [
+   445.3,
+   448.64,
+   "A",
+   [
+    [
+     "How would you tell someone\\Nthat is going through\\Nthe same thing?",
+     445.5
+    ]
+   ],
+   [
+    0.008,
+    0.04
+   ]
+  ],
+  [
+   458.3,
+   459.05,
+   "G",
+   [
+    [
+     "Forget",
+     458.33
+    ]
+   ]
+  ],
+  [
+   460.4,
+   476.45,
+   "G",
+   [
+    [
+     "about all romantic movies",
+     460.52
+    ],
+    [
+     "you ever saw",
+     462.44
+    ],
+    [
+     "and just be realistic,",
+     463.75
+    ],
+    [
+     "like nobody's perfect,",
+     465.64
+    ],
+    [
+     "but as long as you have",
+     467.36
+    ],
+    [
+     "like the same goals in life",
+     468.58
+    ],
+    [
+     "and the same ground values,",
+     469.98
+    ],
+    [
+     "you can make it work",
+     471.1
+    ],
+    [
+     "if you just work",
+     472.46
+    ],
+    [
+     "on your communication.",
+     474.35
+    ]
+   ]
+  ]
+ ],
+ "g_big": true
+}

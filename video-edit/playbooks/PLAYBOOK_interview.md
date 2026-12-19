@@ -246,8 +246,58 @@ Raws come only through `tools/fetch_raw.sh` (signed in as Alex, downloaded once,
 - Whisper invents a filler at hard joins ("like", "and", "to", "think") even when the energy shows silence. Settle each one with edge.py before moving a cut. Real leaks found this way: the /st/ of "just" and the /s/ of "else" run 0.2–0.3 s past Whisper's word end, so put the out-point after the hiss, not at the word end.
 - Big DJI raws: extract the cut WAV at 48 kHz (kel_cut asserts it). A 16 kHz WAV is only for Whisper.
 
-### Alex note 19 Dec (12-17 #0001 v2): "last 20 seconds is just going on and not real value… a lot of times we could cut out unnecessary parts of the script that aren't adding value"
+### Alex note 19 Dec (12-17 #0001 v2) — now folded into the story script pass below: "last 20 seconds is just going on and not real value… a lot of times we could cut out unnecessary parts of the script that aren't adding value"
 - **Value pass (every interview cut):** after the first assembly, read the caption transcript line by line and ask of each line: does it add a NEW idea, a concrete image, or real emotion? Cut it if it repeats an earlier point in other words, is a generic platitude, is a half-sentence fragment, or is a wind-down after the point has landed. Default is cut.
 - The ending is where this bites most: once the guest's point has landed, stop. Don't keep a "summary" or "life lesson" stretch that restates it (0001: "everything is temporary… when you can adjust to the change, life gets easy" was cut; it ends on "He's no longer here, he is somewhere else").
 - Typical results on 12-17: 0007 42→26 s (dropped the fragment "all of the challenge…", the repeat "I can deal with someone else", and the generic advice ending), 0001 56→39 s, 0011 54→47 s (dropped "forget about romantic movies… be realistic", kept the real advice).
 - Note in edit_notes which lines the value pass cut and why. This overrides "end on the payoff" when the only later payoff is a restatement: ending on a strong emotional line is fine.
+
+## Story script pass — MANDATORY before every cut (Alex approved 19 Dec; source: "Connection Lab story scripting playbook" doc, https://claude.ai/artifact/9GbuJKsz8zvpQTMUYENNNu, built on Dicks' *Storyworthy*)
+This overrides older rules where they clash: "end on the payoff, don't move a line to the end" is replaced by "end on the moment"; moving the guest's strongest line to the end is allowed when it keeps their meaning.
+
+Core rules:
+- Build each clip around ONE moment of change. That moment is the last line spoken; nothing after it (no restated moral, "yeah, so", laugh, interviewer reaction). Abrupt is good.
+- Open on its opposite (the before-state) or the most surprising concrete fact. Never open on the lesson; no thesis up front.
+- Hook text 3-6 words names the tension (the question, or the guest's situation in their words). Never the lesson, never "wait for it", never a fact the guest didn't say.
+- Only "but" / "therefore" between kept beats. If only "and then" fits, cut one of them. Keep the guest's own "but", "so", "except".
+- Cut repeats, background, side characters and abstract morals ("everything is temporary", "nobody's perfect"). Keep vivid, small concrete details (0006 "blue and red").
+- One meaning per clip. A second point becomes its own clip (trial it; advice answers under-perform).
+- One held pause right before the last line; cut every other pause.
+- Target 20-40 s for street interviews; over 45 only if every beat earned it. No moment of change = a "romp": mark it in the tracker, keep it under 25 s around its best surprising line.
+- Honesty (strangers' words): omission yes; never cut a word that flips meaning ("not", "used to"); never splice an answer under the wrong question, build a sentence they never said, imply a cause they didn't state, or compress time. Test: would the guest say "that's what I meant"?
+
+The 8 steps (run on the full transcript before touching the timeline):
+1. Name the five-second moment in one sentence: "This clip is about the moment ___." (None → romp.)
+2. Pick one meaning; save a second point for its own clip.
+3. Set the ending: the moment line is the last thing spoken; cut everything after it.
+4. Find the opening: the opposite state or the most surprising concrete fact, as close to the end as the meaning allows. Keep the interviewer's question only if it is the Elephant (as on-screen text or a short clip).
+5. Write the hook text (3-6 words): the tension, not the answer.
+6. Lay out 3-6 beats as exact transcript quotes with BUT / THEREFORE between each pair; where only "and then" fits, cut a beat.
+7. Cut every line that doesn't move toward the moment, raise stakes (a hope, a fear, a wrong guess) or make it concrete.
+8. Check length and honesty; one held beat before the last line, every other pause cut.
+
+Save the cut list next to the clip's caption .txt (and in the txt in Drive), in this format:
+```
+Moment: ___
+Hook text: ___
+Beat 1 (open): "exact quote"
+  BUT / THEREFORE
+Beat 2: "exact quote"
+  BUT / THEREFORE
+Beat 3 (end on moment): "exact quote"
+Cut: "quote" (reason) ...
+Est. length: __s
+```
+
+Checklist before a cut goes on the review page (any "no" sends it back through the script pass):
+- [ ] I can name the five-second moment in one sentence (or the clip is marked as a romp).
+- [ ] The clip is about one thing only.
+- [ ] The last spoken line is the moment. Nothing after it.
+- [ ] The first line is the opposite state or a surprising concrete fact, not background.
+- [ ] Hook text names the tension, not the lesson, and adds no fact the guest didn't say.
+- [ ] "But" or "therefore" fits between every pair of beats.
+- [ ] No abstract summary or restated moral survives.
+- [ ] Small concrete details and vivid images are kept.
+- [ ] One held beat before the last line; every other pause is cut.
+- [ ] Length is 20-40 s, or every beat earned the extra time.
+- [ ] The guest would say "that's what I meant."

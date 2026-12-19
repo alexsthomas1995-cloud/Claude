@@ -79,3 +79,58 @@ _Usage rules (17 Dec): see HANDOFF.md "Usage rules" — fresh session per batch,
 
 ## Raw downloads — rule 2026-12-17 (Alex)
 Raws come only through `tools/fetch_raw.sh` (signed in as Alex, downloaded once, kept in ~/raw-cache). No anonymous share links, no Drive copies. Check the tracker and `~/raw-cache/manifest.tsv` first; never pull a raw another editor owns. Details: HANDOFF.md.
+
+## Story script pass — MANDATORY before every cut (Alex approved 19 Dec; source: "Connection Lab story scripting playbook" doc, https://claude.ai/artifact/9GbuJKsz8zvpQTMUYENNNu, built on Dicks' *Storyworthy*)
+This overrides older rules where they clash: "end on the payoff, don't move a line to the end" is replaced by "end on the moment"; moving the guest's strongest line to the end is allowed when it keeps their meaning.
+
+Core rules:
+- Build each clip around ONE moment of change. That moment is the last line spoken; nothing after it (no restated moral, "yeah, so", laugh, interviewer reaction). Abrupt is good.
+- Open on its opposite (the before-state) or the most surprising concrete fact. Never open on the lesson; no thesis up front.
+- Hook text 3-6 words names the tension (the question, or the guest's situation in their words). Never the lesson, never "wait for it", never a fact the guest didn't say.
+- Only "but" / "therefore" between kept beats. If only "and then" fits, cut one of them. Keep the guest's own "but", "so", "except".
+- Cut repeats, background, side characters and abstract morals ("everything is temporary", "nobody's perfect"). Keep vivid, small concrete details (0006 "blue and red").
+- One meaning per clip. A second point becomes its own clip (trial it; advice answers under-perform).
+- One held pause right before the last line; cut every other pause.
+- Target 20-40 s for street interviews; over 45 only if every beat earned it. No moment of change = a "romp": mark it in the tracker, keep it under 25 s around its best surprising line.
+- Honesty (strangers' words): omission yes; never cut a word that flips meaning ("not", "used to"); never splice an answer under the wrong question, build a sentence they never said, imply a cause they didn't state, or compress time. Test: would the guest say "that's what I meant"?
+
+The 8 steps (run on the full transcript before touching the timeline):
+1. Name the five-second moment in one sentence: "This clip is about the moment ___." (None → romp.)
+2. Pick one meaning; save a second point for its own clip.
+3. Set the ending: the moment line is the last thing spoken; cut everything after it.
+4. Find the opening: the opposite state or the most surprising concrete fact, as close to the end as the meaning allows. Keep the interviewer's question only if it is the Elephant (as on-screen text or a short clip).
+5. Write the hook text (3-6 words): the tension, not the answer.
+6. Lay out 3-6 beats as exact transcript quotes with BUT / THEREFORE between each pair; where only "and then" fits, cut a beat.
+7. Cut every line that doesn't move toward the moment, raise stakes (a hope, a fear, a wrong guess) or make it concrete.
+8. Check length and honesty; one held beat before the last line, every other pause cut.
+
+Save the cut list next to the clip's caption .txt (and in the txt in Drive), in this format:
+```
+Moment: ___
+Hook text: ___
+Beat 1 (open): "exact quote"
+  BUT / THEREFORE
+Beat 2: "exact quote"
+  BUT / THEREFORE
+Beat 3 (end on moment): "exact quote"
+Cut: "quote" (reason) ...
+Est. length: __s
+```
+
+Checklist before a cut goes on the review page (any "no" sends it back through the script pass):
+- [ ] I can name the five-second moment in one sentence (or the clip is marked as a romp).
+- [ ] The clip is about one thing only.
+- [ ] The last spoken line is the moment. Nothing after it.
+- [ ] The first line is the opposite state or a surprising concrete fact, not background.
+- [ ] Hook text names the tension, not the lesson, and adds no fact the guest didn't say.
+- [ ] "But" or "therefore" fits between every pair of beats.
+- [ ] No abstract summary or restated moral survives.
+- [ ] Small concrete details and vivid images are kept.
+- [ ] One held beat before the last line; every other pause is cut.
+- [ ] Length is 20-40 s, or every beat earned the extra time.
+- [ ] The guest would say "that's what I meant."
+
+Talking heads (Alex can rewrite and re-record, so every rule applies in full):
+- Alex writes step 1 (the moment) as the LAST line of the script and step 4 as the FIRST, in a place and in motion ("I'm walking into my own event, sure nobody's coming"). He memorizes those two lines word for word and keeps the middle as beats (avoids sounding performed).
+- Extra checklist: first line puts Alex in a place, in motion. No "this is a story about", no rhetorical questions, no "you guys" inside the story. Lead with a flaw or a wrong belief, not a win. Viewer-facing lines (hook, CTA) sit outside the story or in the caption.
+- When editing a talking head, run the same 8 steps on the take's transcript; cut lines after the moment even if they were scripted.
