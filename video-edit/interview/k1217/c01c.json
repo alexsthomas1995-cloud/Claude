@@ -1,0 +1,207 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1217/raw/0001.mp4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1217/a0001.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/k1217/t0001.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m4.mp3",
+ "music_off": 2,
+ "cta": null,
+ "hold": 1.0,
+ "music_db": -6,
+ "style": "dec17",
+ "zooms": [
+  null,
+  [
+   1.25,
+   0.53,
+   0.31
+  ],
+  [
+   1.45,
+   0.53,
+   0.31
+  ],
+  [
+   1.25,
+   0.53,
+   0.31
+  ],
+  [
+   1.45,
+   0.53,
+   0.31
+  ],
+  [
+   1.25,
+   0.53,
+   0.31
+  ],
+  [
+   1.45,
+   0.53,
+   0.31
+  ],
+  [
+   1.25,
+   0.53,
+   0.31
+  ]
+ ],
+ "cuts": [
+  [
+   0.0,
+   2.55,
+   "A",
+   [
+    [
+     "What's the most painful thing\\Nyou have been through?",
+     0.0
+    ]
+   ]
+  ],
+  [
+   12.9,
+   28.45,
+   "G",
+   [
+    [
+     "When my grandfather passed away,",
+     13.1
+    ],
+    [
+     "I think it was",
+     15.78
+    ],
+    [
+     "the most painful experience",
+     16.64
+    ],
+    [
+     "I have ever had.",
+     18.74
+    ],
+    [
+     "And I think after that,",
+     20.3
+    ],
+    [
+     "everything becomes easy,",
+     23.52
+    ],
+    [
+     "so every small thing, it's",
+     26.34
+    ]
+   ]
+  ],
+  [
+   29.98,
+   33.85,
+   "G",
+   [
+    [
+     "not so hard for me to go through.",
+     30.11
+    ]
+   ]
+  ],
+  [
+   71.2,
+   74.95,
+   "G",
+   [
+    [
+     "This feeling that",
+     71.34
+    ],
+    [
+     "there is nobody here,",
+     72.24
+    ]
+   ]
+  ],
+  [
+   76.55,
+   85.3,
+   "G",
+   [
+    [
+     "and he was",
+     76.54
+    ],
+    [
+     "my, the biggest supporter,",
+     78.56
+    ],
+    [
+     "so it was really hard",
+     80.24
+    ],
+    [
+     "to get used to that.",
+     82.94
+    ]
+   ]
+  ],
+  [
+   87.4,
+   90.7,
+   "G",
+   [
+    [
+     "He's no longer here,",
+     87.66
+    ],
+    [
+     "he is somewhere else.",
+     88.94
+    ]
+   ]
+  ],
+  [
+   113.05,
+   121.31,
+   "G",
+   [
+    [
+     "Everything is temporary,",
+     113.24
+    ],
+    [
+     "nothing is like permanent,",
+     114.7
+    ],
+    [
+     "and you have to",
+     116.34
+    ],
+    [
+     "get used to the change.",
+     118.54
+    ]
+   ],
+   [
+    0.008,
+    0.05
+   ]
+  ],
+  [
+   121.98,
+   130.6,
+   "G",
+   [
+    [
+     "I think",
+     122.17
+    ],
+    [
+     "when you can adjust to the change,",
+     124.11
+    ],
+    [
+     "life gets easy for you.",
+     126.98
+    ]
+   ]
+  ]
+ ]
+}
