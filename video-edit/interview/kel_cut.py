@@ -139,7 +139,7 @@ def fsz(t):
     w = max(width(l) for l in t.split("\\N")); return 86 if w <= MAXW else max(66, int(86 * MAXW / w))
 NEW = spec.get("style") == "dec17"   # 17 Dec playbook: BIG 1-2-word opening question, small low answer captions, no bubble
 if NEW: CY = spec.get("cap_y", 1370); POS = {"A": (540, CY), "G": (540, CY)}   # cap_y: lower the answer captions when a face sits at 1370 (e.g. close-ups with a child on a lap)
-BIGG = NEW and spec.get("g_big", False); BFS = spec.get("g_fs", 100)   # big interviewee captions (style test, 19 Dec)
+BIGG = NEW and spec.get("g_big", True); BFS = spec.get("g_fs", 100)   # big interviewee captions: DEFAULT for dec17 street interviews (Alex approved 19 Dec); "g_big": false turns them off
 QY = spec.get("q_y", 960)   # opening-question centre y; move it when a face sits at mid-frame
 WEAK = set("a an the of to in on at for with and but or so as my your our their his her its I how what which who when where is are was".split())
 def align(toks, ws, a0, b0):

@@ -1,0 +1,244 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1217/raw/0007.mp4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1217/a0007.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/k1217/t0007.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m1.mp3",
+ "music_off": 2,
+ "cta": null,
+ "hold": 1.0,
+ "music_db": -3,
+ "style": "dec17",
+ "zooms": [
+  null,
+  [
+   1.3,
+   0.565,
+   0.36
+  ],
+  [
+   1.55,
+   0.565,
+   0.36
+  ],
+  [
+   1.3,
+   0.565,
+   0.36
+  ],
+  [
+   1.55,
+   0.565,
+   0.36
+  ],
+  [
+   1.3,
+   0.565,
+   0.36
+  ],
+  [
+   1.55,
+   0.565,
+   0.36
+  ],
+  [
+   1.3,
+   0.565,
+   0.36
+  ],
+  null,
+  [
+   1.55,
+   0.62,
+   0.35
+  ],
+  [
+   1.3,
+   0.565,
+   0.36
+  ]
+ ],
+ "cuts": [
+  [
+   0.0,
+   3.85,
+   "A",
+   [
+    [
+     "What's the biggest lesson\\Nthat you learned from\\Nyour current relationship?",
+     0.0
+    ]
+   ]
+  ],
+  [
+   4.35,
+   5.45,
+   "G",
+   [
+    [
+     "Always be honest.",
+     4.45
+    ]
+   ]
+  ],
+  [
+   14.2,
+   16.1,
+   "G",
+   [
+    [
+     "Share your fear together.",
+     14.2
+    ]
+   ]
+  ],
+  [
+   17.8,
+   24.5,
+   "G",
+   [
+    [
+     "They might",
+     18.02
+    ],
+    [
+     "help you understand",
+     18.28
+    ],
+    [
+     "how to face that.",
+     20.06
+    ],
+    [
+     "All of the challenge",
+     22.14
+    ],
+    [
+     "that you have in life.",
+     23.2
+    ]
+   ]
+  ],
+  [
+   25.6,
+   28.5,
+   "G",
+   [
+    [
+     "Yeah, that's my biggest secret",
+     25.73
+    ],
+    [
+     "when it comes to her.",
+     26.88
+    ]
+   ]
+  ],
+  [
+   33.56,
+   38.35,
+   "G",
+   [
+    [
+     "It helps me navigate my fear",
+     33.62
+    ],
+    [
+     "and I don't have to do it alone,",
+     35.3
+    ],
+    [
+     "I can deal with someone else.",
+     36.96
+    ]
+   ]
+  ],
+  [
+   45.4,
+   52.95,
+   "G",
+   [
+    [
+     "It takes time,",
+     45.5
+    ],
+    [
+     "it takes time to be comfortable",
+     46.03
+    ],
+    [
+     "with someone,",
+     47.5
+    ],
+    [
+     "but once you find that comfort,",
+     47.81
+    ],
+    [
+     "you start sharing",
+     50.46
+    ],
+    [
+     "what you're afraid of together.",
+     51.49
+    ]
+   ]
+  ],
+  [
+   69.75,
+   73.6,
+   "G",
+   [
+    [
+     "It helps me cope",
+     69.93
+    ],
+    [
+     "with the unknown.",
+     71.42
+    ]
+   ]
+  ],
+  [
+   82.35,
+   84.98,
+   "A",
+   [
+    [
+     "And what would you tell someone\\Nthat is going through it?",
+     82.54
+    ]
+   ]
+  ],
+  [
+   85.9,
+   89.25,
+   "G",
+   [
+    [
+     "Finding someone's not easy,",
+     86.08
+    ],
+    [
+     "but you know, you don't give up.",
+     87.7
+    ]
+   ]
+  ],
+  [
+   90.7,
+   92.85,
+   "G",
+   [
+    [
+     "It takes time",
+     90.93
+    ],
+    [
+     "to build a relationship.",
+     91.6
+    ]
+   ]
+  ]
+ ],
+ "g_big": true
+}
