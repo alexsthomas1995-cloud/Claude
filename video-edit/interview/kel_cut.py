@@ -63,6 +63,7 @@ dn = f"{W}/dn.wav"
 if not os.path.exists(dn):
     run(f"ffmpeg -nostdin -v error -y -i {spec['wav']} -af arnndn=m={RN}:mix=0.8 -ar 48000 -ac 1 {dn}")
 den, _ = sf.read(dn, dtype="float64"); n = min(len(raw), len(den)); raw = raw[:n]; den = den[:n]
+if spec.get("denoise", True) is False: den = raw.copy()   # podcast: Alex prefers the raw sound (19 Dec)
 hp = butter(2, 90, 'hp', fs=SR, output='sos'); guest = sosfiltfilt(hp, den); alex = sosfiltfilt(hp, raw)
 meter = pyln.Meter(SR)
 def L(x, spans): return meter.integrated_loudness(np.concatenate([x[int(a*SR):int(b*SR)] for a, b in spans]))
