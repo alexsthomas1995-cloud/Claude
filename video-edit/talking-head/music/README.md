@@ -4,3 +4,4 @@ ElevenLabs Music (Creator plan), generated 2026-12-05, instrumental. Reuse acros
 - m3 (140 s) chill lo-fi, e-piano, soft drums, 85 BPM
 - m4 (140 s) gentle inspiring cinematic, piano + strings, 90 BPM
 - m5_warrior (92 s) dark ceremony build into warm strings + soft tribal percussion, 70 BPM (generated 2026-12-20 for the ayahuasca/warrior take)
+- m6_warrior_handpan (92 s) handpan + warm cello + frame drum, calm to uplifting, 75 BPM (2026-12-20, option B)

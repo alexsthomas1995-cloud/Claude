@@ -9,6 +9,7 @@ IN, END = 0.60, 87.55              # first word 0.68; 'others.' sound ends ~87.2
 FPS = 30
 RN = "/tmp/claude-0/s/462456470915/scratchpad/rnn/bd.rnnn"
 TM = "scale=in_color_matrix=bt2020:out_color_matrix=bt709,eq=saturation=1.12,format=yuv420p"  # HLG shown as-is: tonemap turned skin orange (20 Dec)
+TM_TH = "scale=in_color_matrix=bt2020:out_color_matrix=bt709,format=yuv420p"  # Alex 20 Dec: "keep original color of me in talking head" -> no grade/saturation on him
 # b-roll spans in SOURCE time of the talking head: (a, b, kind, arg)
 BROLL = [
     (IN,    7.21, "base", 0.0),     # line 1 over the basement walk-through (Alex)
@@ -18,8 +19,8 @@ BROLL = [
 ]
 def run(c): subprocess.run(c, shell=True, check=True)
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools")); import cutgate
-import soundfile as _sf
-_x, _sr = _sf.read(f"{W}/a.wav"); GATE = f"{W}/cutgate.txt"
+import wave, numpy as _np
+_w = wave.open(f"{W}/a.wav"); _sr = _w.getframerate(); _x = _np.frombuffer(_w.readframes(_w.getnframes()), _np.int16) / 32768.0; GATE = f"{W}/cutgate.txt"
 cutgate.pre_render(_x, _sr, [(IN, END)], GATE)   # cut-off-word gate, check 1 (Alex 20 Dec)
 D = END - IN
 os.makedirs(f"{W}/seg", exist_ok=True)
@@ -44,7 +45,7 @@ for i, (a, b, k, arg) in enumerate(segs):
     enc = f"-frames:v {n} -r {FPS} -an -c:v libx264 -preset veryfast -crf 14 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709"
     if k == "th":
         pz = ",crop=iw/1.15:ih/1.15:(iw-iw/1.15)/2:(ih-ih/1.15)*0.38" if arg else ""
-        run(f"ffmpeg -nostdin -v error -y -ss {a:.3f} -i {W}/th.mp4 -vf \"{TM},hflip{pz},scale=1080:1920:flags=lanczos,fps={FPS}\" {enc} {fn}")
+        run(f"ffmpeg -nostdin -v error -y -ss {a:.3f} -i {W}/th.mp4 -vf \"{TM_TH},hflip{pz},scale=1080:1920:flags=lanczos,fps={FPS}\" {enc} {fn}")
     elif k == "base":
         run(f"ffmpeg -nostdin -v error -y -ss {arg:.3f} -i {W}/base.mov -vf \"{TM},scale=1080:1920,fps={FPS}\" {enc} {fn}")
     else:
@@ -100,11 +101,11 @@ open(f"{W}/captions.txt", "w").write("\n".join(f"{ts(g[0][1])}  " + " ".join(x[0
 # ---------- audio: voice = RNN 80/20 + HP 80, music ducked under it, master -14 LUFS / -1.5 dBTP
 run(f"ffmpeg -nostdin -v error -y -ss {IN} -t {D:.3f} -i {W}/a.wav -af \"arnndn=m={RN}:mix=0.8,highpass=f=80,"
     f"afade=t=in:d=0.02,afade=t=out:st={D-0.08:.3f}:d=0.08\" -ar 48000 -ac 1 {W}/voice.wav")
-MUSIC_DB = float(os.environ.get("MUSIC_DB", "-21"))
-run(f"ffmpeg -nostdin -v error -y -i {W}/voice.wav -i {W}/music.mp3 -filter_complex \""
+MUSIC_DB = float(os.environ.get("MUSIC_DB", "-13"))  # Alex 20 Dec "wheres the music?": was -21 + hard ducking, inaudible
+run(f"ffmpeg -nostdin -v error -y -i {W}/voice.wav -i {os.environ.get("MUSIC", W + "/music.mp3")} -filter_complex \""
     f"[0:a]loudnorm=I=-16:TP=-3:LRA=11,aresample=48000,asplit=2[v][sc];"
     f"[1:a]atrim=0:{D+1.5:.3f},aresample=48000,aformat=channel_layouts=mono,loudnorm=I=-16:TP=-3,aresample=48000,volume={MUSIC_DB}dB,afade=t=in:d=0.8,afade=t=out:st={D-1.8:.3f}:d=1.8[m];"
-    f"[m][sc]sidechaincompress=threshold=0.03:ratio=3:attack=40:release=500[md];"
+    f"[m][sc]sidechaincompress=threshold=0.06:ratio=2:attack=60:release=600[md];"
     f"[v][md]amix=inputs=2:normalize=0:duration=first,atrim=0:{D:.3f}[mix]\" -map \"[mix]\" -ar 48000 {W}/mix0.wav")
 j = subprocess.run(f"ffmpeg -nostdin -hide_banner -i {W}/mix0.wav -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null -",
                    shell=True, capture_output=True, text=True).stderr
