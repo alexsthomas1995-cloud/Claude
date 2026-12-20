@@ -227,9 +227,19 @@
    ]
   ],
   [
-   11.14,
+   11.41,
    13.24,
-   "G"
+   "G",
+   [
+    [
+     "Meeting my",
+     11.45
+    ],
+    [
+     "Singaporean husband.",
+     11.9
+    ]
+   ]
   ],
   [
    20.65,
@@ -264,13 +274,32 @@
   [
    87.93,
    89.48,
-   "G"
+   "G",
+   [
+    [
+     "If I hadn't met him,",
+     87.95
+    ],
+    [
+     "I might have stayed",
+     88.85
+    ]
+   ]
   ],
   [
    89.7,
-   90.85,
+   91.02,
    "G",
-   null,
+   [
+    [
+     "in my hometown",
+     89.95
+    ],
+    [
+     "forever.",
+     90.45
+    ]
+   ],
    [
     0.008,
     0.04
@@ -279,8 +308,6 @@
  ],
  "fix": {
   "Midwest in": "Midwest in Illinois",
-  "I might have": "I might have stayed",
-  "forever": "forever.",
   "country from a": "country, from a"
  }
 }

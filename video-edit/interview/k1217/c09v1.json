@@ -252,27 +252,12 @@
    "G"
   ],
   [
-   44.5,
-   45.48,
-   "G"
-  ],
-  [
-   45.75,
-   50.28,
-   "G",
-   null,
-   [
-    0.008,
-    0.04
-   ]
-  ],
-  [
    58.9,
    60.62,
    "A",
    [
     [
-     "What did you\\Nlearn from it?",
+     "What do you\\Nlearn from it?",
      58.95
     ]
    ]
@@ -316,6 +301,10 @@
   "now I have": "Now I have",
   "my life is": "My life is",
   "in your life": "in your life.",
-  "not my": "not my life."
+  "not my": "not my life.",
+  "two in back": "two in",
+  "-to-back years": "back-to-back years",
+  "so I had": "And so I had",
+  "-to-back": "back-to-back"
  }
 }

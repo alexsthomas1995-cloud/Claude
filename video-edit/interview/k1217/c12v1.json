@@ -266,21 +266,31 @@
  "th": -30,
  "cuts": [
   [
-   0.5,
-   0.68,
-   "A",
-   [
-    [
-     "What's the most painful thing\\Nyou have been through?",
-     0.3
-    ]
-   ]
-  ],
-  [
    2.3,
    4.4,
    "A",
-   null
+   [
+    [
+     "What's the",
+     2.35
+    ],
+    [
+     "most painful",
+     2.55
+    ],
+    [
+     "thing you",
+     3.05
+    ],
+    [
+     "have been",
+     3.5
+    ],
+    [
+     "through?",
+     3.95
+    ]
+   ]
   ],
   [
    72.62,
@@ -290,12 +300,24 @@
   [
    81.65,
    81.97,
-   "G"
+   "G",
+   [
+    [
+     "But",
+     81.7
+    ]
+   ]
   ],
   [
    82.41,
    82.86,
-   "G"
+   "G",
+   [
+    [
+     "oh",
+     82.45
+    ]
+   ]
   ],
   [
    83.37,
@@ -329,44 +351,83 @@
    "G"
   ],
   [
-   245.4,
+   245.7,
    248.48,
-   "G"
+   "G",
+   null,
+   [
+    0.06,
+    0.0
+   ]
   ],
   [
    248.76,
    253.22,
-   "G"
+   "G",
+   [
+    [
+     "the value you have",
+     248.8
+    ],
+    [
+     "as a person",
+     250.4
+    ],
+    [
+     "is depending on how",
+     251.0
+    ]
+   ]
   ],
   [
    254.08,
    254.95,
-   "G"
+   "G",
+   [
+    [
+     "you perform.",
+     254.1
+    ]
+   ]
   ],
   [
-   264.9,
+   265.02,
    265.44,
    "G"
   ],
   [
    265.94,
-   272.85,
+   268.45,
    "G"
   ],
   [
-   277.15,
+   269.92,
+   273.07,
+   "G"
+  ],
+  [
+   277.28,
    278.44,
    "G"
   ],
   [
    278.72,
-   279.4,
-   "G"
+   279.5,
+   "G",
+   null,
+   [
+    0.008,
+    0.04
+   ]
   ]
  ],
  "fix": {
   "i've been": "I've been",
   "i was": "I was",
-  "oh my god": "Oh my god"
+  "oh my god": "Oh my god",
+  "put put": "put",
+  "is depending on": "is depending on how",
+  "matter what": "no matter what",
+  "yourself is not": "is not"
  }
 }
