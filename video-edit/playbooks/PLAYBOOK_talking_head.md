@@ -11,6 +11,14 @@ Alex: "It has to check the tracker to see if this video is already edited. So it
 1. **Before editing any raw video**, search the tracker (all tabs) for that raw's file name / source. If a row says it's already edited, don't redo it. Revisions Alex asked for are fine; note them on the same row.
 2. **Every edited video gets recorded in the tracker** when its cut is delivered: the source raw file name, the cut name, the Drive link(s) and the status. Update the same row on every new version.
 
+## Cut-off words gate — HARD RULE (Alex, 20 Dec: "words getting cut off/sentences, it's been happening often")
+Why it kept happening: the cut check was a separate script the editor had to remember, nothing blocked a FAIL, it treated soft word endings (/s/, /t/, breaths) as silence, and frame rounding could move a cut end back into a word after it was checked. The talking-head renders had no cut check at all.
+1. **Built into the render.** `interview/kel_cut.py`, `talking-head/render_take.py` and `flow/render_short.py` run `tools/cutgate.py` themselves. Check 1 runs on the exact frame-rounded cuts before anything renders; a FAIL stops the render (exit 3) and names the cut. Don't render any other way.
+2. **Stricter check.** Sound = anything 10 dB over the noise floor (was 20). The out-point must sit at least **250 ms** after the last sound (was 150). The in-point must sit before the first sound.
+3. **The finished video is checked too.** Each cut of the rendered dialogue is transcribed on its own (so Whisper can't "read through" a clipped word using the next cut) and compared with that cut's captions. A caption word at the start or end of a cut that isn't heard = FAIL: the file is renamed "… GATE-FAIL.mp4". A mismatch mid-cut = WARN: check it by ear / edge.py and note it in edit_notes. Only a PASS registers the file; `tools/up.sh` and `drive_upload.sh` refuse any video that didn't pass. `add_music.py` and the preview scripts register their outputs from a passed file. `NOGATE="reason"` is only for long-form podcast masters and raw files, never for shorts.
+4. **No clean pause at the cut?** Move the cut to the next real pause, or keep the whole sentence. Never fade over a word, never dip it, never shorten the tail to make it fit. There are no waivers.
+Paste the gate report (`gate.txt` / `<out>_gate.txt`) into edit_notes. Quick check while writing a spec: `python3 tools/cutgate.py edges <wav> a-b a-b …`.
+
 ## Look & audio
 - Two cameras (camA Sony a7 IV S-Log3, camB Fuji X-S20 F-Log2) → LUT to Rec.709; A/B camera switch on the THOUGHT, not a timer (Alex, 17 Dec): switch at a sentence or idea change, or to land a punchline; hold one angle through an emotional or key line (no cut mid-sentence on those). Typical hold 3–8 s. Punch-in 1.15–1.18 only on punchlines/key lines.
 - AUDIO: only the camera carrying the RØDE mic is ever heard. The other camera's audio is muted (used for sync only). Verify which channel/camera is the RØDE before every take.
@@ -38,7 +46,7 @@ Alex: "It has to check the tracker to see if this video is already edited. So it
 - Long full teachings are OK; also make a shortened trial version when the take runs > 90 s.
 
 ## Cuts and audio (added 17 Dec)
-- Every cut lands in a pause: OUT at least 150 ms after the last sound (count /s/ /f/ tails and exhales), IN before the next word. Check the waveform and word times at every cut, and again after frame snapping. Never patch a clipped word with audio; move the cut.
+- Every cut lands in a pause: OUT at least 250 ms after the last sound (cut gate, 20 Dec) (count /s/ /f/ tails and exhales), IN before the next word. Check the waveform and word times at every cut, and again after frame snapping. Never patch a clipped word with audio; move the cut.
 - Music goes in LAST, after the picture cut is locked, as one continuous bed ducked under the voice, so it never jumps at a cut.
 
 ## B-roll taste (Alex, Dec)
@@ -69,7 +77,7 @@ Quinlan Walther, Mel Robbins, Chris Williamson (headline box + small captions + 
 The editor reviews its own work like a second editor would. A cut only goes to the review page after all of this passes; write the results in edit_notes.
 1. **Fresh-eyes pass:** after rendering, start a separate reviewer (a sub-agent with no editing context, on the top model — never a cheaper one) and give it only this playbook, the final video, its contact sheets and the transcript. It lists every rule broken. Fix everything it finds. Re-run it only if it found something, and then only on the fixes (changed spans + neighbouring cuts), not the whole video.
 2. **Look at it:** make contact sheets of stills (first frame, every cut, every caption change, headline/question text, last frame), ~12 stills tiled per image with timestamps, and actually view them; open a full-size still only where something looks off: faces not covered, text readable and inside the safe zone, no black/frozen frames, warm first frame.
-3. **Measure the sound:** chk.py on every cut (all OK), loudness −14 LUFS / ≤ −1.5 dBTP, music audible under voice, no clicks or static in the first 3 s.
+3. **Measure the sound:** the cut gate PASSED (render printed `CUTGATE: PASS`), loudness −14 LUFS / ≤ −1.5 dBTP, music audible under voice, no clicks or static in the first 3 s.
 4. If a cut fails the same check twice, stop and flag it for Alex instead of looping.
 
 _Past review notes are NOT re-read per cut (usage). A weekly check suggests new rules from repeat notes; Alex approves before they are added here. Just follow the file._

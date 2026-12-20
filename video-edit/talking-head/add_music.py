@@ -16,3 +16,6 @@ fc = (f"{src};[mus0]aresample=48000,aformat=channel_layouts=stereo,acompressor=t
 subprocess.run(["ffmpeg","-v","error","-y","-i",voice,"-i",track,"-i",vid,"-filter_complex",fc,
                 "-map","2:v","-map","[a]","-c:v","copy","-c:a","aac","-b:a","256k","-movflags","+faststart","-shortest",out],check=True)
 print("music", track, "->", out)
+# cut gate: the mix keeps the gated voice and picture, so register it if the input passed (upload refuses it otherwise)
+import os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools")); import cutgate
+cutgate.derive(vid, out)

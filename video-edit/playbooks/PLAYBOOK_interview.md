@@ -15,16 +15,24 @@ Alex: "It has to check the tracker to see if this video is already edited. So it
 1. **Before editing any raw video**, search the tracker (all tabs) for that raw's file name / source. If a row says it's already edited, don't redo it. Revisions Alex asked for are fine; note them on the same row.
 2. **Every edited video gets recorded in the tracker** when its cut is delivered: the source raw file name, the cut name, the Drive link(s) and the status. Update the same row on every new version.
 
+## Cut-off words gate — HARD RULE (Alex, 20 Dec: "words getting cut off/sentences, it's been happening often")
+Why it kept happening: the cut check was a separate script the editor had to remember, nothing blocked a FAIL, it treated soft word endings (/s/, /t/, breaths) as silence, and frame rounding could move a cut end back into a word after it was checked. The talking-head renders had no cut check at all.
+1. **Built into the render.** `interview/kel_cut.py`, `talking-head/render_take.py` and `flow/render_short.py` run `tools/cutgate.py` themselves. Check 1 runs on the exact frame-rounded cuts before anything renders; a FAIL stops the render (exit 3) and names the cut. Don't render any other way.
+2. **Stricter check.** Sound = anything 10 dB over the noise floor (was 20). The out-point must sit at least **250 ms** after the last sound (was 150). The in-point must sit before the first sound.
+3. **The finished video is checked too.** Each cut of the rendered dialogue is transcribed on its own (so Whisper can't "read through" a clipped word using the next cut) and compared with that cut's captions. A caption word at the start or end of a cut that isn't heard = FAIL: the file is renamed "… GATE-FAIL.mp4". A mismatch mid-cut = WARN: check it by ear / edge.py and note it in edit_notes. Only a PASS registers the file; `tools/up.sh` and `drive_upload.sh` refuse any video that didn't pass. `add_music.py` and the preview scripts register their outputs from a passed file. `NOGATE="reason"` is only for long-form podcast masters and raw files, never for shorts.
+4. **No clean pause at the cut?** Move the cut to the next real pause, or keep the whole sentence. Never fade over a word, never dip it, never shorten the tail to make it fit. There are no waivers.
+Paste the gate report (`gate.txt` / `<out>_gate.txt`) into edit_notes. Quick check while writing a spec: `python3 tools/cutgate.py edges <wav> a-b a-b …`.
+
 ## A. Automatic fails
 
 These fail QA. Fix them before handover.
 
 **Cuts**
 
-- Every cut lands in a pause. The out-point is at least 150 ms after the last sound on the voice track — fricative tails (/s/, /f/) and exhales count, not just the vowel. The in-point is before the next word starts.
+- Every cut lands in a pause. The out-point is at least 250 ms after the last sound on the voice track (cut gate, 20 Dec) — fricative tails (/s/, /f/) and exhales count, not just the vowel. The in-point is before the next word starts.
 - Check the waveform and word times at every cut before rendering, and again after 24 fps frame snapping. If snapping moved a cut into a word, move it to the next silent frame.
 - Never patch a clipped word with audio only. Move the cut.
-- Never use a gain dip to hide a clipped word, syllable, laugh or other sound at a segment edge. Move the edge: either out before the sound, with a 150 ms tail from the previous last sound, or out after the whole sound, and caption it if it is a word. Dips are only for clicks or non-speech bumps fully inside kept pauses.
+- Never use a gain dip to hide a clipped word, syllable, laugh or other sound at a segment edge. Move the edge: either out before the sound, with a 250 ms tail from the previous last sound, or out after the whole sound, and caption it if it is a word. Dips are only for clicks or non-speech bumps fully inside kept pauses.
 - Scan the dialog stem for pause clicks, not only the music mix.
 
 **Hook and meaning**
@@ -130,7 +138,7 @@ Guidance, not auto-fails: punch-ins only on real reactions; a slow zoom toward a
 
 ## Usage-saving rules (Alex via Optimus, 2026-11-18)
 - Fine audio-level metrics (LU under the guest, as-heard SNR vs floor+bed, join floors, per-band tails) pass within ~1 dB of target. Never rebuild over fractions of a dB.
-- Hard rules are unchanged: no cut-off words (OUT in a pause >=150 ms after the last word), no filler in the first 3 s, captions word-for-word against the audio, strong emotional beats kept.
+- Hard rules are unchanged: no cut-off words (OUT in a pause >= 250 ms after the last sound; the cut gate enforces it), no filler in the first 3 s, captions word-for-word against the audio, strong emotional beats kept.
 - Self-QA the hard rules before hand-off and fix everything in one pass, so QA is a single final check.
 - If a clip fails QA twice, stop and flag it for Alex; no third loop.
 - Run the 14-day bed scan once per session, not once per clip.
@@ -165,7 +173,7 @@ Studied: Beyhan, Istanbul (921K likes, 60 s), Edith, San Diego (186K, 82 s), Vas
 - Content note (for shooting, not editing): all three top reels are relationship confessions/regret ("Your last breakup… your fault or theirs?").
 
 ## Repeat feedback from the review page (Dec 5–16, added 17 Dec)
-- **#1 repeat failure: sentences cut off before the guest finishes** (flagged on 0302, 0311, 0102, 0207). Run `chk.py` on EVERY cut before hand-off, every cut must show OK (≥150 ms tail). Paste the chk.py output into edit_notes. A cut with any FAIL does not go to the review page.
+- **#1 repeat failure: sentences cut off before the guest finishes** (flagged on 0302, 0311, 0102, 0207). Now enforced by the cut gate (see the 20 Dec section at the top): the render stops on any FAIL. Paste the gate report into edit_notes.
 - **Get straight to the point** (flagged 6+ times): interviewer stutters/repeats, guest restating the question, "I guess", "yeah and", trailing "that's the one I'm talking about" — cut. See the 5 Dec section.
 - **No dead air before the question** (0102 had 1 s): the question starts on frame 1.
 - **Captions inside the safe zone** (flagged twice): check every caption against x 60–900, y 220–1450.
@@ -180,7 +188,7 @@ Studied: Beyhan, Istanbul (921K likes, 60 s), Edith, San Diego (186K, 82 s), Vas
 The editor reviews its own work like a second editor would. A cut only goes to the review page after all of this passes; write the results in edit_notes.
 1. **Fresh-eyes pass:** after rendering, start a separate reviewer (a sub-agent with no editing context, on the top model — never a cheaper one) and give it only this playbook, the final video, its contact sheets and the transcript. It lists every rule broken. Fix everything it finds. Re-run it only if it found something, and then only on the fixes (changed spans + neighbouring cuts), not the whole video.
 2. **Look at it:** make contact sheets of stills (first frame, every cut, every caption change, headline/question text, last frame), ~12 stills tiled per image with timestamps, and actually view them; open a full-size still only where something looks off: faces not covered, text readable and inside the safe zone, no black/frozen frames, warm first frame.
-3. **Measure the sound:** chk.py on every cut (all OK), loudness −14 LUFS / ≤ −1.5 dBTP, music audible under voice, no clicks or static in the first 3 s.
+3. **Measure the sound:** the cut gate PASSED (render printed `CUTGATE: PASS`), loudness −14 LUFS / ≤ −1.5 dBTP, music audible under voice, no clicks or static in the first 3 s.
 4. If a cut fails the same check twice, stop and flag it for Alex instead of looping.
 
 _Past review notes are NOT re-read per cut (usage). A weekly check suggests new rules from repeat notes; Alex approves before they are added here. Just follow the file._
@@ -191,13 +199,13 @@ _Usage rules (17 Dec): see HANDOFF.md "Usage rules" — fresh session per batch,
 ## Alex correction 2026-12-17 (DJI 12-5 #0004): "she said uh at 4 second. remove. at 50 seconds it gets cutoff, she doesnt said it, are you checking audio too? remove the card game promotion (as per new playbook rules did you check?)" + "but find out why its happening"
 Causes and the process fixes now required:
 - **Filler missed:** Whisper large-v3 silently drops "uh/um", so a filler check that only reads the Whisper words passes. Fix: run filler detection on audio, not words: transcribe each cut's first 3 s and every join with `initial_prompt="Um, uh, like, you know, I, I mean..."` (verbatim-prompted) AND flag any voiced span ≥120 ms with no Whisper word; cut or re-time anything found.
-- **Sentence cut off at a join:** out-points were picked from Whisper word ends (often early) and snapped to the quietest 30 ms nearby, which can be a dip *inside* a word; the QA re-transcription "read through" the clipped word. Fix: `interview/tools/chk2.py <spec>` (≥150 ms tail after the last sound, quiet at the out) must print OK for every cut before upload — a FAIL blocks the upload; when there is no pause to cut in, move the join to the next real pause instead. Also re-transcribe a 3 s window around every join and compare word-for-word with the caption.
+- **Sentence cut off at a join:** out-points were picked from Whisper word ends (often early) and snapped to the quietest 30 ms nearby, which can be a dip *inside* a word; the QA re-transcription "read through" the clipped word. Fix (superseded 20 Dec by the built-in cut gate, 250 ms tail): `interview/tools/chk2.py <spec>` must print OK for every cut before upload — a FAIL blocks the upload; when there is no pause to cut in, move the join to the next real pause instead. Also re-transcribe a 3 s window around every join and compare word-for-word with the caption.
 - **Card-game bubble kept:** the 17 Dec playbook changes were pushed after the batch started and the branch wasn't re-pulled before rendering/uploading (queued notifications weren't read either). Fix: `git pull` + re-read HANDOFF + this playbook, and read queued notifications, right before every render batch AND again right before upload.
 - **Naming (17 Dec):** every cut's file name contains its source DJI file name (e.g. `DJI_20261207132226_0004_D cut v2.mp4`) so the review page links the cut to its raw.
 
 ### Edge checks — lesson 2026-12-17 (v2 prep for 12-5)
 - The filler-prompted Whisper pass (ftx.py) invents a leading "I"/"Uh"/"Yeah" at the start of a window. Use it to *find* fillers, then confirm every cut start with the plain pass (ptx.py) plus the 20 ms energy profile (edge.py). Example: in 0005 the "uh" after "twin" was actually the word "twin".
-- When a word runs straight into a filler with no silence between them (e.g. 0004 "pieces"+"uh"), end the cut at the word's end and give that cut a 40–60 ms fade-out (cut[4] = [fade_in, fade_out]). Don't push the tail into the filler to reach 150 ms.
+- When a word runs straight into a filler with no silence between them (e.g. 0004 "pieces"+"uh"), ~~end the cut at the word's end with a 40–60 ms fade-out~~ → superseded 20 Dec: never fade over a word. End the cut at the previous real pause (drop the word with the filler), or keep the run through to the next real pause.
 
 ## Raw downloads — rule 2026-12-17 (Alex)
 Raws come only through `tools/fetch_raw.sh` (signed in as Alex, downloaded once, kept in ~/raw-cache). No anonymous share links, no Drive copies. Check the tracker and `~/raw-cache/manifest.tsv` first; never pull a raw another editor owns. Details: HANDOFF.md.

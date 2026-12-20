@@ -12,4 +12,5 @@ L=$(mktemp -d)
 ffmpeg -nostdin -v error -y -i "$V" -vf scale=$S -c:v libx264 -b:v ${vb}k -pass 1 -passlogfile "$L/p" -an -f mp4 /dev/null
 ffmpeg -nostdin -v error -y -i "$V" -vf scale=$S -c:v libx264 -b:v ${vb}k -pass 2 -passlogfile "$L/p" -c:a aac -b:a ${ab}k -movflags +faststart "$D/PREVIEW $N.mp4"
 ffmpeg -nostdin -v error -y -ss "$T" -i "$V" -frames:v 1 -vf scale=$J -q:v 3 "$D/PREVIEW $N.jpg"
+python3 "$(dirname "$0")/cutgate.py" derive "$V" "$D/PREVIEW $N.mp4" >/dev/null || echo "CUTGATE: preview not registered (source not passed)"
 rm -rf "$L"; ls -l "$D/PREVIEW $N.mp4" "$D/PREVIEW $N.jpg" | awk '{print $5, $9, $10, $11, $12, $13}'

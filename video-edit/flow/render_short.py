@@ -5,6 +5,7 @@
 #   hook [line1, line2], hook_end, keys [...], fixes {"wrong":"Right"}
 # Writes <out>_nomusic.mp4 and <out>_voice.wav; music goes on with ../talking-head/add_music.py.
 import json, subprocess, sys, os, re
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools')); import cutgate
 W = sys.argv[1]; os.chdir(W); C = json.load(open(sys.argv[2]))
 FPS = C.get("fps", 25); SRC = C["src"]; OUT = C["out"]; FIX = {k.lower(): v for k, v in C.get("fixes", {}).items()}
 SEGS = C["segs"]; ZOOM = C["zoom"]; PUSH = C.get("push", 0.006); CX, CY = C["cx"], C["cy"]
@@ -18,6 +19,13 @@ def o(t):  # original -> output time
         acc += b - a
     return acc
 TOT = sum(b - a for a, b in SEGS)
+
+# ---- cut gate, check 1 (20 Dec): every cut out >= 250 ms after the last sound, in before the first sound. FAIL stops here.
+import soundfile as _sf
+GATE = f"{OUT}_gate.txt"
+subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", SRC, "-vn", "-ac", "1", "-ar", "48000", f"{OUT}_src.wav"], check=True)
+_x, _sr = _sf.read(f"{OUT}_src.wav", dtype="float64")
+cutgate.pre_render(_x, _sr, [tuple(s) for s in SEGS], GATE); del _x
 
 # ---- picture + voice: one ffmpeg per segment (input seek; keeps memory low), then concat
 # cfg base_from: reuse another render's <base>_base.mp4 / _voice.wav (header-only variants)
@@ -129,3 +137,9 @@ subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", *inputs, "-i", f"{BAS
                 "-map", "[vf]", "-map", f"{len(BROLL)+1}:a", "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p",
                 "-r", str(FPS), "-c:a", "aac", "-b:a", "256k", "-t", f"{TOT:.3f}", "-movflags", "+faststart", f"{OUT}_nomusic.mp4"], check=True)
 print("total", round(TOT, 2), "s;", len(groups), "caption groups; b-roll at", [round(o(b[0]), 2) for b in BROLL])
+# ---- cut gate, check 2: each cut of the finished voice transcribed on its own vs its words. PASS registers for upload.
+_W = json.load(open(C["words"])); _sp = []; _ex = []; _acc = 0.0
+for a, b in SEGS:
+    _sp.append((_acc, _acc + b - a)); _acc += b - a
+    _ex.append(" ".join(w["w"].strip() for w in _W if a <= (w["a"] + w.get("b", w["a"])) / 2 < b) or None)
+cutgate.post_render(f"{OUT}_nomusic.mp4", f"{BASE}_voice.wav", _sp, _ex, GATE)
