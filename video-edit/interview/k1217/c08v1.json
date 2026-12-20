@@ -60,17 +60,12 @@
    ]
   ],
   [
-   5.02,
-   5.66,
-   "G"
-  ],
-  [
-   6.24,
+   6.4,
    15.58,
    "G"
   ],
   [
-   39.25,
+   39.55,
    42.18,
    "A",
    [
@@ -97,6 +92,8 @@
  ],
  "bigq_all": true,
  "fix": {
-  "think losing my": "I think losing my"
+  "losing my": "Losing my",
+  "the painful things": "painful things",
+  "bring bring": "bring"
  }
 }
