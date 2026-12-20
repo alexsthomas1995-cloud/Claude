@@ -9,6 +9,7 @@
 import sys, json, subprocess, re, os, numpy as np, soundfile as sf, pyloudnorm as pyln
 from scipy.signal import butter, sosfiltfilt
 from PIL import ImageFont
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools")); import cutgate
 spec = json.load(open(sys.argv[1])); W = sys.argv[2]; OUT = sys.argv[3]
 os.makedirs(f"{W}/segs", exist_ok=True)
 FPS = 24000 / 1001; SR = 48000; RN = "/tmp/claude-0/s/462456470915/scratchpad/rnn/bd.rnnn"
@@ -23,6 +24,12 @@ for i, c in enumerate(cuts):
     else:
         z = 1.0; gprev = False
     plan.append(dict(a=a, n=n, sp=sp, z=z, cap=c[3] if len(c) > 3 else None, fd=c[4] if len(c) > 4 else [0.008, 0.008]))
+# ---------- cut gate, check 1 (20 Dec): every out-point >= 250 ms after the last sound, in-point before the first sound.
+# Runs on the exact frame-rounded cut ends. A FAIL stops here, before anything is rendered.
+raw, sr = sf.read(spec["wav"], dtype="float64"); assert sr == SR
+if raw.ndim > 1: raw = raw.mean(1)
+GATE = f"{W}/gate.txt"
+cutgate.pre_render(raw, SR, [(p["a"], p["a"] + p["n"] / FPS) for p in plan], GATE)
 SRC = spec["src"]
 for i, p in enumerate(plan):
     fn = f"{W}/segs/n{i}.mp4"
@@ -57,8 +64,6 @@ for i, p in enumerate(plan):
         f"-colorspace bt709 -color_primaries bt709 -color_trc bt709 {fn}")
 open(f"{W}/segs/list.txt", "w").write("".join(f"file 'n{i}.mp4'\n" for i in range(len(plan))))
 # ---------- audio: guest = RNN-denoised 80/20, Kel raw ~1.5 LU under guest
-raw, sr = sf.read(spec["wav"], dtype="float64"); assert sr == SR
-if raw.ndim > 1: raw = raw.mean(1)
 dn = f"{W}/dn.wav"
 if not os.path.exists(dn):
     run(f"ffmpeg -nostdin -v error -y -i {spec['wav']} -af arnndn=m={RN}:mix=0.8 -ar 48000 -ac 1 {dn}")
@@ -135,7 +140,7 @@ def wrap2(s):
 hdr = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "k05/captions.ass")).read().split("[Events]")[0] + \
       "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
 POS = {"A": (540, 1080), "G": (540, 1320)}
-ev = []; txtlog = []
+ev = []; txtlog = []; captxt = {}   # captxt: caption words per cut, for the gate's word check
 def fsz(t):
     w = max(width(l) for l in t.split("\\N")); return 86 if w <= MAXW else max(66, int(86 * MAXW / w))
 NEW = spec.get("style") == "dec17"   # 17 Dec playbook: BIG 1-2-word opening question, small low answer captions, no bubble
@@ -199,7 +204,7 @@ for i, p in enumerate(plan):
     s_out = marks[i]; dur = p["n"] / FPS; e_out = s_out + dur + (HOLD if i == len(plan) - 1 else 0)
     if NEW and p["sp"] == "A" and (i == 0 or spec.get("bigq_all")):   # bigq_all: every question cut in big yellow (promo reels)
         ws0 = [w for w in words if p["a"] - 0.05 <= (w["a"] + w["b"]) / 2 < p["a"] + dur]
-        txtlog.append(("A", bigq(p, ws0, s_out, e_out))); continue
+        txtlog.append(("A", bigq(p, ws0, s_out, e_out))); captxt[i] = txtlog[-1][1]; continue
     ws = [w for w in words if p["a"] - 0.05 <= (w["a"] + w["b"]) / 2 < p["a"] + dur]; PIN = set()
     if p["cap"]:   # explicit captions: [[text, src_time], ...] (text may hold \\N)
         PIN = {t.lstrip("!") for t, _ in p["cap"] if t.startswith("!")}   # "!text": keep the spec time (Whisper start was wrong)
@@ -213,7 +218,7 @@ for i, p in enumerate(plan):
         # follow-up questions: one short line at a time (safe zone x 60-900), timed by length over the cut
         ls = caps[0][0].split("\\N"); tot = sum(len(l) for l in ls); t0 = p["a"]; span = p["n"] / FPS - 0.2; caps = []
         for l in ls: caps.append((l, t0, 0)); t0 += span * len(l) / tot
-    txtlog.append((p["sp"], " ".join(c[0].replace("\\N", " ") for c in caps)))
+    txtlog.append((p["sp"], " ".join(c[0].replace("\\N", " ") for c in caps))); captxt[i] = txtlog[-1][1]
     if BIGG and p["sp"] == "G":   # 19 Dec (Alex): interviewee captions much bigger, 1-3 words per line, word-timed
         seg_end = p["a"] + dur; big = []
         alltok = [(k, t) for k, (txt, _, _) in enumerate(caps) for t in txt.replace("\\N", " ").split()]
@@ -249,3 +254,7 @@ run(f"cd {W} && ffmpeg -nostdin -v error -y -f concat -safe 0 -i segs/list.txt -
     f"-color_range tv -c:a aac -b:a 256k -movflags +faststart \"{OUT}\"")
 d = subprocess.run(f"ffprobe -v error -show_entries format=duration -of csv=p=0 \"{OUT}\"", shell=True, capture_output=True, text=True).stdout.strip()
 print("DONE", OUT, "dur", d, "cuts", len(plan), "END", round(END, 2))
+# ---------- cut gate, check 2: each cut of the finished dialogue transcribed on its own vs its captions.
+# PASS registers the file for upload; FAIL renames it "... GATE-FAIL.mp4" and exits 3.
+cutgate.post_render(OUT, f"{W}/dialog_stem.wav", [(marks[i], marks[i] + p["n"] / FPS) for i, p in enumerate(plan)],
+                    [captxt.get(i) for i in range(len(plan))], GATE)

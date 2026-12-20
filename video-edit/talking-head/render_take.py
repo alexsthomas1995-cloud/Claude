@@ -1,5 +1,6 @@
 import sys, os, json, re, subprocess, numpy as np, soundfile as sf
 from scipy.signal import fftconvolve, resample_poly, butter, sosfiltfilt
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools')); import cutgate
 cfg=json.load(open(sys.argv[1])); T=cfg['take']; D='v'; OUT=cfg['out']
 A=f"{D}/a{T}.MP4"; B=f"{D}/b{cfg['camb']}.MOV"
 def run(c): subprocess.run(c,shell=True,check=True)
@@ -26,11 +27,11 @@ for ot,nw,ns in cfg.get('wfix',[]):   # per-word transcript fixes: [orig_start, 
     m=[w for w in W if abs(w['s']-ot)<0.06]; assert m,("wfix no match",ot)
     if nw is not None: m[0]['w']=' '+nw
     if ns is not None: d=m[0]['e']-m[0]['s']; m[0]['s']=ns; m[0]['e']=ns+min(d,0.5)
-def snap_out(t):   # first point >=150ms after sound ends, before next word
+def snap_out(t):   # first point >=250ms after sound ends, before next word (cut gate, 20 Dec)
     nxt=min([w['s'] for w in W if w['s']>t+0.05]+[t+1.0])
     k=int(t*100)
     while k<len(env) and env[k]>floor+10 and k<int(nxt*100): k+=1
-    return min(k/100+0.15, nxt-0.03)
+    return min(k/100+0.25, nxt-0.03)
 def snap_in(t):
     k=int(t*100)
     while k>0 and env[k-1]>floor+10 and k>int(t*100)-30: k-=1
@@ -46,6 +47,9 @@ KQ=cfg.get('kelvin')
 if KQ: keep=[(onset(snap_in(KQ[0])),min(snap_out(KQ[1]),keep[0][0]-0.01) if keep[0][0]>KQ[1] else snap_out(KQ[1]))]+keep
 FPS=25; keep=[(round(s*FPS)/FPS,round(e*FPS)/FPS) for s,e in keep]
 print("keep",keep)
+# cut gate, check 1 (20 Dec): stops here if any cut would clip a word; fix 'keep' in the cfg (move the cut to a real pause)
+GATE=f"{OUT.rsplit('.',1)[0]}_gate.txt"
+cutgate.pre_render(x, sr, keep, GATE)
 # audio: HPF, concat with fades, compress, normalise -14 LUFS
 y=sosfiltfilt(butter(2,80,'hp',fs=sr,output='sos'),x)
 import pyloudnorm as pyln
@@ -184,3 +188,8 @@ print("broll",[(round(t,1),fn,round(du,1),cs,cx) for t,fn,du,cs,cx in br])
 import shutil; shutil.copy(f"{D}/m_{T}.wav",f"{OUT.rsplit('.',1)[0]}_voice.wav")   # voice stem for music remix
 run(f"cd {D} && ffmpeg -v error -y -f concat -safe 0 -i list_{T}.txt -i m_{T}.wav{inp} -filter_complex \"{fc}[{last}]subtitles=cap_{T}.ass:fontsdir=/usr/share/fonts/truetype/croscore,format=yuv420p[v]\" -map \"[v]\" -map 1:a -c:v libx264 -preset slow -crf 19 -threads 4 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -c:a aac -b:a 256k -movflags +faststart -shortest_buf_duration 1 ../{OUT}")
 print("DONE",OUT,"dur",round(acc,2),"shots",len(shots))
+# cut gate, check 2: each cut of the finished voice transcribed on its own vs its transcript words. PASS registers for upload.
+def _exp(s,e):
+    ws=[w['w'].strip() for w in W if s<=(w['s']+w['e'])/2<e and not any(a-0.05<=w['s']<=b for a,b in cfg.get('bleep',[]))]
+    return " ".join(ws) or None
+cutgate.post_render(OUT, f"{D}/st_{T}.wav", [(m,m+e-s) for s,e,m in marks], [_exp(s,e) for s,e,_ in marks], GATE)

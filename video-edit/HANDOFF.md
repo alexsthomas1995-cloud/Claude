@@ -29,7 +29,7 @@ Minimal edits, raw and authentic: only cut pauses + simple clean captions (white
 NO b-roll, NO hook text, no zooms, no music unless Alex asks. Config pattern: `flow/cfg/img9474_v2.json` (`"captions": "clean"`, no broll/hook, zoom 1, push 0).
 Render: `flow/render_short.py <workdir> flow/cfg/<take>.json`, batch `flow/batch1121.sh`.
 Self-review for this format is the light version (no fresh-eyes sub-agent needed):
-1. Every caption word matches the audio. 2. chk.py on every cut: no clipped word (≥150 ms tail). 3. No operator cues left in.
+1. Every caption word matches the audio. 2. Cut gate PASSED (render_short.py runs it; no clipped word, ≥250 ms tail, see playbook 20 Dec). 3. No operator cues left in.
 4. −14 LUFS / ≤ −1.5 dBTP, no static in the first 3 s. 5. First frame = first word, warm/open face. 6. One contact sheet viewed.
 If a cut fails the same check twice, stop and flag it for Alex.
 
@@ -52,7 +52,8 @@ https://claude.ai/artifact/Q9JZC2rukTKkqgadnqV5x5 — `reviews` collection holds
 
 ## Tool notes (details in the archive)
 - Talking-head render: `REUSE=1 python3 talking-head/render_take.py cfg<take>.json`, then `talking-head/add_music.py <out>.mp4 <out>_voice.wav music/mX.mp3 <out>_music.mp4 [offset]`. RØDE = camA (cfg "mic":"A0"). Starts snap to real speech onset. Caption fixes: cfg "wfix". Music bed ≈ −34 LUFS, sidechain-ducked. Music library: talking-head/music/ (README).
-- Street-interview recut: `interview/recut.py` + `interview/<id>.json`; chk.py for cut tails.
+- Street-interview recut: `interview/recut.py` + `interview/<id>.json`.
+- **Cut gate (20 Dec, hard rule):** `tools/cutgate.py` runs inside kel_cut.py, render_take.py and render_short.py: stops the render if a cut is < 250 ms after the last sound, then transcribes each finished cut on its own vs its captions. Only passed files upload (up.sh / drive_upload.sh refuse others; `NOGATE="reason"` only for podcast masters and raws). Registry: `~/.cutgate/passed.tsv` (per session: render and upload in the same session). Needs faster-whisper large-v3; without it the gate fails, never passes.
 - Podcast promo Reels: Alex wants hook text on them (shown only at the start, long enough to read).
 - Podcast: episode master `podcast/fix/render_v4_square_blurfill.sh`; audio DF3 + EQ/comp, −16 LUFS; promos in `podcast/promo/`.
 - Podcast descriptions (Buzzsprout + YouTube) always end with "Follow along: Instagram @connectionlabteam and @thisisalext" (Alex, 17 Dec); upload_episode.sh and yt_description.py add it.

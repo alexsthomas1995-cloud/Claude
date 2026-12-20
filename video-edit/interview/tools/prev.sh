@@ -6,4 +6,5 @@ cd out
 ffmpeg -v error -y -i ../$n.mp4 -vf scale=720:1280 -c:v libx264 -b:v ${vb}k -pass 1 -passlogfile p_$n -an -f mp4 /dev/null
 ffmpeg -v error -y -i ../$n.mp4 -vf scale=720:1280 -c:v libx264 -b:v ${vb}k -pass 2 -passlogfile p_$n -c:a aac -b:a 96k -movflags +faststart "PREVIEW $n.mp4"
 ffmpeg -v error -y -ss 4 -i ../$n.mp4 -frames:v 1 -vf scale=540:960 -q:v 3 "PREVIEW $n.jpg"
+python3 "$(dirname "$(readlink -f "$0")")/../../tools/cutgate.py" derive ../$n.mp4 "PREVIEW $n.mp4" >/dev/null || echo "CUTGATE: preview not registered"
 rm -f p_$n*; ls -l "PREVIEW $n.mp4" "PREVIEW $n.jpg"
