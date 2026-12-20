@@ -1,0 +1,52 @@
+{
+ "src": "/root/raw-cache/DJI_20261207153902_0009_D.MP4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/asr/a0009.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/asr/t9f.json",
+ "music": null,
+ "cta": null,
+ "hold": 0.6,
+ "style": "dec17",
+ "g_big": true,
+ "denoise": false,
+ "spans": [
+  [
+   1.8,
+   4.35,
+   "A"
+  ],
+  [
+   14.08,
+   25.46,
+   "G"
+  ],
+  [
+   29.95,
+   40.98,
+   "G"
+  ],
+  [
+   44.45,
+   55.02,
+   "G"
+  ],
+  [
+   77.95,
+   81.5,
+   "G"
+  ],
+  [
+   95.92,
+   113.14,
+   "G"
+  ],
+  [
+   114.6,
+   118.58,
+   "G"
+  ]
+ ],
+ "fix": {
+  "say I know": "I know",
+  "helps": "It helps"
+ }
+}

@@ -197,7 +197,7 @@ def bigq(p, ws, s_out, e_out):
     return " ".join(t for t, _ in grp)
 for i, p in enumerate(plan):
     s_out = marks[i]; dur = p["n"] / FPS; e_out = s_out + dur + (HOLD if i == len(plan) - 1 else 0)
-    if NEW and i == 0 and p["sp"] == "A":
+    if NEW and p["sp"] == "A" and (i == 0 or spec.get("bigq_all")):   # bigq_all: every question cut in big yellow (promo reels)
         ws0 = [w for w in words if p["a"] - 0.05 <= (w["a"] + w["b"]) / 2 < p["a"] + dur]
         txtlog.append(("A", bigq(p, ws0, s_out, e_out))); continue
     ws = [w for w in words if p["a"] - 0.05 <= (w["a"] + w["b"]) / 2 < p["a"] + dur]; PIN = set()

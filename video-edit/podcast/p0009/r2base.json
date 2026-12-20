@@ -1,0 +1,4 @@
+{"src": "/root/raw-cache/DJI_20261207153902_0009_D.MP4", "wav": "/tmp/claude-0/s/462456470915/scratchpad/asr/a0009.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/asr/t9f.json", "music": null, "cta": null, "hold": 0.6, "style": "dec17", "g_big": true, "denoise": false,
+ "fix": {"dependent on our feelings": "dependent on your feelings", "dependent of our feelings": "dependent on your feelings"},
+ "spans": [[812.9, 815.5, "A"], [818.68, 830.35, "A"], [845.35, 848.05, "G"], [849.25, 852.75, "G"], [853.55, 862.12, "G"]]}

@@ -1,0 +1,115 @@
+{
+ "src": "/root/raw-cache/DJI_20261207153902_0009_D.MP4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/asr/a0009.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/asr/t9f.json",
+ "music": null,
+ "cta": null,
+ "hold": 0.6,
+ "style": "dec17",
+ "g_big": true,
+ "denoise": false,
+ "fix": {
+  "dependent on our feelings": "dependent on her feelings",
+  "dependent of our feelings": "dependent on her feelings",
+  "dependent on your feelings": "dependent on her feelings",
+  "dependent of your feelings": "dependent on her feelings",
+  "Yeah, feel": "feel",
+  "is what": "This is what",
+  "your feelings": "her feelings"
+ },
+ "cuts": [
+  [
+   812.9,
+   815.0,
+   "A",
+   [
+    [
+     "What would you recommend\\Na man to",
+     812.95
+    ]
+   ],
+   [
+    0.008,
+    0.04
+   ]
+  ],
+  [
+   818.68,
+   820.52,
+   "A",
+   [
+    [
+     "do that for a woman,\\Nso that she could feel",
+     818.7
+    ]
+   ]
+  ],
+  [
+   821.08,
+   823.43,
+   "A",
+   [
+    [
+     "safe, her nervous system is",
+     821.2
+    ]
+   ]
+  ],
+  [
+   824.32,
+   825.19,
+   "A",
+   [
+    [
+     "more relaxed?",
+     824.4
+    ]
+   ],
+   [
+    0.008,
+    0.04
+   ]
+  ],
+  [
+   845.35,
+   846.2,
+   "G"
+  ],
+  [
+   846.66,
+   848.3,
+   "G",
+   null,
+   [
+    0.008,
+    0.04
+   ]
+  ],
+  [
+   849.6,
+   850.94,
+   "G"
+  ],
+  [
+   851.9,
+   852.98,
+   "G"
+  ],
+  [
+   854.55,
+   857.4,
+   "G"
+  ],
+  [
+   858.35,
+   861.0,
+   "G"
+  ],
+  [
+   861.25,
+   862.7,
+   "G"
+  ]
+ ],
+ "bigq_all": true
+}
