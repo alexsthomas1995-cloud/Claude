@@ -5,7 +5,7 @@ usage: build.py workdir out.mp4   (workdir holds th.mp4, base.mov, a.wav, t.json
 """
 import json, os, subprocess, sys
 W, OUT = sys.argv[1], sys.argv[2]
-IN, END = 0.60, 87.30              # first word 0.68, 'others.' ends 86.98 (+0.3 tail, review 20 Dec)
+IN, END = 0.60, 87.55              # first word 0.68; 'others.' sound ends ~87.27 -> cutgate needs >=250 ms tail
 FPS = 30
 RN = "/tmp/claude-0/s/462456470915/scratchpad/rnn/bd.rnnn"
 TM = "scale=in_color_matrix=bt2020:out_color_matrix=bt709,eq=saturation=1.12,format=yuv420p"  # HLG shown as-is: tonemap turned skin orange (20 Dec)
@@ -17,6 +17,10 @@ BROLL = [
     (36.20, 43.25, "jesus", None),  # "instead of resisting it I face it ... where it hurts the most" -> close crop next to Jesus
 ]
 def run(c): subprocess.run(c, shell=True, check=True)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools")); import cutgate
+import soundfile as _sf
+_x, _sr = _sf.read(f"{W}/a.wav"); GATE = f"{W}/cutgate.txt"
+cutgate.pre_render(_x, _sr, [(IN, END)], GATE)   # cut-off-word gate, check 1 (Alex 20 Dec)
 D = END - IN
 os.makedirs(f"{W}/seg", exist_ok=True)
 # ---------- video segments
@@ -111,3 +115,4 @@ run(f"ffmpeg -nostdin -v error -y -i {W}/mix0.wav -af \"loudnorm=I=-14:TP=-1.5:L
 run(f"ffmpeg -nostdin -v error -y -i {W}/v.mp4 -i {W}/mix.wav -vf \"ass={W}/cap.ass\" -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p "
     f"-colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 192k -shortest -movflags +faststart {OUT}")
 print("done", OUT, f"{D:.2f}s")
+cutgate.post_render(OUT, f"{W}/voice.wav", [(0, D)], [" ".join(l.strip() for l in open(f"{W}/phr.txt") if l.strip())], GATE)
