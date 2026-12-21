@@ -317,3 +317,8 @@ After every job, and at the start of each turn, read the review page's open note
 - When done, update `requests/<id>` (ifVersion) to status "done" with a short `done_note` saying what changed.
 - If the note says "good to post" (or "then its good to post"), once the recut passes self-review, write `reviews/drv_<new drive id>` with status "approved" so the upkeep routine books it. This session never posts, books or schedules itself.
 - Notes for work another session owns (e.g. the podcast full episode) are left for that session.
+
+## Cut-off-word gate: cutting on real pauses (21 Dec)
+- The gate counts anything 10 dB over the noise floor as sound (breaths too). In a quiet studio (podcast, floor about -60 dB) most short gaps inside speech are NOT pauses, so build cuts from spans with `tools/gsplit.py base.json out.json audio.wav` (base has "spans": [[a, b, "G"|"A", optional captions]], every edge must sit in a gate-quiet stretch; it trims only quiet pauses >= "minq" s). `tools/snap.py spec.json audio.wav` moves existing cut edges to the nearest gate-quiet point.
+- Appended end cards: register with `cutgate.py endcard <passed.mp4> <with_card.mp4>` (only if the card is <= 3.5 s and silent).
+- Clips rendered before 20 Dec were never gated (all Kel 12-17 v1 cuts fail it). Before anything old is posted, run `cutgate.py edges` on its spec.

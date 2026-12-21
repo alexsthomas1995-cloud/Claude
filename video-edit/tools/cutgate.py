@@ -19,6 +19,7 @@ whole sentence (playbook rule, 20 Dec). Never fade over a word.
 CLI:
   cutgate.py edges <wav> <a-b> [<a-b> ...]          check 1 only (quick check while building a spec)
   cutgate.py derive <passed.mp4> <derived.mp4>       register a re-encode / music mix of a passed file
+  cutgate.py endcard <passed.mp4> <with_card.mp4>    register a passed file + appended silent end card (<= 3.5 s)
   cutgate.py ok <video>                              exit 0 if the file passed the gate
 """
 import sys, os, re, json, hashlib, subprocess, difflib, time
@@ -189,6 +190,22 @@ def derive(src, dst, tol=0.15):
         print(f"CUTGATE: duration changed ({dur(src):.2f} -> {dur(dst):.2f} s); re-render and gate it instead"); return False
     _register(dst, f"{os.path.basename(dst)} <- {os.path.basename(src)}"); return True
 
+def endcard(src, dst, max_card=3.5):
+    """Register dst = passed src + an appended end card, only if the added part is at most max_card s and silent."""
+    if not passed(src):
+        print(f"CUTGATE: {os.path.basename(src)} has not passed the gate; {os.path.basename(dst)} not registered"); return False
+    dur = lambda f: float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f],
+                                         capture_output=True, text=True).stdout.strip() or 0)
+    d0, d1 = dur(src), dur(dst)
+    if not (0 < d1 - d0 <= max_card + 0.15):
+        print(f"CUTGATE: {d0:.2f} -> {d1:.2f} s is not a short end card; re-render and gate it instead"); return False
+    r = subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-ss", f"{d0 + 0.05:.3f}", "-i", dst, "-af", "volumedetect", "-f", "null", "-"],
+                       capture_output=True, text=True).stderr
+    m = re.search(r"max_volume: (-?[0-9.]+|-inf) dB", r)
+    if m and m.group(1) != "-inf" and float(m.group(1)) > -60:
+        print(f"CUTGATE: the end card has sound (max {m.group(1)} dB); not registered"); return False
+    _register(dst, f"{os.path.basename(dst)} <- {os.path.basename(src)} + silent end card"); return True
+
 def _write(fn, L, append):
     with open(fn, "a" if append else "w") as f: f.write("\n".join(L) + "\n")
 
@@ -201,6 +218,7 @@ if __name__ == "__main__":
         x, sr = sf.read(a[1], dtype="float64")
         ok, L = edges(x, sr, [tuple(map(float, s.split("-"))) for s in a[2:]]); print("\n".join(L)); sys.exit(0 if ok else 3)
     if a[0] == "derive": sys.exit(0 if derive(a[1], a[2]) else 3)
+    if a[0] == "endcard": sys.exit(0 if endcard(a[1], a[2]) else 3)
     if a[0] == "ok":
         p = passed(a[1]); print("PASS" if p else "NOT PASSED"); sys.exit(0 if p else 3)
     print(__doc__); sys.exit(1)
