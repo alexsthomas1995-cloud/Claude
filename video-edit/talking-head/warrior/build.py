@@ -105,7 +105,7 @@ open(f"{W}/captions.txt", "w").write("\n".join(f"{ts(g[0][1])}  " + " ".join(x[0
 # ---------- audio: voice = RNN 80/20 + HP 80, music ducked under it, master -14 LUFS / -1.5 dBTP
 run(f"ffmpeg -nostdin -v error -y -ss {IN} -t {D:.3f} -i {W}/a.wav -af \"arnndn=m={RN}:mix=0.8,highpass=f=80,"
     f"afade=t=in:d=0.02,afade=t=out:st={D-0.08:.3f}:d=0.08\" -ar 48000 -ac 1 {W}/voice.wav")
-MUSIC_DB = float(os.environ.get("MUSIC_DB", "-13"))  # Alex 20 Dec "wheres the music?": was -21 + hard ducking, inaudible
+MUSIC_DB = float(os.environ.get("MUSIC_DB", "-8"))  # Alex 20 Dec "wheres the music?" (-21 inaudible) and 21 Dec "a bit more louder" (-13 too quiet): -8 = ~9 dB under voice
 run(f"ffmpeg -nostdin -v error -y -i {W}/voice.wav -i {os.environ.get("MUSIC", W + "/music.mp3")} -filter_complex \""
     f"[0:a]loudnorm=I=-16:TP=-3:LRA=11,aresample=48000,asplit=2[v][sc];"
     f"[1:a]atrim=0:{D+1.5:.3f},aresample=48000,aformat=channel_layouts=mono,loudnorm=I=-16:TP=-3,aresample=48000,volume={MUSIC_DB}dB,afade=t=in:d=0.8,afade=t=out:st={D-1.8:.3f}:d=1.8[m];"

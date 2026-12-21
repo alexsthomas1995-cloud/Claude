@@ -309,3 +309,11 @@ Checklist before a cut goes on the review page (any "no" sends it back through t
 - [ ] One held beat before the last line; every other pause is cut.
 - [ ] Length is 20-40 s, or every beat earned the extra time.
 - [ ] The guest would say "that's what I meant."
+
+## Review notes: the editor checks them itself (Alex, 21 Dec: "Yes, set it up")
+After every job, and at the start of each turn, read the review page's open notes yourself; don't wait for another session to pass them on.
+- Read with db_query on artifact bb6af53f-2ad6-4770-84ac-e2f717b29c0a, collection `requests`, where status == "open". Notes with `flagged: true` were already handed on earlier: check the tracker/page for a newer version before redoing them. New notes have no `flagged`.
+- Work the unhandled ones oldest first, through the full self-review and cut-off-word gate.
+- When done, update `requests/<id>` (ifVersion) to status "done" with a short `done_note` saying what changed.
+- If the note says "good to post" (or "then its good to post"), once the recut passes self-review, write `reviews/drv_<new drive id>` with status "approved" so the upkeep routine books it. This session never posts, books or schedules itself.
+- Notes for work another session owns (e.g. the podcast full episode) are left for that session.
