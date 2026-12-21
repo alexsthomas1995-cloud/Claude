@@ -1,0 +1,140 @@
+{
+ "src": "/root/raw-cache/DJI_20261207153902_0009_D.MP4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/asr/a0009_nolaugh.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/asr/t9f.json",
+ "music": null,
+ "cta": null,
+ "hold": 0.6,
+ "style": "dec17",
+ "g_big": true,
+ "denoise": false,
+ "fix": {
+  "is what": "This is what",
+  "And, and like being": "And being",
+  "and, and like being": "and being",
+  "I can, I can be": "I can be",
+  "can not": "cannot",
+  "dependent of her feelings": "dependent on her feelings",
+  "yeah, I would": "Yeah, I would",
+  "Like a woman": "Like, a woman",
+  "safety is,": "safety is.",
+  "Like, a woman,": "Like, a woman,",
+  "like a woman,": "Like, a woman,",
+  "yeah,": "Yeah,"
+ },
+ "bigq_all": true,
+ "minq": 0.45,
+ "cuts": [
+  [
+   812.9,
+   815.8,
+   "A",
+   [
+    [
+     "What would you recommend\\Na man to do",
+     812.95
+    ]
+   ]
+  ],
+  [
+   818.65,
+   820.7,
+   "A",
+   [
+    [
+     "to do that for a woman,",
+     818.7
+    ],
+    [
+     "so that she could",
+     819.7
+    ]
+   ]
+  ],
+  [
+   821.06,
+   823.97,
+   "A",
+   [
+    [
+     "feel safe,",
+     821.1
+    ],
+    [
+     "her nervous system is",
+     822.3
+    ]
+   ]
+  ],
+  [
+   824.38,
+   827.59,
+   "A",
+   [
+    [
+     "more relaxed,",
+     824.4
+    ],
+    [
+     "so that she does have more capacity to",
+     825.3
+    ]
+   ]
+  ],
+  [
+   828.35,
+   830.61,
+   "A",
+   [
+    [
+     "do what's aligned,",
+     828.4
+    ],
+    [
+     "to grow, to heal?",
+     829.4
+    ]
+   ]
+  ],
+  [
+   845.2,
+   848.58,
+   "G"
+  ],
+  [
+   849.19,
+   851.07,
+   "G"
+  ],
+  [
+   851.78,
+   853.23,
+   "G"
+  ],
+  [
+   853.41,
+   863.29,
+   "G"
+  ],
+  [
+   875.72,
+   877.47,
+   "G"
+  ],
+  [
+   883.59,
+   902.58,
+   "G"
+  ],
+  [
+   902.95,
+   926.26,
+   "G"
+  ],
+  [
+   993.52,
+   997.23,
+   "G"
+  ]
+ ]
+}
