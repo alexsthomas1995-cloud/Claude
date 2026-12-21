@@ -9,7 +9,11 @@ IN, END = 0.60, 87.55              # first word 0.68; 'others.' sound ends ~87.2
 FPS = 30
 RN = "/tmp/claude-0/s/462456470915/scratchpad/rnn/bd.rnnn"
 TM = "scale=in_color_matrix=bt2020:out_color_matrix=bt709,eq=saturation=1.12,format=yuv420p"  # HLG shown as-is: tonemap turned skin orange (20 Dec)
-TM_TH = "scale=in_color_matrix=bt2020:out_color_matrix=bt709,format=yuv420p"  # Alex 20 Dec: "keep original color of me in talking head" -> no grade/saturation on him
+# Alex 20 Dec (twice): "keep original color of me" / "its whiter". Any SDR conversion of the iPhone HLG selfie changes his skin,
+# so v3 stays in the source's own HDR format (HEVC 10-bit, BT.2020 + HLG): his pixels are untouched (only flip/scale).
+# The SDR photos are converted INTO HLG (SDR white -> HLG reference white, 203 nits).
+TAG = "-color_primaries bt2020 -color_trc arib-std-b67 -colorspace bt2020nc"
+IMG2HLG = "zscale=tin=709:min=470bg:pin=709:rin=pc:t=arib-std-b67:p=2020:m=2020_ncl:r=tv:npl=203,format=yuv420p10le"
 # b-roll spans in SOURCE time of the talking head: (a, b, kind, arg)
 BROLL = [
     (IN,    7.21, "base", 0.0),     # line 1 over the basement walk-through (Alex)
@@ -42,17 +46,17 @@ segs = out
 files = []
 for i, (a, b, k, arg) in enumerate(segs):
     n = round((b - IN) * FPS) - round((a - IN) * FPS); fn = f"{W}/seg/s{i}.mp4"; files.append(fn)
-    enc = f"-frames:v {n} -r {FPS} -an -c:v libx264 -preset veryfast -crf 14 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709"
+    enc = f"-frames:v {n} -r {FPS} -an -c:v libx264 -preset veryfast -crf 10 -pix_fmt yuv420p10le {TAG}"
     if k == "th":
         pz = ",crop=iw/1.15:ih/1.15:(iw-iw/1.15)/2:(ih-ih/1.15)*0.38" if arg else ""
-        run(f"ffmpeg -nostdin -v error -y -ss {a:.3f} -i {W}/th.mp4 -vf \"{TM_TH},hflip{pz},scale=1080:1920:flags=lanczos,fps={FPS}\" {enc} {fn}")
+        run(f"ffmpeg -nostdin -v error -y -ss {a:.3f} -i {W}/th.mp4 -vf \"hflip{pz},scale=1080:1920:flags=lanczos,format=yuv420p10le,fps={FPS}\" {enc} {fn}")
     elif k == "base":
-        run(f"ffmpeg -nostdin -v error -y -ss {arg:.3f} -i {W}/base.mov -vf \"{TM},scale=1080:1920,fps={FPS}\" {enc} {fn}")
+        run(f"ffmpeg -nostdin -v error -y -ss {arg:.3f} -i {W}/base.mov -vf \"scale=1080:1920,format=yuv420p10le,fps={FPS}\" {enc} {fn}")
     else:
         # img6: drift in toward him (left) + altar; jesus: tight crop of photo 2, push in toward him, losing the blanket at the bottom
         img, z0, z1, cx, cy = (f"{W}/img6.jpg", 1.15, 1.32, 0.0, 0.6) if k == "img6" else (f"{W}/jesus.jpg", 1.05, 1.13, 0.3, 0.35)
         run(f"ffmpeg -nostdin -v error -y -loop 1 -i {img} -vf \"scale=2160:3840:flags=lanczos,"
-            f"zoompan=z='{z0}+({z1}-{z0})*on/{n}':x='(iw-iw/zoom)*{cx}':y='(ih-ih/zoom)*{cy}':d={n}:s=1080x1920:fps={FPS},format=yuv420p\" {enc} {fn}")
+            f"zoompan=z='{z0}+({z1}-{z0})*on/{n}':x='(iw-iw/zoom)*{cx}':y='(ih-ih/zoom)*{cy}':d={n}:s=1080x1920:fps={FPS},{IMG2HLG}\" {enc} {fn}")
 open(f"{W}/seg/list.txt", "w").write("".join(f"file '{f}'\n" for f in files))
 run(f"ffmpeg -nostdin -v error -y -f concat -safe 0 -i {W}/seg/list.txt -c copy {W}/v.mp4")
 # ---------- captions (clean style, playbook 17 Dec)
@@ -92,7 +96,7 @@ WrapStyle: 2
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: CAPC,Source Serif 4,68,&H00FFFFFF,&H00FFFFFF,&H00000000,&H8C000000,0,0,0,0,100,100,0,0,1,7,0,2,90,90,520,1
+Style: CAPC,Source Serif 4,68,&H00C8C8C8,&H00C8C8C8,&H00000000,&H8C000000,0,0,0,0,100,100,0,0,1,7,0,2,90,90,520,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -113,7 +117,7 @@ m = json.loads(j[j.rfind("{"):])
 run(f"ffmpeg -nostdin -v error -y -i {W}/mix0.wav -af \"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
     f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true,volume=0.5dB,alimiter=limit=0.84:level=0\" -ar 48000 -ac 2 {W}/mix.wav")
 # ---------- final
-run(f"ffmpeg -nostdin -v error -y -i {W}/v.mp4 -i {W}/mix.wav -vf \"ass={W}/cap.ass\" -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p "
-    f"-colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 192k -shortest -movflags +faststart {OUT}")
+run(f"ffmpeg -nostdin -v error -y -i {W}/v.mp4 -i {W}/mix.wav -vf \"ass={W}/cap.ass,format=yuv420p10le\" -c:v libx265 -preset medium -crf 18 -pix_fmt yuv420p10le -tag:v hvc1 "
+    f"-x265-params colorprim=bt2020:transfer=arib-std-b67:colormatrix=bt2020nc:log-level=error {TAG} -c:a aac -b:a 192k -shortest -movflags +faststart {OUT}")
 print("done", OUT, f"{D:.2f}s")
 cutgate.post_render(OUT, f"{W}/voice.wav", [(0, D)], [" ".join(l.strip() for l in open(f"{W}/phr.txt") if l.strip())], GATE)
