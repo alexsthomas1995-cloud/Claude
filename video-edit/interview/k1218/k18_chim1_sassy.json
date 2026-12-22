@@ -1,0 +1,139 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1218/raw_chim1.mp4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1218/a_chim1.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/k1218/t_chim1.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m4.mp3",
+ "music_off": 2,
+ "cta": null,
+ "hold": 1.0,
+ "music_db": -7,
+ "style": "dec17",
+ "g_big": true,
+ "q_y": 1250,
+ "zooms": [
+  null,
+  [
+   [
+    260.68,
+    1.3,
+    0.58,
+    0.36
+   ],
+   [
+    269.45,
+    1.55,
+    0.58,
+    0.36
+   ],
+   [
+    274.15,
+    1.3,
+    0.58,
+    0.36
+   ],
+   [
+    280.75,
+    1.55,
+    0.58,
+    0.37
+   ],
+   [
+    285.5,
+    1.3,
+    0.58,
+    0.36
+   ],
+   [
+    289.42,
+    1.7,
+    0.58,
+    0.35
+   ]
+  ]
+ ],
+ "cuts": [
+  [
+   250.47,
+   256.3,
+   "A",
+   [
+    [
+     "So you said you used to be sassy, is it? Does the intention came from just to fit in?",
+     250.47
+    ]
+   ]
+  ],
+  [
+   260.68,
+   296.09,
+   "G",
+   [
+    [
+     "I was the youngest one in my college.",
+     260.68
+    ],
+    [
+     "I was like 15 and a half when I got into college.",
+     262.62
+    ],
+    [
+     "And that's not a good age.",
+     265.52
+    ],
+    [
+     "People are all in my batch were 18, 19.",
+     267.02
+    ],
+    [
+     "So I was picked on a lot.",
+     269.52
+    ],
+    [
+     "I was made fun of a lot.",
+     271.3
+    ],
+    [
+     "I was bullied almost.",
+     272.88
+    ],
+    [
+     "And that was just their language of having fun,",
+     274.22
+    ],
+    [
+     "making fun of me.",
+     277.04
+    ],
+    [
+     "So I kind of developed this thick skin and boundary.",
+     277.92
+    ],
+    [
+     "And so I would roast them back.",
+     280.8
+    ],
+    [
+     "So I had four years of training in engineering degree.",
+     282.28
+    ],
+    [
+     "And then that personality, I never left.",
+     285.56
+    ],
+    [
+     "Even after leaving college,",
+     287.78
+    ],
+    [
+     "that personality trait of being mean in return",
+     289.48
+    ],
+    [
+     "didn't leave me until I met him.",
+     292.42
+    ]
+   ]
+  ]
+ ],
+ "hold_freeze": true
+}

@@ -322,3 +322,10 @@ After every job, and at the start of each turn, read the review page's open note
 - The gate counts anything 10 dB over the noise floor as sound (breaths too). In a quiet studio (podcast, floor about -60 dB) most short gaps inside speech are NOT pauses, so build cuts from spans with `tools/gsplit.py base.json out.json audio.wav` (base has "spans": [[a, b, "G"|"A", optional captions]], every edge must sit in a gate-quiet stretch; it trims only quiet pauses >= "minq" s). `tools/snap.py spec.json audio.wav` moves existing cut edges to the nearest gate-quiet point.
 - Appended end cards: register with `cutgate.py endcard <passed.mp4> <with_card.mp4>` (only if the card is <= 3.5 s and silent).
 - Clips rendered before 20 Dec were never gated (all Kel 12-17 v1 cuts fail it). Before anything old is posted, run `cutgate.py edges` on its spec.
+
+### Lessons 22 Dec (KEL 12-18 street raws)
+- **End hold = frozen frame.** kel_cut's 1 s hold used live frames, so the guest kept talking silently. Set `"hold_freeze": true` in every new spec (kel_cut.py, 22 Dec).
+- **The word check misses uncaptioned words at an edge.** It only checks that caption words are heard. A heard word with no caption at a cut edge (12-18 Chim 1 "wants", Kel's "gotcha" after the last line) passes. The fresh-eyes reviewer must transcribe 1.5 s around every join and compare both ways.
+- **Noisy street audio leaves few gate pauses.** Plan beats around real pauses first (`tools/around.py`); if the moment line runs on with no pause, end at the next real sentence stop, and hold the clip if that pushes it past ~45 s or adds an interviewer reaction after the moment.
+- `G|` captions in an A cut (kel_cut.py): guest words that share the question cut (no pause between) show as big white guest captions.
+- Guests in this batch end with a spoken podcast plug ("listen to our new podcast episode, link in bio"): never in the video.

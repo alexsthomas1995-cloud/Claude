@@ -15,6 +15,7 @@ os.makedirs(f"{W}/segs", exist_ok=True)
 FPS = 24000 / 1001; SR = 48000; RN = "/tmp/claude-0/s/462456470915/scratchpad/rnn/bd.rnnn"
 def run(c): subprocess.run(c, shell=True, check=True)
 cuts = spec["cuts"]; HOLD = spec.get("hold", 1.0)
+FREEZE = spec.get("hold_freeze", False)   # hold on a frozen copy of the last frame (cut ends exactly at b, then tpad clone)
 # ---------- frame-exact plan + alternating punch-in on consecutive guest cuts
 plan = []; z = 1.0; gprev = False
 for i, c in enumerate(cuts):
@@ -44,10 +45,11 @@ for i, p in enumerate(plan):
             v2 = (f"crop=iw/{zz}:ih/{zz}:'min(max(0,iw*{fx}-iw/{zz}/2),iw-iw/{zz})':'min(max(0,ih*{fy}-ih/{zz}*0.36),ih-ih/{zz})',"
                   "scale=1080:1920:flags=lanczos:in_color_matrix=bt709:out_color_matrix=bt709")
             if last and j == len(ks) - 1 and HOLD > 0: v2 += f",tpad=stop_mode=clone:stop_duration={HOLD}"
+            te = f":end_frame={bnd[j + 1]}" if FREEZE and last and j == len(ks) - 1 else ""   # stop live frames at b
             pf = f"{W}/segs/n{i}_{j}.mp4"; pieces.append(pf)
             # same seek as an unsplit cut, then pick frames by number: splits are frame-exact (no repeated/skipped frame)
             run(f"ffmpeg -nostdin -v error -y -ss {p['a']:.4f} -i \"{SRC}\" -an -frames:v {nf} "
-                f"-vf \"fps=24000/1001,trim=start_frame={bnd[j]},setpts=PTS-STARTPTS,{v2},format=yuv420p\" -r 24000/1001 -c:v libx264 -preset veryfast -crf 12 "
+                f"-vf \"fps=24000/1001,trim=start_frame={bnd[j]}{te},setpts=PTS-STARTPTS,{v2},format=yuv420p\" -r 24000/1001 -c:v libx264 -preset veryfast -crf 12 "
                 f"-colorspace bt709 -color_primaries bt709 -color_trc bt709 {pf}")
         open(f"{W}/segs/k{i}.txt", "w").write("".join(f"file '{os.path.basename(x)}'\n" for x in pieces))
         run(f"ffmpeg -nostdin -v error -y -f concat -safe 0 -i {W}/segs/k{i}.txt -c copy {fn}")
@@ -58,7 +60,9 @@ for i, p in enumerate(plan):
               "scale=1080:1920:flags=lanczos:in_color_matrix=bt709:out_color_matrix=bt709")
     elif p["z"] != 1.0:
         zz = p["z"]; vf += f",crop=iw/{zz}:ih/{zz}:(iw-iw/{zz})/2:(ih-ih/{zz})*0.30,scale=1080:1920:flags=lanczos"
-    if i == len(plan) - 1 and HOLD > 0: vf += f",tpad=stop_mode=clone:stop_duration={HOLD}"
+    if i == len(plan) - 1 and HOLD > 0:
+        if FREEZE: vf += f",fps=24000/1001,trim=end_frame={p['n']},setpts=PTS-STARTPTS"   # no live frames after b
+        vf += f",tpad=stop_mode=clone:stop_duration={HOLD}"
     run(f"ffmpeg -nostdin -v error -y -ss {p['a']:.4f} -i \"{SRC}\" -an -frames:v {p['n'] + (round(HOLD*FPS) if i == len(plan)-1 else 0)} "
         f"-vf \"{vf},fps=24000/1001,format=yuv420p\" -r 24000/1001 -c:v libx264 -preset veryfast -crf 12 "
         f"-colorspace bt709 -color_primaries bt709 -color_trc bt709 {fn}")
@@ -204,7 +208,26 @@ for i, p in enumerate(plan):
     s_out = marks[i]; dur = p["n"] / FPS; e_out = s_out + dur + (HOLD if i == len(plan) - 1 else 0)
     if NEW and p["sp"] == "A" and (i == 0 or spec.get("bigq_all")):   # bigq_all: every question cut in big yellow (promo reels)
         ws0 = [w for w in words if p["a"] - 0.05 <= (w["a"] + w["b"]) / 2 < p["a"] + dur]
-        txtlog.append(("A", bigq(p, ws0, s_out, e_out))); captxt[i] = txtlog[-1][1]; continue
+        # "G|text" entries in the question's caption list = the guest's reaction inside the same cut (no gate-quiet pause
+        # between question and reaction): shown as big white guest captions, not as part of the yellow question (k1218)
+        gc = [c for c in (p["cap"] or []) if c[0].startswith("G|")]
+        if not gc:
+            txtlog.append(("A", bigq(p, ws0, s_out, e_out))); captxt[i] = txtlog[-1][1]; continue
+        qt = bigq(dict(p, cap=[c for c in p["cap"] if not c[0].startswith("G|")]), [w for w in ws0 if w["a"] < gc[0][1]],
+                  s_out, s_out + gc[0][1] - p["a"])
+        txtlog.append(("A", qt)); big = []
+        for k, (t, st) in enumerate(gc):   # same 1-3-word lines as the guest cuts, timed to the transcript words
+            toks = t[2:].split(); nb = gc[k + 1][1] if k + 1 < len(gc) else p["a"] + dur
+            tms = align(toks, [w for w in ws0 if st - 0.3 <= w["a"] < nb], st, nb); q = 0
+            for nn in chunks(toks):
+                big.append((" ".join(toks[q:q + nn]), st if q == 0 else max(st, tms[q]))); q += nn
+        for k, (t, st) in enumerate(big):
+            st0 = s_out + st - p["a"]
+            en = s_out + big[k + 1][1] - p["a"] if k + 1 < len(big) else e_out - (0.45 if i == len(plan) - 1 else 0)
+            fs = min(BFS, int(BFS * MAXW / max(1, width(t, BFS)))); x, yy = POS["G"]
+            ev.append(f"Dialogue: 1,{ts(st0)},{ts(en)},SH,,0,0,0,,{{\\an2\\pos({x+2},{yy+3})\\blur4\\fs{fs}}}{t}")
+            ev.append(f"Dialogue: 2,{ts(st0)},{ts(en)},G,,0,0,0,,{{\\an2\\pos({x},{yy})\\fs{fs}\\bord5\\3c&H000000&}}{t}")
+        txtlog.append(("G", " ".join(c[0][2:] for c in gc))); captxt[i] = qt + " " + txtlog[-1][1]; continue
     ws = [w for w in words if p["a"] - 0.05 <= (w["a"] + w["b"]) / 2 < p["a"] + dur]; PIN = set()
     if p["cap"]:   # explicit captions: [[text, src_time], ...] (text may hold \\N)
         PIN = {t.lstrip("!") for t, _ in p["cap"] if t.startswith("!")}   # "!text": keep the spec time (Whisper start was wrong)

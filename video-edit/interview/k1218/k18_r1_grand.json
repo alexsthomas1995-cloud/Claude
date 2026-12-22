@@ -1,0 +1,187 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1218/raw_r1.mp4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1218/a_r1.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/k1218/t_r1.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m4.mp3",
+ "music_off": 2,
+ "cta": null,
+ "hold": 1.0,
+ "music_db": -5,
+ "style": "dec17",
+ "g_big": true,
+ "q_y": 1250,
+ "zooms": [
+  null,
+  [
+   1.25,
+   0.42,
+   0.32
+  ],
+  [
+   1.5,
+   0.42,
+   0.32
+  ],
+  [
+   1.25,
+   0.38,
+   0.33
+  ],
+  [
+   1.5,
+   0.42,
+   0.34
+  ],
+  [
+   1.2,
+   0.42,
+   0.33
+  ],
+  [
+   [
+    177.7,
+    1.35,
+    0.42,
+    0.32
+   ],
+   [
+    181.85,
+    1.65,
+    0.41,
+    0.32
+   ]
+  ]
+ ],
+ "cuts": [
+  [
+   4.55,
+   6.85,
+   "A",
+   [
+    [
+     "What's the most painful thing\\Nyou have been through?",
+     4.55
+    ]
+   ]
+  ],
+  [
+   9.95,
+   10.75,
+   "G",
+   [
+    [
+     "Heartbreak.",
+     9.95
+    ]
+   ]
+  ],
+  [
+   13.45,
+   17.95,
+   "G",
+   [
+    [
+     "Losing someone",
+     13.45
+    ],
+    [
+     "very close to me,",
+     15.15
+    ],
+    [
+     "my grandparents.",
+     16.92
+    ]
+   ]
+  ],
+  [
+   23.19,
+   27.45,
+   "G",
+   [
+    [
+     "Because we, from Pakistan,",
+     23.3
+    ],
+    [
+     "we have a very big family system.",
+     25.68
+    ]
+   ]
+  ],
+  [
+   27.92,
+   37.85,
+   "G",
+   [
+    [
+     "So grandparents tied together,",
+     27.98
+    ],
+    [
+     "I feel like, grandparents tied together.",
+     30.58
+    ],
+    [
+     "And once they leave,",
+     32.78
+    ],
+    [
+     "it's difficult to navigate",
+     33.82
+    ],
+    [
+     "and to keep the relationships alive.",
+     35.04
+    ]
+   ]
+  ],
+  [
+   169.7,
+   174.3,
+   "A",
+   [
+    [
+     "Through that experience,",
+     169.7
+    ],
+    [
+     "what are the things",
+     171.31
+    ],
+    [
+     "that you know now,",
+     171.88
+    ],
+    [
+     "that you don't before?",
+     172.62
+    ]
+   ]
+  ],
+  [
+   177.7,
+   185.1,
+   "G",
+   [
+    [
+     "I know now",
+     177.7
+    ],
+    [
+     "that they always stay with us,",
+     179.24
+    ],
+    [
+     "so wherever we go,",
+     181.9
+    ],
+    [
+     "they're a part of us.",
+     183.22
+    ]
+   ]
+  ]
+ ],
+ "hold_freeze": true
+}
