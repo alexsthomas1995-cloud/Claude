@@ -1,0 +1,86 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1217/raw/0008.mp4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1217/a0008.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/k1217/t0008.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m2.mp3",
+ "music_off": 2,
+ "music_db": -6,
+ "cta": null,
+ "hold": 1.0,
+ "style": "dec17",
+ "g_big": true,
+ "zooms": [
+  null,
+  [
+   1.3,
+   0.47,
+   0.28
+  ],
+  [
+   1.55,
+   0.47,
+   0.28
+  ],
+  [
+   1.3,
+   0.47,
+   0.28
+  ],
+  [
+   1.55,
+   0.47,
+   0.28
+  ]
+ ],
+ "cuts": [
+  [
+   1.7,
+   4.26,
+   "A",
+   [
+    [
+     "What's the most painful thing\\Nyou're going through?",
+     1.8
+    ]
+   ]
+  ],
+  [
+   6.29,
+   15.67,
+   "G"
+  ],
+  [
+   39.55,
+   42.41,
+   "A",
+   [
+    [
+     "What's so special about\\Nhaving the right partner?",
+     39.6
+    ]
+   ],
+   [
+    0.008,
+    0.04
+   ]
+  ],
+  [
+   47.45,
+   51.31,
+   "G"
+  ],
+  [
+   51.72,
+   57.02,
+   "G"
+  ]
+ ],
+ "bigq_all": true,
+ "fix": {
+  "the painful things": "painful things",
+  "bring bring": "bring",
+  "of the": "of",
+  "think losing my": "I think losing my",
+  "for me to": "for me"
+ }
+}
