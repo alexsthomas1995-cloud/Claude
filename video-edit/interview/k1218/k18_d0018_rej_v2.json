@@ -1,0 +1,146 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1218/raw_d0018.mp4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1218/a_d0018.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/k1218/t_d0018.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m3.mp3",
+ "music_off": 2,
+ "cta": null,
+ "hold": 1.0,
+ "music_db": -3,
+ "style": "dec17",
+ "g_big": true,
+ "q_y": 1250,
+ "zooms": [
+  null,
+  [
+   1.5,
+   0.52,
+   0.42
+  ],
+  [
+   1.75,
+   0.51,
+   0.43
+  ],
+  [
+   1.5,
+   0.5,
+   0.44
+  ],
+  [
+   1.75,
+   0.515,
+   0.43
+  ],
+  [
+   1.95,
+   0.52,
+   0.44
+  ]
+ ],
+ "cuts": [
+  [
+   0.82,
+   3.1,
+   "A",
+   [
+    [
+     "What's the most painful\\Nthing you have been through?",
+     0.82
+    ]
+   ]
+  ],
+  [
+   9.2,
+   10.75,
+   "G",
+   [
+    [
+     "Being rejected.",
+     9.2
+    ]
+   ]
+  ],
+  [
+   12.0,
+   16.45,
+   "G",
+   [
+    [
+     "Yeah,",
+     12.0
+    ],
+    [
+     "!in a sense where I don't fit in.",
+     13.1
+    ]
+   ]
+  ],
+  [
+   37.8,
+   45.45,
+   "G",
+   [
+    [
+     "Like, when I say I'm Malaysian,",
+     37.8
+    ],
+    [
+     "you'd be like,",
+     39.15
+    ],
+    [
+     "are you really Malaysian?",
+     39.48
+    ],
+    [
+     "Why are you dressed up like this?",
+     40.51
+    ],
+    [
+     "Why are you not wearing the hijab?",
+     41.81
+    ],
+    [
+     "Why aren't you following the religion?",
+     43.61
+    ]
+   ]
+  ],
+  [
+   45.7,
+   50.75,
+   "G",
+   [
+    [
+     "And when I'm overseas,",
+     45.7
+    ],
+    [
+     "they feel like I'm not white enough,",
+     47.06
+    ],
+    [
+     "you know, because I'm tan.",
+     49.14
+    ]
+   ]
+  ],
+  [
+   57.91,
+   61.11,
+   "G",
+   [
+    [
+     "But I want to believe",
+     57.91
+    ],
+    [
+     "that I'm more like a world citizen.",
+     58.84
+    ]
+   ]
+  ]
+ ],
+ "hold_freeze": true
+}
