@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SUBDIR="<folder>" (optional): upload into that subfolder of Claude edits (created if missing).
 # up.sh <file>... : upload to Drive "Claude edits" (drive.file sign-in in RCLONE_DRIVE_TOKEN; never printed), then print name<TAB>id
 set -euo pipefail; set +x
 RC=${RCLONE:-$(command -v rclone || echo /tmp/claude-0/s/462456470915/scratchpad/bin/rclone)}
@@ -14,8 +15,8 @@ gate() { case "${1,,}" in *.mp4|*.mov|*.m4v) ;; *) return 0;; esac
   if [ -n "${NOGATE:-}" ]; then echo "CUTGATE: uploading $(basename "$1") WITHOUT the gate: $NOGATE"; return 0; fi
   echo "CUTGATE: REFUSED $(basename "$1"): it has not passed the cut-off-word gate. Render it with the gated scripts."; return 1; }
 ok=(); for f in "$@"; do gate "$f" && ok+=("$f"); done; [ ${#ok[@]} -gt 0 ] || exit 3; set -- "${ok[@]}"
-for f in "$@"; do "$RC" "${R[@]}" copyto "$f" ":drive:$(basename "$f")" --retries 5 2>&1 | grep -iv "notice\|token" || true; done
-"$RC" "${R[@]}" lsjson ":drive:" --files-only 2>/dev/null | python3 -I -c "
+for f in "$@"; do "$RC" "${R[@]}" copyto "$f" ":drive:${SUBDIR:+$SUBDIR/}$(basename "$f")" --retries 5 2>&1 | grep -iv "notice\|token" || true; done
+"$RC" "${R[@]}" lsjson ":drive:${SUBDIR:-}" --files-only 2>/dev/null | python3 -I -c "
 import json,sys,os
 want={os.path.basename(a) for a in sys.argv[1:]}
 for e in json.load(sys.stdin):
