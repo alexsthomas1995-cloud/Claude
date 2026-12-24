@@ -1,0 +1,117 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1220/raw_r7.mp4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1220/a_r7.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/k1220/t_r7.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m4.mp3",
+ "music_off": 2,
+ "music_db": -6,
+ "cta": null,
+ "hold": 1.0,
+ "hold_freeze": true,
+ "style": "dec17",
+ "g_big": true,
+ "q_y": 1200,
+ "zooms": [
+  null,
+  [
+   1.15,
+   0.48,
+   0.29
+  ],
+  null,
+  [
+   [
+    51.46,
+    1.2,
+    0.45,
+    0.28
+   ],
+   [
+    56.22,
+    1.35,
+    0.47,
+    0.29
+   ],
+   [
+    60.3,
+    1.55,
+    0.42,
+    0.29
+   ]
+  ]
+ ],
+ "cuts": [
+  [
+   2.69,
+   4.98,
+   "A",
+   [
+    [
+     "What's the most painful thing\\Nyou have been through?",
+     2.69
+    ]
+   ]
+  ],
+  [
+   25.72,
+   27.92,
+   "G",
+   [
+    [
+     "I went to education to UK.",
+     25.8
+    ]
+   ]
+  ],
+  [
+   31.08,
+   37.2,
+   "G",
+   [
+    [
+     "And my parents kind of sacrificed",
+     31.14
+    ],
+    [
+     "a great deal of fortune",
+     33.15
+    ],
+    [
+     "to give this opportunity to me.",
+     34.3
+    ]
+   ]
+  ],
+  [
+   51.46,
+   64.35,
+   "G",
+   [
+    [
+     "I was faced with the fact",
+     51.53
+    ],
+    [
+     "that I was kind of",
+     53.56
+    ],
+    [
+     "betraying their trust",
+     54.66
+    ],
+    [
+     "because they sacrificed a lot",
+     56.24
+    ],
+    [
+     "to give me this opportunity,",
+     58.16
+    ],
+    [
+     "and I really did not take it responsibly.",
+     59.74
+    ]
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,222 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1220/raw_r6.mp4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1220/a_r6.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/k1220/t_r6.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m6_warrior_handpan.mp3",
+ "music_off": 2,
+ "music_db": -10,
+ "cta": null,
+ "hold": 1.0,
+ "hold_freeze": true,
+ "style": "dec17",
+ "g_big": true,
+ "q_y": 1200,
+ "zooms": [
+  null,
+  [
+   [
+    38.2,
+    1.1,
+    0.47,
+    0.32
+   ],
+   [
+    48.4,
+    1.0,
+    0.5,
+    0.32
+   ],
+   [
+    54.85,
+    1.15,
+    0.46,
+    0.32
+   ],
+   [
+    61.3,
+    1.0,
+    0.5,
+    0.32
+   ],
+   [
+    64.4,
+    1.15,
+    0.46,
+    0.31
+   ]
+  ],
+  [
+   [
+    160.94,
+    1.0,
+    0.5,
+    0.3
+   ],
+   [
+    164.62,
+    1.25,
+    0.47,
+    0.3
+   ]
+  ]
+ ],
+ "cuts": [
+  [
+   0.85,
+   6.4,
+   "A",
+   [
+    [
+     "What's an experience\\Nin life that changed you?",
+     0.85
+    ],
+    [
+     "G|Experience, life that changed me?",
+     4.25
+    ]
+   ]
+  ],
+  [
+   38.2,
+   71.8,
+   "G",
+   [
+    [
+     "I have really like",
+     38.32
+    ],
+    [
+     "practical view of things.",
+     39.44
+    ],
+    [
+     "If something is not a problem,",
+     40.7
+    ],
+    [
+     "it doesn't need my attention,",
+     42.22
+    ],
+    [
+     "doesn't need my emotional resource,",
+     44.62
+    ],
+    [
+     "but it's not always the case.",
+     46.32
+    ],
+    [
+     "!So if I do only such approach,",
+     48.27
+    ],
+    [
+     "I miss out",
+     50.28
+    ],
+    [
+     "on certain things in life,",
+     51.12
+    ],
+    [
+     "and my wife has",
+     52.59
+    ],
+    [
+     "a different approach.",
+     53.4
+    ],
+    [
+     "It's kind of more, like,",
+     54.0
+    ],
+    [
+     "a bit more emotional,",
+     55.14
+    ],
+    [
+     "more meaning to it,",
+     56.18
+    ],
+    [
+     "not only, like,",
+     57.22
+    ],
+    [
+     "whether it's a problem or not,",
+     58.14
+    ],
+    [
+     "and it kind of brings",
+     59.48
+    ],
+    [
+     "!attention to me",
+     61.5
+    ],
+    [
+     "that I should care to, I",
+     62.32
+    ],
+    [
+     "!should devote",
+     64.62
+    ],
+    [
+     "!more time",
+     65.37
+    ],
+    [
+     "to some parts of my life",
+     66.58
+    ],
+    [
+     "because it does have meaning",
+     67.98
+    ],
+    [
+     "even though it's not a problem.",
+     69.74
+    ]
+   ]
+  ],
+  [
+   160.94,
+   170.12,
+   "G",
+   [
+    [
+     "I felt like",
+     161.03
+    ],
+    [
+     "I gained access",
+     161.7
+    ],
+    [
+     "to some additional happiness",
+     162.6
+    ],
+    [
+     "in my life,",
+     163.9
+    ],
+    [
+     "which before",
+     164.9
+    ],
+    [
+     "I didn't see",
+     166.72
+    ],
+    [
+     "or didn't think",
+     167.52
+    ],
+    [
+     "was meaningful.",
+     168.44
+    ]
+   ]
+  ]
+ ]
+}

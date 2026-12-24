@@ -1,0 +1,170 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1220/raw_r8.mp4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1220/a_r8.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/k1220/t_r8.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m3.mp3",
+ "music_off": 2,
+ "music_db": -10,
+ "cta": null,
+ "hold": 1.0,
+ "hold_freeze": true,
+ "style": "dec17",
+ "g_big": true,
+ "q_y": 1200,
+ "zooms": [
+  null,
+  [
+   [
+    49.4,
+    1.3,
+    0.72,
+    0.34
+   ],
+   [
+    52.4,
+    1.55,
+    0.62,
+    0.33
+   ],
+   [
+    54.9,
+    1.3,
+    0.56,
+    0.33
+   ],
+   [
+    62.05,
+    1.6,
+    0.58,
+    0.34
+   ]
+  ],
+  [
+   1.2,
+   0.27,
+   0.38
+  ],
+  [
+   [
+    195.36,
+    1.35,
+    0.62,
+    0.35
+   ],
+   [
+    198.7,
+    1.55,
+    0.52,
+    0.34
+   ],
+   [
+    203.65,
+    1.8,
+    0.54,
+    0.35
+   ]
+  ]
+ ],
+ "cuts": [
+  [
+   1.3,
+   3.52,
+   "A",
+   [
+    [
+     "What's the most painful thing\\Nyou have been through?",
+     1.37
+    ]
+   ]
+  ],
+  [
+   49.4,
+   63.05,
+   "G",
+   [
+    [
+     "The most painful experience",
+     49.44
+    ],
+    [
+     "was the teen years when",
+     50.46
+    ],
+    [
+     "!you feel like you're alone,",
+     52.72
+    ],
+    [
+     "and you're starting",
+     54.5
+    ],
+    [
+     "to get to know the world",
+     55.88
+    ],
+    [
+     "and everything starts to settle in.",
+     57.82
+    ],
+    [
+     "This process was very painful for",
+     59.54
+    ],
+    [
+     "!my wife.",
+     62.33
+    ]
+   ]
+  ],
+  [
+   145.9,
+   149.56,
+   "A",
+   [
+    [
+     "How can she turn that\\Ninto a positive thing?",
+     145.92
+    ]
+   ]
+  ],
+  [
+   195.36,
+   205.3,
+   "G",
+   [
+    [
+     "Well, the most popular advice",
+     195.39
+    ],
+    [
+     "would be to kind of,",
+     196.88
+    ],
+    [
+     "to love yourself,",
+     197.72
+    ],
+    [
+     "!but in my wife's case,",
+     199.05
+    ],
+    [
+     "it actually was",
+     200.7
+    ],
+    [
+     "a little bit more specific,",
+     202.5
+    ],
+    [
+     "it was",
+     203.46
+    ],
+    [
+     "to become more greedy.",
+     203.92
+    ]
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,192 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1220/raw_r11.mp4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1220/a_r11.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/k1220/t_r11.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m5_warrior.mp3",
+ "music_off": 2,
+ "music_db": -8,
+ "cta": null,
+ "hold": 1.0,
+ "hold_freeze": true,
+ "style": "dec17",
+ "g_big": true,
+ "q_y": 1200,
+ "zooms": [
+  null,
+  [
+   1.12,
+   0.45,
+   0.35
+  ],
+  null,
+  [
+   [
+    20.22,
+    1.0,
+    0.5,
+    0.36
+   ],
+   [
+    23.0,
+    1.15,
+    0.49,
+    0.37
+   ]
+  ],
+  null,
+  [
+   1.12,
+   0.55,
+   0.37
+  ],
+  [
+   [
+    80.665,
+    1.22,
+    0.42,
+    0.35
+   ],
+   [
+    82.6,
+    1.35,
+    0.46,
+    0.35
+   ]
+  ]
+ ],
+ "cuts": [
+  [
+   2.62,
+   4.8,
+   "A",
+   [
+    [
+     "What's the most painful thing\\Nyou have been through?",
+     2.66
+    ]
+   ]
+  ],
+  [
+   10.03,
+   13.95,
+   "G",
+   [
+    [
+     "When I was, I think,",
+     10.14
+    ],
+    [
+     "10 or 11,",
+     11.3
+    ],
+    [
+     "my father passed away.",
+     12.54
+    ]
+   ]
+  ],
+  [
+   17.95,
+   19.35,
+   "A",
+   [
+    [
+     "And what helped you\\Nget to it?",
+     18.0
+    ]
+   ]
+  ],
+  [
+   20.22,
+   28.75,
+   "G",
+   [
+    [
+     "My family mostly,",
+     20.25
+    ],
+    [
+     "so, um, I",
+     21.06
+    ],
+    [
+     "!have a lot of family there,",
+     23.04
+    ],
+    [
+     "and all of them frequently",
+     24.34
+    ],
+    [
+     "!used to visit our place,",
+     25.75
+    ],
+    [
+     "and they helped a lot.",
+     27.16
+    ]
+   ]
+  ],
+  [
+   67.95,
+   71.58,
+   "A",
+   [
+    [
+     "What's, what advice\\Nwould you tell someone",
+     68.02
+    ],
+    [
+     "that is going through",
+     69.82
+    ],
+    [
+     "the same thing?",
+     70.68
+    ]
+   ]
+  ],
+  [
+   72.56,
+   76.35,
+   "G",
+   [
+    [
+     "Time heals everything,",
+     72.62
+    ],
+    [
+     "and, you know,",
+     73.46
+    ],
+    [
+     "it's okay to feel the pain.",
+     74.34
+    ]
+   ]
+  ],
+  [
+   80.665,
+   85.545,
+   "G",
+   [
+    [
+     "So, if you're feeling the pain,",
+     80.79
+    ],
+    [
+     "!just go",
+     81.98
+    ],
+    [
+     "!through it.",
+     83.03
+    ],
+    [
+     "Don't try to suppress it.",
+     83.92
+    ]
+   ]
+  ]
+ ]
+}

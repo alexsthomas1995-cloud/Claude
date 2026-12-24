@@ -1,0 +1,135 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1220/raw_r9.mp4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1220/a_r9.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/k1220/t_r9.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m3.mp3",
+ "music_off": 20,
+ "music_db": -2,
+ "cta": null,
+ "hold": 1.0,
+ "hold_freeze": true,
+ "style": "dec17",
+ "g_big": true,
+ "q_y": 1200,
+ "zooms": [
+  null,
+  [
+   1.12,
+   0.51,
+   0.3
+  ],
+  [
+   [
+    36.92,
+    1.12,
+    0.52,
+    0.33
+   ],
+   [
+    46.95,
+    1.0,
+    0.5,
+    0.32
+   ],
+   [
+    52.76,
+    1.12,
+    0.53,
+    0.34
+   ],
+   [
+    56.52,
+    1.25,
+    0.5,
+    0.32
+   ]
+  ]
+ ],
+ "cuts": [
+  [
+   3.47,
+   5.73,
+   "A",
+   [
+    [
+     "Why did your last\\Nrelationships end?",
+     3.54
+    ]
+   ]
+  ],
+  [
+   7.65,
+   13.65,
+   "G",
+   [
+    [
+     "I think it was a distance there,",
+     7.71
+    ],
+    [
+     "um, but I don't think we",
+     9.14
+    ],
+    [
+     "!aligned in a lot of ways.",
+     11.72
+    ]
+   ]
+  ],
+  [
+   36.92,
+   58.52,
+   "G",
+   [
+    [
+     "Maybe at the time",
+     37.07
+    ],
+    [
+     "you don't want to see something,",
+     38.84
+    ],
+    [
+     "and then you start",
+     40.08
+    ],
+    [
+     "to see little things over time, and",
+     40.82
+    ],
+    [
+     "!you realise actually",
+     43.18
+    ],
+    [
+     "how different as people you are,",
+     44.48
+    ],
+    [
+     "and I bumped into them recently,",
+     46.84
+    ],
+    [
+     "and I think it was still very apparent",
+     49.56
+    ],
+    [
+     "that we're still very, very different.",
+     51.08
+    ],
+    [
+     "So yeah, it was a, it was a nice,",
+     52.8
+    ],
+    [
+     "a nice time,",
+     54.72
+    ],
+    [
+     "but it was, it was meant to end.",
+     55.98
+    ]
+   ]
+  ]
+ ]
+}
