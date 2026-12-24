@@ -1,0 +1,252 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1220/raw_r13.mp4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1220/a_r13.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/k1220/t_r13.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m2.mp3",
+ "music_off": 2,
+ "music_db": -10,
+ "cta": null,
+ "hold": 1.0,
+ "hold_freeze": true,
+ "style": "dec17",
+ "g_big": true,
+ "q_y": 1200,
+ "zooms": [
+  null,
+  [
+   1.12,
+   0.42,
+   0.33
+  ],
+  [
+   1.0,
+   0.5,
+   0.36
+  ],
+  [
+   [
+    55.95,
+    1.15,
+    0.47,
+    0.33
+   ],
+   [
+    58.3,
+    1.0,
+    0.5,
+    0.36
+   ]
+  ],
+  null,
+  [
+   1.12,
+   0.4,
+   0.33
+  ],
+  [
+   1.0,
+   0.5,
+   0.36
+  ],
+  [
+   1.15,
+   0.45,
+   0.33
+  ],
+  [
+   1.0,
+   0.5,
+   0.36
+  ],
+  [
+   [
+    177.28,
+    1.15,
+    0.52,
+    0.35
+   ],
+   [
+    180.22,
+    1.3,
+    0.48,
+    0.35
+   ]
+  ]
+ ],
+ "cuts": [
+  [
+   0.9,
+   3.02,
+   "A",
+   [
+    [
+     "What's an experience in life\\Nthat changed you?",
+     0.96
+    ]
+   ]
+  ],
+  [
+   44.93,
+   48.78,
+   "G",
+   [
+    [
+     "I was a very homely kind of person.",
+     45.04
+    ],
+    [
+     "I used to stay in a lot.",
+     47.1
+    ]
+   ]
+  ],
+  [
+   49.51,
+   53.95,
+   "G",
+   [
+    [
+     "I thought I need to change that,",
+     49.58
+    ],
+    [
+     "I need to go out,",
+     50.58
+    ],
+    [
+     "I need to do different things, right?",
+     51.36
+    ]
+   ]
+  ],
+  [
+   55.95,
+   64.73,
+   "G",
+   [
+    [
+     "I worked on that, I used to",
+     56.06
+    ],
+    [
+     "!do experiences which I would",
+     58.9
+    ],
+    [
+     "initially say no to,",
+     60.82
+    ],
+    [
+     "!but I think like, what the hell,",
+     62.56
+    ],
+    [
+     "let's do it, right?",
+     63.66
+    ]
+   ]
+  ],
+  [
+   138.84,
+   141.7,
+   "A",
+   [
+    [
+     "And what's one advice\\Nwould you tell someone\\Nthat is afraid\\Nof change?",
+     138.87
+    ]
+   ]
+  ],
+  [
+   145.56,
+   149.02,
+   "G",
+   [
+    [
+     "I would say",
+     145.63
+    ],
+    [
+     "don't change entirely, right?",
+     146.16
+    ]
+   ]
+  ],
+  [
+   149.69,
+   152.66,
+   "G",
+   [
+    [
+     "!Try",
+     149.72
+    ],
+    [
+     "!just a little bit,",
+     150.54
+    ],
+    [
+     "see if you like it or not.",
+     151.52
+    ]
+   ]
+  ],
+  [
+   170.3,
+   171.92,
+   "G",
+   [
+    [
+     "You know, life is not that deep.",
+     170.33
+    ]
+   ]
+  ],
+  [
+   172.95,
+   176.78,
+   "G",
+   [
+    [
+     "There have been millions",
+     173.1
+    ],
+    [
+     "of people before us,",
+     173.84
+    ],
+    [
+     "there will be millions",
+     174.84
+    ],
+    [
+     "of people after us.",
+     175.36
+    ]
+   ]
+  ],
+  [
+   177.28,
+   181.55,
+   "G",
+   [
+    [
+     "There's a big universe,",
+     177.33
+    ],
+    [
+     "we don't even know",
+     178.16
+    ],
+    [
+     "how many life forms are there, right?",
+     178.84
+    ],
+    [
+     "So it's not that deep.",
+     180.18
+    ]
+   ]
+  ]
+ ]
+}
