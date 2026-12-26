@@ -1,0 +1,148 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1222/raw_r5.mp4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1222/a_r5.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/k1222/t_r5.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m3.mp3",
+ "music_off": 30,
+ "music_db": -6,
+ "cta": null,
+ "hold": 0,
+ "hold_freeze": false,
+ "style": "dec17",
+ "g_big": true,
+ "q_y": 1200,
+ "zooms": [
+  null,
+  [
+   1.0,
+   0.47,
+   0.37
+  ],
+  [
+   [
+    208.65,
+    1.15,
+    0.5,
+    0.36
+   ],
+   [
+    213.9,
+    1.0,
+    0.52,
+    0.36
+   ]
+  ],
+  [
+   1.15,
+   0.52,
+   0.36
+  ],
+  [
+   1.25,
+   0.52,
+   0.36
+  ]
+ ],
+ "cuts": [
+  [
+   186.9,
+   192.06,
+   "A",
+   [
+    [
+     "How do you keep that momentum high all the time?",
+     186.93
+    ]
+   ]
+  ],
+  [
+   199.2,
+   207.7,
+   "G",
+   [
+    [
+     "I'm lucky in my relationship",
+     199.23
+    ],
+    [
+     "that we end up spending time apart",
+     200.46
+    ],
+    [
+     "naturally anyway,",
+     203.28
+    ],
+    [
+     "so then you rediscover the person",
+     205.12
+    ],
+    [
+     "when they come back.",
+     206.74
+    ]
+   ]
+  ],
+  [
+   208.65,
+   219.12,
+   "G",
+   [
+    [
+     "She travels a lot",
+     208.8
+    ],
+    [
+     "to go take care of her family",
+     209.9
+    ],
+    [
+     "and things like that, so",
+     211.38
+    ],
+    [
+     "you know, you get little breaks,",
+     212.74
+    ],
+    [
+     "a few weeks off, a month off,",
+     214.24
+    ],
+    [
+     "and then you don't get bored of each other.",
+     215.4
+    ],
+    [
+     "It's like when they come back,",
+     217.36
+    ]
+   ]
+  ],
+  [
+   219.47,
+   223.12,
+   "G",
+   [
+    [
+     "You know, you're rediscovering",
+     219.5
+    ],
+    [
+     "why you love them and things like that.",
+     221.54
+    ]
+   ]
+  ],
+  [
+   223.7,
+   226.36,
+   "G",
+   [
+    [
+     "I'd say time apart is important.",
+     223.73
+    ]
+   ]
+  ]
+ ],
+ "reuse": true
+}

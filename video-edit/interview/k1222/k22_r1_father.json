@@ -1,0 +1,14 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1222/raw_r1.mp4", "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1222/a_r1.wav", "words": "/tmp/claude-0/s/462456470915/scratchpad/k1222/t_r1.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m1.mp3", "music_off": 90, "music_db": -6,
+ "cta": null, "hold": 0, "hold_freeze": false, "style": "dec17", "g_big": true, "q_y": 1200,
+ "zooms": [[1.0,0.55,0.32], [[4.36,1.0,0.58,0.31],[9.4,1.15,0.59,0.31]], [1.0,0.55,0.32], [1.0,0.52,0.3], [1.12,0.53,0.3], [[93.62,1.0,0.56,0.29],[97.6,1.22,0.56,0.29]]],
+ "cuts": [
+  [0.47, 2.62, "A", [["What is the most painful thing you have been through?", 0.50]]],
+  [4.36, 12.27, "G", [["The most painful thing", 4.39], ["I've been through is probably", 5.78], ["the death of my father.", 7.58], ["He died several years ago.", 9.32]]],
+  [16.21, 21.50, "G", [["I really lost the connection with him", 16.24], ["in the last few years.", 18.46]]],
+  [79.38, 83.12, "A", [["What's something you know now\\Nthat you didn't before?", 79.41]]],
+  [87.78, 92.87, "G", [["That life goes on,", 87.81], ["so it doesn't end.", 89.06], ["Life goes on.", 90.88]]],
+  [93.62, 101.92, "G", [["Keep trying, keep doing,", 93.65], ["and in the end,", 95.00], ["it isn't", 97.46], ["so bad at all.", 100.60]]]
+ ]
+}

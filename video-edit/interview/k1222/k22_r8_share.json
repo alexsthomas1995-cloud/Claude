@@ -1,0 +1,19 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1222/raw_r8.mp4", "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1222/a_r8.wav", "words": "/tmp/claude-0/s/462456470915/scratchpad/k1222/t_r8.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m6_warrior_handpan.mp3", "music_off": 20, "music_db": -6,
+ "cta": null, "hold": 0, "hold_freeze": false, "style": "dec17", "g_big": true, "q_y": 1200,
+ "zooms": [[1.0,0.58,0.36], [1.12,0.62,0.36], [1.0,0.6,0.35], [1.0,0.56,0.34], [1.15,0.66,0.35], [1.0,0.57,0.35], [1.12,0.55,0.34], [1.0,0.6,0.32], [[167.28,1.12,0.6,0.33],[172.4,1.0,0.6,0.34]], [1.12,0.53,0.35], [1.25,0.55,0.35]],
+ "cuts": [
+  [0.59, 2.95, "A", [["What's the most painful experience you've been through?", 0.62]]],
+  [9.36, 11.77, "G", [["One of my friends lost his father", 9.39]]],
+  [16.45, 21.86, "G", [["Really difficult to understand", 16.48], ["how somebody loses their parents", 17.68], ["and then they have to go", 19.50], ["through their life, you know.", 20.64]]],
+  [99.36, 101.30, "A", [["And how does that pain change you?", 99.39]]],
+  [121.72, 123.85, "G", [["Don't take things for granted.", 121.80]]],
+  [125.64, 129.40, "A", [["And if you were to advise someone\\Nthat is going through\\Nthe same thing,\\Nwhat would it be?", 125.67]]],
+  [130.21, 134.73, "G", [["I think be with more people,", 130.24], ["try talking with more people,", 131.60], ["you know.", 133.68]]],
+  [164.23, 166.65, "G", [["When you bottle it up, the pain", 164.26]]],
+  [167.28, 174.40, "G", [["exemplifies, like, increases,", 167.31], ["and when you let it out", 169.08], ["and share with other people,", 171.46], ["like, it kind of", 172.64]]],
+  [175.22, 180.15, "G", [["removes all the bottleneck", 175.25], ["in your, in your body,", 176.42], ["and like, you start easing out", 177.42]]],
+  [180.79, 185.10, "G", [["I'm not really sure why that happens,", 180.82], ["but the more you share,", 182.68], ["the better you feel.", 183.60]]]
+ ]
+}

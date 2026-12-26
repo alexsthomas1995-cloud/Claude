@@ -1,0 +1,155 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1222/raw_r4.mp4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1222/a_r4.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/k1222/t_r4.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m2.mp3",
+ "music_off": 40,
+ "music_db": -6,
+ "cta": null,
+ "hold": 0,
+ "hold_freeze": false,
+ "style": "dec17",
+ "g_big": true,
+ "q_y": 1200,
+ "zooms": [
+  null,
+  [
+   1.12,
+   0.48,
+   0.36
+  ],
+  [
+   [
+    30.22,
+    1.0,
+    0.45,
+    0.36
+   ],
+   [
+    35.0,
+    1.12,
+    0.44,
+    0.36
+   ]
+  ],
+  null,
+  [
+   1.0,
+   0.42,
+   0.33
+  ],
+  [
+   1.22,
+   0.44,
+   0.35
+  ]
+ ],
+ "cuts": [
+  [
+   3.03,
+   5.26,
+   "A",
+   [
+    [
+     "What's the most painful thing you have been through?",
+     3.06
+    ]
+   ]
+  ],
+  [
+   17.69,
+   20.7,
+   "G",
+   [
+    [
+     "Probably the death of relatives.",
+     17.72
+    ]
+   ]
+  ],
+  [
+   30.22,
+   41.66,
+   "G",
+   [
+    [
+     "I guess we all go through that",
+     30.25
+    ],
+    [
+     "at some point, right?",
+     31.78
+    ],
+    [
+     "People will die in your life,",
+     32.54
+    ],
+    [
+     "so it's just about, you know,",
+     34.54
+    ],
+    [
+     "remembering the positive moments",
+     36.62
+    ],
+    [
+     "you had with them",
+     38.38
+    ],
+    [
+     "and trying to be philosophical about it.",
+     39.02
+    ]
+   ]
+  ],
+  [
+   81.59,
+   84.38,
+   "A",
+   [
+    [
+     "What would you give an advice\\Nto someone that is going\\Nthrough the same pain?",
+     81.62
+    ]
+   ]
+  ],
+  [
+   89.46,
+   95.55,
+   "G",
+   [
+    [
+     "I'd say, yeah,",
+     89.49
+    ],
+    [
+     "remember the positive moments",
+     90.28
+    ],
+    [
+     "you had with that person,",
+     92.24
+    ],
+    [
+     "try to make them proud.",
+     93.52
+    ]
+   ]
+  ],
+  [
+   97.72,
+   100.12,
+   "G",
+   [
+    [
+     "Think what would they want you to be doing",
+     97.75
+    ],
+    [
+     "with your life right now.",
+     99.04
+    ]
+   ]
+  ]
+ ]
+}

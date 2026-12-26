@@ -1,0 +1,133 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1222/raw_r12.mp4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1222/a_r12.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/k1222/t_r12.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m2.mp3",
+ "music_off": 0,
+ "music_db": -6,
+ "cta": null,
+ "hold": 0,
+ "hold_freeze": false,
+ "style": "dec17",
+ "g_big": true,
+ "q_y": 1200,
+ "zooms": [
+  [
+   [
+    183.96,
+    1.0,
+    0.55,
+    0.33
+   ],
+   [
+    190.25,
+    1.15,
+    0.5,
+    0.33
+   ]
+  ],
+  [
+   [
+    199.1,
+    1.0,
+    0.5,
+    0.33
+   ],
+   [
+    201.2,
+    1.2,
+    0.47,
+    0.34
+   ]
+  ],
+  null,
+  [
+   1.2,
+   0.5,
+   0.33
+  ]
+ ],
+ "cuts": [
+  [
+   183.96,
+   196.58,
+   "A",
+   [
+    [
+     "Do you have any regrets in life?",
+     184.01
+    ],
+    [
+     "G|No, no, no.",
+     185.64
+    ],
+    [
+     "G|Oh, I do, yeah. I do.",
+     187.18
+    ],
+    [
+     "G|One regret in life was",
+     190.28
+    ],
+    [
+     "G|I met a Scottish girl in 1984.",
+     192.04
+    ]
+   ]
+  ],
+  [
+   199.1,
+   209.76,
+   "G",
+   [
+    [
+     "She was absolutely beautiful.",
+     199.13
+    ],
+    [
+     "And we were together five years,",
+     201.45
+    ],
+    [
+     "and it was me that made a mess of it,",
+     204.72
+    ],
+    [
+     "and I lost her.",
+     207.96
+    ]
+   ]
+  ],
+  [
+   308.96,
+   312.45,
+   "A",
+   [
+    [
+     "If you have a chance\\Nto send a message to her,\\Nwhat would it be?",
+     309.01
+    ]
+   ]
+  ],
+  [
+   313.66,
+   319.52,
+   "G",
+   [
+    [
+     "I just say I'm sorry,",
+     313.7
+    ],
+    [
+     "and I know she's with someone else now,",
+     315.44
+    ],
+    [
+     "so... and she's happy.",
+     317.36
+    ]
+   ]
+  ]
+ ],
+ "reuse": false
+}

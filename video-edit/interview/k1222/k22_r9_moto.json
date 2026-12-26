@@ -1,0 +1,195 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1222/raw_r9.mp4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1222/a_r9.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/k1222/t_r9.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m4.mp3",
+ "music_off": 0,
+ "music_db": -6,
+ "cta": null,
+ "hold": 0,
+ "hold_freeze": false,
+ "style": "dec17",
+ "g_big": true,
+ "q_y": 1200,
+ "zooms": [
+  null,
+  [
+   [
+    5.8,
+    1.0,
+    0.45,
+    0.33
+   ],
+   [
+    8.01,
+    1.15,
+    0.44,
+    0.33
+   ]
+  ],
+  null,
+  [
+   1.15,
+   0.47,
+   0.3
+  ],
+  [
+   1.0,
+   0.5,
+   0.3
+  ],
+  null,
+  [
+   [
+    135.88,
+    1.0,
+    0.46,
+    0.32
+   ],
+   [
+    138.6,
+    1.18,
+    0.46,
+    0.3
+   ],
+   [
+    143.62,
+    1.3,
+    0.47,
+    0.3
+   ]
+  ]
+ ],
+ "cuts": [
+  [
+   2.36,
+   4.98,
+   "A",
+   [
+    [
+     "What's an experience in life that changed you?",
+     2.41
+    ]
+   ]
+  ],
+  [
+   5.8,
+   12.7,
+   "G",
+   [
+    [
+     "Now I'm doing all the world with a motorcycle.",
+     5.86
+    ],
+    [
+     "I just finished doing Ushuaia, Alaska",
+     8.06
+    ],
+    [
+     "from Patagonia, Argentina to USA.",
+     10.16
+    ]
+   ]
+  ],
+  [
+   65.42,
+   68.04,
+   "A",
+   [
+    [
+     "Did you lose anything\\Nabout yourself along this journey?",
+     65.49
+    ]
+   ]
+  ],
+  [
+   68.95,
+   72.82,
+   "G",
+   [
+    [
+     "I lost money, obviously.",
+     69.0
+    ],
+    [
+     "It's not, it's not cheap",
+     70.56
+    ],
+    [
+     "to travel like that.",
+     71.62
+    ]
+   ]
+  ],
+  [
+   72.9,
+   78.08,
+   "G",
+   [
+    [
+     "I know, once happens",
+     72.96
+    ],
+    [
+     "that I was traveling",
+     74.36
+    ],
+    [
+     "that I lost my grandfather.",
+     74.84
+    ],
+    [
+     "That was perhaps the most difficult stuff.",
+     76.17
+    ]
+   ]
+  ],
+  [
+   116.9,
+   123.66,
+   "A",
+   [
+    [
+     "And what's one advice\\Nwould you give to someone\\Nthat is afraid of change?",
+     116.96
+    ]
+   ]
+  ],
+  [
+   135.88,
+   147.75,
+   "G",
+   [
+    [
+     "It's good to have courage,",
+     135.93
+    ],
+    [
+     "but up to one limit, you know,",
+     136.76
+    ],
+    [
+     "so, but if it's your dream,",
+     138.3
+    ],
+    [
+     "you definitely should do it,",
+     141.06
+    ],
+    [
+     "you know, analyze the cost",
+     143.24
+    ],
+    [
+     "and if you can manage to pay it,",
+     144.92
+    ],
+    [
+     "do it.",
+     147.03
+    ]
+   ]
+  ]
+ ],
+ "reuse": true
+}

@@ -335,3 +335,9 @@ After every job, and at the start of each turn, read the review page's open note
 - **Ending check (every cut, before the review page and before booking):** look at the last 2 s at 8 fps (`ffmpeg -sseof -2 -i X -vf fps=8,scale=135:240,tile=16x1`) and run `ffmpeg -sseof -3 -i X -vf freezedetect=n=0.003:d=0.3 -an -f null -`. FAIL if any frozen run >= 0.3 s (except a designed end card), if lips move with no audio, or if a caption disappears while the picture is held.
 - **Caption safe-zone check (every cut):** run `python3 tools/capzone.py <video.mp4> <w_dir/captions.ass>` (bright background next to dark areas can still give a false BAD: open that frame and look before changing anything). It measures each caption's ink on a frame from the finished video; any line wider than 840 px or outside x 60-1020 is BAD. Fix by splitting the caption into separate timed entries (one short line each). In kel_cut, a `\\N` inside a multi-caption A cut is NOT honoured (it is flattened to one long line); only a single-caption A cut is split on `\\N`. Contact sheets alone missed this (12-20 raw 11, "What's, what advice would you tell someone" ran edge to edge).
 
+
+### QA lesson 26 Dec (KEL 12-22)
+- The gate's word check only proves captioned words are heard; it does NOT flag a heard word with no caption. Before calling a cut done,
+  transcribe each cut in isolation and caption every heard word, fillers included ("Oh", "Uh", "And", "like"), or move the edge to drop it.
+- Hold the last caption to the clip end so the final word never outlives its caption; never leave a payoff word on screen < 0.5 s.
+- Same guest across raws (e.g. 12-22 r4/r5, r6/r7, r9/r10, r11/r12, r13-r15): space their posts ≥ 3 days apart.

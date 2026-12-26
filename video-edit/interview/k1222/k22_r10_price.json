@@ -1,0 +1,13 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1222/raw_r10.mp4", "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1222/a_r10.wav", "words": "/tmp/claude-0/s/462456470915/scratchpad/k1222/t_r10.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m1.mp3", "music_off": 8, "music_db": -6,
+ "cta": null, "hold": 0, "hold_freeze": false, "style": "dec17", "g_big": true, "q_y": 1200,
+ "zooms": [null, null, [1.15,0.48,0.32], [[96.05,1.0,0.5,0.32],[100.85,1.15,0.47,0.32]], [[69.86,1.0,0.5,0.32],[70.26,1.25,0.48,0.32]]],
+ "cuts": [
+  [1.35, 3.70, "A", [["Why did your last relationships end?", 1.40]]],
+  [6.84, 10.06, "G", [["It was like some days ago", 6.88], ["in Vietnam.", 8.90]]],
+  [10.43, 18.34, "G", [["Obviously, I'm a traveler", 10.48], ["who is always traveling with a motorcycle,", 11.48], ["so it's very difficult", 13.34], ["to have a long relationship,", 14.12], ["like a girlfriend and all that.", 16.60]]],
+  [96.05, 105.45, "G", [["But obviously it happens", 96.08], ["that I continue my journey", 96.90], ["and perhaps that person,", 98.03], ["nowadays that you have social media,", 98.94], ["because in five, six months", 100.88], ["you see that he's with another person", 102.31], ["and it hurts a little bit.", 103.85]]],
+  [69.86, 75.99, "G", [["But, I don't know,", 69.91], ["it's the price that I have to pay", 70.66], ["for the life that I have,", 71.74], ["you know, like if you're traveling", 72.86], ["all along the world,", 74.28], ["it's like that.", 75.20]]]
+ ]
+}

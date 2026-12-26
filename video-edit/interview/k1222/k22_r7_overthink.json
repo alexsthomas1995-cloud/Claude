@@ -1,0 +1,13 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1222/raw_r7.mp4", "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1222/a_r7.wav", "words": "/tmp/claude-0/s/462456470915/scratchpad/k1222/t_r7.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m3.mp3", "music_off": 0, "music_db": -6,
+ "cta": null, "hold": 0, "hold_freeze": false, "style": "dec17", "g_big": true, "q_y": 1200,
+ "zooms": [null, [1.12,0.48,0.39], null, [1.0,0.5,0.37], [1.18,0.51,0.35]],
+ "cuts": [
+  [0.08, 2.80, "A", [["What's an experience in life that changed you?", 0.15]]],
+  [12.95, 17.25, "G", [["Not one specific experience,", 12.98], ["but traveling genuinely changed", 14.00], ["my perspective on things.", 15.82]]],
+  [97.21, 99.02, "A", [["Did you lose anything\\Nalong the way?", 97.24]]],
+  [103.51, 110.47, "G", [["I lost my tendency", 103.55], ["to be very anxious", 105.32], ["and to overthink a lot,", 106.50], ["so I lost a very good thing", 107.50], ["along the way.", 108.54]]],
+  [170.92, 174.41, "G", [["I think I'm a lot more comfortable", 170.95], ["in my skin after travelling.", 172.36]]]
+ ]
+}

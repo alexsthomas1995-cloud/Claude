@@ -1,0 +1,12 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1222/raw_r3.mp4", "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1222/a_r3.wav", "words": "/tmp/claude-0/s/462456470915/scratchpad/k1222/t_r3.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m4.mp3", "music_off": 60, "music_db": -6,
+ "cta": null, "hold": 0, "hold_freeze": false, "style": "dec17", "g_big": true, "q_y": 1200,
+ "zooms": [[1.0,0.47,0.3], [[20.48,1.0,0.52,0.35],[23.2,1.15,0.5,0.35]], [1.12,0.54,0.36], [[109.29,1.0,0.54,0.34],[117.9,1.12,0.53,0.36],[120.6,1.25,0.54,0.35]]],
+ "cuts": [
+  [6.68, 8.70, "A", [["What's the most painful thing you have been through?", 6.71]]],
+  [20.48, 26.20, "G", [["I lost my girlfriend", 20.51], ["when I was young.", 23.28]]],
+  [26.64, 30.00, "G", [["It was the most painful in my life.", 26.67]]],
+  [109.29, 123.75, "G", [["So just continue", 109.32], ["to live your life", 112.28], ["and meet people,", 114.98], ["and one day", 116.84], ["you will meet someone", 118.72], ["who will change your life.", 121.90]]]
+ ]
+}

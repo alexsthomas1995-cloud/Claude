@@ -1,0 +1,13 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1222/raw_r15.mp4", "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1222/a_r15.wav", "words": "/tmp/claude-0/s/462456470915/scratchpad/k1222/t_r15.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m1.mp3", "music_off": 50, "music_db": -6,
+ "cta": null, "hold": 0, "hold_freeze": false, "style": "dec17", "g_big": true, "q_y": 1200,
+ "zooms": [null, [1.0,0.46,0.32], [1.15,0.48,0.32], null, [[205.18,1.0,0.5,0.34],[212.3,1.2,0.48,0.31]]],
+ "cuts": [
+  [2.89, 4.70, "A", [["Why did your last relationships end?", 2.92]]],
+  [14.00, 20.66, "G", [["Because it was not any extreme reason.", 14.03], ["It was just that", 17.78], ["we were not compatible anymore.", 18.52]]],
+  [79.97, 87.05, "G", [["We both knew of the incompatibility", 80.00], ["from the beginning,", 83.42], ["but we were willing to give it a try.", 84.40]]],
+  [198.40, 202.06, "A", [["And what did you learn\\Nfrom that relationship?", 198.48]]],
+  [205.18, 215.52, "G", [["I learned that", 205.25], ["I was lucky to have had", 207.95], ["another beautiful person", 209.64], ["that came in my life,", 210.88], ["even though now", 212.36], ["it was time to say goodbye.", 213.38]]]
+ ]
+}

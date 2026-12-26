@@ -1,0 +1,18 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1222/raw_r6.mp4", "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1222/a_r6.wav", "words": "/tmp/claude-0/s/462456470915/scratchpad/k1222/t_r6.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m1.mp3", "music_off": 30, "music_db": -6,
+ "cta": null, "hold": 0, "hold_freeze": false, "style": "dec17", "g_big": true, "q_y": 1200,
+ "zooms": [null, [1.0,0.5,0.37], [1.12,0.5,0.37], null, [1.0,0.5,0.37], [1.12,0.5,0.38], null, [1.12,0.5,0.37], [1.0,0.5,0.37], [1.18,0.5,0.36]],
+ "cuts": [
+  [1.95, 3.98, "A", [["What's the most painful thing you have been through?", 1.99]]],
+  [12.06, 14.41, "G", [["I lost my father when I was around 22.", 12.09]]],
+  [14.80, 18.40, "G", [["And just dealing with that,", 14.83], ["the whole aftermath of it.", 16.18]]],
+  [21.50, 23.26, "A", [["And what helped you\\Nget through it?", 21.55]]],
+  [30.05, 33.88, "G", [["Just processing those emotions", 30.08], ["by journaling, that, that helped a lot.", 31.74]]],
+  [42.64, 48.27, "G", [["It's all jumbled up here,", 42.67], ["and when you put it down,", 44.16], ["you either realize that, okay,", 45.34], ["it's not that hard.", 46.92]]],
+  [99.35, 104.02, "A", [["And what would you advise\\Nto someone that is going\\Nthrough the same thing?", 99.38]]],
+  [120.44, 124.27, "G", [["It's okay to like reach out to people,", 120.47], ["it's okay to go for therapy", 122.10], ["or stuff like that,", 123.24]]],
+  [125.50, 135.31, "G", [["just not think that you're going to be a burden", 125.53], ["and not overthink,", 127.96], ["oh, is it too much,", 128.90], ["am I just, am I overdoing this.", 129.88], ["If you feel something,", 132.52], ["you have to respect those emotions", 133.46]]],
+  [135.86, 140.75, "G", [["and give them the space and time", 135.89], ["to like go through them.", 137.64]]]
+ ]
+}
