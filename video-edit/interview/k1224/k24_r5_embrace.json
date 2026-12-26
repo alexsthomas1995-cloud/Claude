@@ -1,0 +1,165 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1224/raw_r5.mp4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1224/a_r5.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/k1224/t_r5.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m6_warrior_handpan.mp3",
+ "music_off": 0,
+ "music_db": -6,
+ "cta": null,
+ "hold": 0,
+ "hold_freeze": false,
+ "style": "dec17",
+ "g_big": true,
+ "q_y": 1200,
+ "zooms": [
+  null,
+  [
+   1.15,
+   0.5,
+   0.28
+  ],
+  null,
+  [
+   [
+    23.7,
+    1.0,
+    0.5,
+    0.28
+   ],
+   [
+    26.5,
+    1.15,
+    0.5,
+    0.28
+   ]
+  ],
+  null,
+  [
+   [
+    129.9,
+    1.15,
+    0.5,
+    0.28
+   ],
+   [
+    133.8,
+    1.0,
+    0.5,
+    0.28
+   ],
+   [
+    138.9,
+    1.2,
+    0.5,
+    0.28
+   ],
+   [
+    143.4,
+    1.4,
+    0.5,
+    0.28
+   ]
+  ]
+ ],
+ "cuts": [
+  [
+   4.9,
+   8.0,
+   "A",
+   [
+    [
+     "What's an experience in life that changed you?",
+     4.95
+    ]
+   ]
+  ],
+  [
+   12.7,
+   15.4,
+   "G",
+   [
+    [
+     "I'll say meeting my now wife.",
+     12.75
+    ]
+   ]
+  ],
+  [
+   19.6,
+   22.4,
+   "A",
+   [
+    [
+     "And how does it change you personally?",
+     19.65
+    ]
+   ]
+  ],
+  [
+   23.7,
+   30.4,
+   "G",
+   [
+    [
+     "It's made me kinder,",
+     23.75
+    ],
+    [
+     "more gentle, more patient,",
+     26.44
+    ],
+    [
+     "less focused on myself.",
+     28.66
+    ]
+   ]
+  ],
+  [
+   124.7,
+   128.5,
+   "A",
+   [
+    [
+     "And what sort of advice\\Nwould you give to someone\\Nthat is afraid of change?",
+     124.75
+    ]
+   ]
+  ],
+  [
+   129.9,
+   144.9,
+   "G",
+   [
+    [
+     "It's constantly happening,",
+     129.95
+    ],
+    [
+     "even if you don't, even if you don't know it,",
+     131.22
+    ],
+    [
+     "and it probably balances out in the long run.",
+     132.98
+    ],
+    [
+     "Some change is good, some change is bad.",
+     137.2
+    ],
+    [
+     "It's probably always going to happen, though,",
+     138.82
+    ],
+    [
+     "so you might as well just embrace it.",
+     140.48
+    ],
+    [
+     "It's easier that way.",
+     143.38
+    ]
+   ]
+  ]
+ ],
+ "reuse": false
+}

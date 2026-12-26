@@ -1,0 +1,145 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1223/raw_r1.mp4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1223/a_r1.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/k1223/t_r1_fix.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m1.mp3",
+ "music_off": 8,
+ "music_db": -6,
+ "cta": null,
+ "hold": 0,
+ "hold_freeze": false,
+ "style": "dec17",
+ "g_big": true,
+ "q_y": 1200,
+ "zooms": [
+  null,
+  [
+   [
+    59.6,
+    1.0,
+    0.47,
+    0.28
+   ],
+   [
+    69.5,
+    1.2,
+    0.47,
+    0.28
+   ]
+  ],
+  null,
+  [
+   [
+    156.4,
+    1.15,
+    0.47,
+    0.28
+   ],
+   [
+    166.2,
+    1.3,
+    0.47,
+    0.28
+   ]
+  ]
+ ],
+ "cuts": [
+  [
+   2.95,
+   5.6,
+   "A",
+   [
+    [
+     "What's the most painful thing you have been through?",
+     3.12
+    ]
+   ]
+  ],
+  [
+   59.6,
+   76.35,
+   "G",
+   [
+    [
+     "I was playing football in Thailand,",
+     59.65
+    ],
+    [
+     "and everything was going great,",
+     61.2
+    ],
+    [
+     "everything was looking very good,",
+     63.12
+    ],
+    [
+     "and then the next moment, like,",
+     65.24
+    ],
+    [
+     "the club said that they don't want me anymore.",
+     67.2
+    ],
+    [
+     "So I was like, oh,",
+     70.23
+    ],
+    [
+     "in a day everything~changed.",
+     71.43
+    ],
+    [
+     "I had to, you know, look for a new club.",
+     73.63
+    ]
+   ]
+  ],
+  [
+   151.5,
+   156.2,
+   "A",
+   [
+    [
+     "And if you were\\Nto give one advice\\Nto someone that is going\\Nthrough the same thing,\\Nwhat would it be?",
+     152.0
+    ]
+   ]
+  ],
+  [
+   156.4,
+   170.6,
+   "G",
+   [
+    [
+     "Back yourself, back yourself.",
+     156.45
+    ],
+    [
+     "Don't let, don't let what some people",
+     157.75
+    ],
+    [
+     "think or say affects what you believe",
+     160.01
+    ],
+    [
+     "and what you know you can do,",
+     162.73
+    ],
+    [
+     "because you know yourself best,",
+     164.21
+    ],
+    [
+     "and everyone can have any opinions,",
+     166.17
+    ],
+    [
+     "but only you know yourself best.",
+     168.15
+    ]
+   ]
+  ]
+ ],
+ "reuse": false
+}

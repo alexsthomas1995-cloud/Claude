@@ -1,0 +1,178 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1224/raw_r8.mp4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1224/a_r8.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/k1224/t_r8.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m2.mp3",
+ "music_off": 0,
+ "music_db": -6,
+ "cta": null,
+ "hold": 0,
+ "hold_freeze": false,
+ "style": "dec17",
+ "g_big": true,
+ "q_y": 1200,
+ "zooms": [
+  null,
+  [
+   [
+    9.0,
+    1.15,
+    0.5,
+    0.28
+   ],
+   [
+    13.2,
+    1.0,
+    0.5,
+    0.28
+   ]
+  ],
+  [
+   [
+    18.5,
+    1.2,
+    0.5,
+    0.28
+   ],
+   [
+    22.7,
+    1.0,
+    0.5,
+    0.28
+   ]
+  ],
+  [
+   [
+    36.0,
+    1.15,
+    0.5,
+    0.28
+   ],
+   [
+    41.1,
+    1.0,
+    0.5,
+    0.28
+   ],
+   [
+    46.8,
+    1.2,
+    0.5,
+    0.28
+   ],
+   [
+    49.7,
+    1.35,
+    0.5,
+    0.28
+   ]
+  ]
+ ],
+ "cuts": [
+  [
+   0.0,
+   2.5,
+   "A",
+   [
+    [
+     "Why did your last relationship end?",
+     0.05
+    ]
+   ]
+  ],
+  [
+   9.0,
+   17.3,
+   "G",
+   [
+    [
+     "We didn't want, we didn't have",
+     9.22
+    ],
+    [
+     "the same outlook on family.",
+     11.72
+    ],
+    [
+     "So I wanted kids,",
+     13.32
+    ],
+    [
+     "he didn't want to have kids.",
+     15.58
+    ]
+   ]
+  ],
+  [
+   18.5,
+   28.6,
+   "G",
+   [
+    [
+     "I'm still not sure if I will have kids",
+     18.56
+    ],
+    [
+     "like in the next years or so,",
+     20.22
+    ],
+    [
+     "but I just want the option.",
+     21.48
+    ],
+    [
+     "I don't want the categorical no, you know,",
+     22.94
+    ],
+    [
+     "I don't want a partner that is like,",
+     25.82
+    ],
+    [
+     "I don't want a family.",
+     27.16
+    ]
+   ]
+  ],
+  [
+   36.0,
+   52.06,
+   "G",
+   [
+    [
+     "I went into the relationship seeing this,",
+     36.94
+    ],
+    [
+     "but also, in the back of my mind,",
+     41.26
+    ],
+    [
+     "I always thought, okay,",
+     43.54
+    ],
+    [
+     "this person is going to be",
+     44.4
+    ],
+    [
+     "a huge lesson for me,",
+     45.56
+    ],
+    [
+     "so let's take it.",
+     46.94
+    ],
+    [
+     "It made me grow a lot,",
+     48.24
+    ],
+    [
+     "it grew us both a lot.",
+     49.82
+    ]
+   ]
+  ]
+ ],
+ "reuse": false
+}

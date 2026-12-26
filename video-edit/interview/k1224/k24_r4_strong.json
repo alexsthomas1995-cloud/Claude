@@ -1,0 +1,200 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1224/raw_r4.mp4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1224/a_r4.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/k1224/t_r4.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m1.mp3",
+ "music_off": 8,
+ "music_db": -6,
+ "cta": null,
+ "hold": 0,
+ "hold_freeze": false,
+ "style": "dec17",
+ "g_big": true,
+ "q_y": 1200,
+ "zooms": [
+  null,
+  [
+   [
+    8.4,
+    1.15,
+    0.5,
+    0.3
+   ],
+   [
+    13.2,
+    1.0,
+    0.5,
+    0.3
+   ]
+  ],
+  [
+   [
+    36.6,
+    1.2,
+    0.5,
+    0.3
+   ],
+   [
+    40.9,
+    1.0,
+    0.5,
+    0.3
+   ]
+  ],
+  null,
+  [
+   1.15,
+   0.5,
+   0.3
+  ],
+  [
+   [
+    189.3,
+    1.0,
+    0.5,
+    0.3
+   ],
+   [
+    193.5,
+    1.2,
+    0.5,
+    0.3
+   ],
+   [
+    196.3,
+    1.35,
+    0.5,
+    0.3
+   ]
+  ]
+ ],
+ "cuts": [
+  [
+   2.3,
+   5.6,
+   "A",
+   [
+    [
+     "What's an experience in life that changed you?",
+     2.35
+    ]
+   ]
+  ],
+  [
+   8.4,
+   19.3,
+   "G",
+   [
+    [
+     "I would say traveling outside of my country,",
+     8.7
+    ],
+    [
+     "leaving home,",
+     12.02
+    ],
+    [
+     "meeting people that don't speak my language.",
+     13.44
+    ],
+    [
+     "I think that really changed my perspective.",
+     16.3
+    ]
+   ]
+  ],
+  [
+   36.6,
+   47.0,
+   "G",
+   [
+    [
+     "As soon as you leave your country,",
+     36.7
+    ],
+    [
+     "you realize other people",
+     38.06
+    ],
+    [
+     "have different values,",
+     39.18
+    ],
+    [
+     "they have different structures to life,",
+     40.86
+    ],
+    [
+     "they have traditions",
+     42.7
+    ],
+    [
+     "that you would have never thought of",
+     43.44
+    ],
+    [
+     "if you didn't leave your country.",
+     44.98
+    ]
+   ]
+  ],
+  [
+   171.0,
+   174.9,
+   "A",
+   [
+    [
+     "And what's one advice\\Nwould you give to someone\\Nthat is afraid of change?",
+     171.05
+    ]
+   ]
+  ],
+  [
+   177.2,
+   181.8,
+   "G",
+   [
+    [
+     "Realize that you're safe,",
+     177.88
+    ],
+    [
+     "you're safe in yourself.",
+     180.14
+    ]
+   ]
+  ],
+  [
+   189.3,
+   200.95,
+   "G",
+   [
+    [
+     "If you lose your wallet, your phone, your keys,",
+     189.35
+    ],
+    [
+     "everything on you,",
+     191.9
+    ],
+    [
+     "be confident in yourself that you can,",
+     193.42
+    ],
+    [
+     "you'll be fine,",
+     196.72
+    ],
+    [
+     "you'll make it because you are strong enough.",
+     197.46
+    ],
+    [
+     "That's my advice.",
+     199.64
+    ]
+   ]
+  ]
+ ],
+ "reuse": false
+}

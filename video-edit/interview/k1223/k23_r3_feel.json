@@ -1,0 +1,184 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1223/raw_r3.mp4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1223/a_r3.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/k1223/t_r3.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m4.mp3",
+ "music_off": 0,
+ "music_db": -6,
+ "cta": null,
+ "hold": 0,
+ "hold_freeze": false,
+ "style": "dec17",
+ "g_big": true,
+ "q_y": 1200,
+ "zooms": [
+  null,
+  [
+   [
+    7.9,
+    1.0,
+    0.52,
+    0.3
+   ],
+   [
+    12.3,
+    1.2,
+    0.52,
+    0.3
+   ]
+  ],
+  [
+   1.0,
+   0.52,
+   0.3
+  ],
+  [
+   [
+    37.5,
+    1.15,
+    0.52,
+    0.3
+   ],
+   [
+    42.4,
+    1.3,
+    0.52,
+    0.3
+   ]
+  ],
+  null,
+  [
+   [
+    206.6,
+    1.15,
+    0.52,
+    0.3
+   ],
+   [
+    215.2,
+    1.0,
+    0.52,
+    0.3
+   ],
+   [
+    219.65,
+    1.3,
+    0.52,
+    0.3
+   ]
+  ]
+ ],
+ "cuts": [
+  [
+   1.3,
+   3.5,
+   "A",
+   [
+    [
+     "What's the most painful thing you have been through?",
+     1.35
+    ]
+   ]
+  ],
+  [
+   7.9,
+   16.0,
+   "G",
+   [
+    [
+     "I lost my dad in 2017.",
+     7.95
+    ],
+    [
+     "It was unexpected.",
+     12.64
+    ]
+   ]
+  ],
+  [
+   30.36,
+   33.0,
+   "G",
+   [
+    [
+     "And I also have lost some siblings as well, so",
+     30.4
+    ]
+   ]
+  ],
+  [
+   37.5,
+   47.05,
+   "G",
+   [
+    [
+     "and I still am going through,",
+     37.55
+    ],
+    [
+     "because, you know, grief,",
+     39.14
+    ],
+    [
+     "you can't escape grief.",
+     40.69
+    ],
+    [
+     "You know, even when you think you're fine,",
+     42.67
+    ],
+    [
+     "sometimes it just, it catches up.",
+     44.07
+    ]
+   ]
+  ],
+  [
+   201.51,
+   205.4,
+   "A",
+   [
+    [
+     "What's one advice\\Nwould you give to someone\\Nthat is going through\\Nthe same thing as you?",
+     201.99
+    ]
+   ]
+  ],
+  [
+   206.6,
+   222.65,
+   "G",
+   [
+    [
+     "Take it a day at a time,",
+     208.08
+    ],
+    [
+     "and allow yourself to feel what you feel,",
+     209.26
+    ],
+    [
+     "especially if you're grieving someone that you've lost.",
+     212.22
+    ],
+    [
+     "Allow yourself to feel it,",
+     215.1
+    ],
+    [
+     "don't run away from those emotions,",
+     218.3
+    ],
+    [
+     "because then that would just delay",
+     219.62
+    ],
+    [
+     "your process of healing.",
+     221.22
+    ]
+   ]
+  ]
+ ],
+ "reuse": false
+}

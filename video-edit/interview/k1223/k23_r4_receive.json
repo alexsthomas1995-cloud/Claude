@@ -1,0 +1,189 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1223/raw_r4.mp4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1223/a_r4.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/k1223/t_r4.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m3.mp3",
+ "music_off": 0,
+ "music_db": -6,
+ "cta": null,
+ "hold": 0,
+ "hold_freeze": false,
+ "style": "dec17",
+ "g_big": true,
+ "q_y": 1200,
+ "zooms": [
+  null,
+  [
+   1.15,
+   0.5,
+   0.3
+  ],
+  [
+   1.0,
+   0.5,
+   0.3
+  ],
+  null,
+  [
+   [
+    229.5,
+    1.15,
+    0.5,
+    0.3
+   ],
+   [
+    231.6,
+    1.3,
+    0.5,
+    0.3
+   ]
+  ],
+  null,
+  [
+   [
+    269.1,
+    1.15,
+    0.5,
+    0.3
+   ],
+   [
+    271.2,
+    1.0,
+    0.5,
+    0.3
+   ],
+   [
+    276.6,
+    1.2,
+    0.5,
+    0.3
+   ],
+   [
+    282.15,
+    1.35,
+    0.5,
+    0.3
+   ]
+  ]
+ ],
+ "cuts": [
+  [
+   1.66,
+   4.5,
+   "A",
+   [
+    [
+     "What's an experience in life that changed you?",
+     1.8
+    ]
+   ]
+  ],
+  [
+   58.1,
+   61.5,
+   "G",
+   [
+    [
+     "Yeah,",
+     58.12
+    ],
+    [
+     "!I~would~say",
+     58.46
+    ],
+    [
+     "!my~partner",
+     58.88
+    ],
+    [
+     "changed my life.",
+     59.6
+    ]
+   ]
+  ],
+  [
+   69.9,
+   76.2,
+   "G",
+   [
+    [
+     "He showed me what a healthy relationship looks like",
+     69.94
+    ],
+    [
+     "and how to be loved healthily looks like.",
+     72.04
+    ]
+   ]
+  ],
+  [
+   219.59,
+   221.5,
+   "A",
+   [
+    [
+     "What were you like before?",
+     219.62
+    ]
+   ]
+  ],
+  [
+   229.5,
+   237.55,
+   "G",
+   [
+    [
+     "Yeah, I didn't know how to receive love.",
+     229.52
+    ],
+    [
+     "I didn't think I was like capable of receiving love,",
+     231.91
+    ],
+    [
+     "and so I was very closed off.",
+     234.57
+    ]
+   ]
+  ],
+  [
+   254.9,
+   259.45,
+   "A",
+   [
+    [
+     "What's one message\\Ndo you want to send\\Nto your 10, 10 years old?",
+     254.92
+    ]
+   ]
+  ],
+  [
+   269.1,
+   284.25,
+   "G",
+   [
+    [
+     "It's all gonna be okay.",
+     269.15
+    ],
+    [
+     "I think you need to get out of your head a lot more,",
+     271.96
+    ],
+    [
+     "just take life as it comes,",
+     276.1
+    ],
+    [
+     "be present and enjoy, enjoy the things that you can enjoy,",
+     278.2
+    ],
+    [
+     "because life does get better.",
+     282.14
+    ]
+   ]
+  ]
+ ],
+ "reuse": false
+}

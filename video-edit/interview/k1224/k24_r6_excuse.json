@@ -1,0 +1,157 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1224/raw_r6.mp4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1224/a_r6.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/k1224/t_r6.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m3.mp3",
+ "music_off": 0,
+ "music_db": -6,
+ "cta": null,
+ "hold": 0,
+ "hold_freeze": false,
+ "style": "dec17",
+ "g_big": true,
+ "q_y": 1200,
+ "zooms": [
+  null,
+  [
+   [
+    5.9,
+    1.15,
+    0.5,
+    0.28
+   ],
+   [
+    8.3,
+    1.0,
+    0.5,
+    0.28
+   ]
+  ],
+  null,
+  [
+   [
+    52.42,
+    1.15,
+    0.5,
+    0.28
+   ],
+   [
+    60.5,
+    1.0,
+    0.5,
+    0.28
+   ],
+   [
+    64.0,
+    1.2,
+    0.5,
+    0.28
+   ],
+   [
+    68.6,
+    1.4,
+    0.5,
+    0.28
+   ]
+  ]
+ ],
+ "cuts": [
+  [
+   0.0,
+   2.9,
+   "A",
+   [
+    [
+     "What is the most painful thing you have been through?",
+     0.05
+    ]
+   ]
+  ],
+  [
+   5.9,
+   12.65,
+   "G",
+   [
+    [
+     "Honestly, I've never been through",
+     6.24
+    ],
+    [
+     "anything that painful.",
+     7.46
+    ],
+    [
+     "I've~been~quite lucky,",
+     8.4
+    ],
+    [
+     "like lost grandparents, lost pets.",
+     9.6
+    ]
+   ]
+  ],
+  [
+   39.3,
+   47.0,
+   "A",
+   [
+    [
+     "And what do you learn\\Nfrom this,\\Nlike all this, all this,\\Nall these loved ones\\Nthat, that depart?",
+     39.35
+    ]
+   ]
+  ],
+  [
+   52.42,
+   71.7,
+   "G",
+   [
+    [
+     "Once something's gone, it's gone,",
+     52.45
+    ],
+    [
+     "and you do regret those,",
+     53.6
+    ],
+    [
+     "you do regret maybe not giving enough time",
+     55.72
+    ],
+    [
+     "to your grandma or your grandfather,",
+     57.6
+    ],
+    [
+     "and, and that kind of thing,",
+     59.18
+    ],
+    [
+     "because they love you unconditionally,",
+     60.48
+    ],
+    [
+     "and they're always there,",
+     62.62
+    ],
+    [
+     "and you're sometimes maybe making excuses",
+     64.32
+    ],
+    [
+     "about why you can't see them",
+     65.82
+    ],
+    [
+     "or why you're too busy,",
+     67.02
+    ],
+    [
+     "and I think I wish I'd made one fewer excuse.",
+     68.42
+    ]
+   ]
+  ]
+ ],
+ "reuse": false
+}

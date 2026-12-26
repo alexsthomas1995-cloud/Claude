@@ -1,0 +1,180 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1223/raw_r5.mp4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1223/a_r5.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/k1223/t_r5.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m6_warrior_handpan.mp3",
+ "music_off": 0,
+ "music_db": -6,
+ "cta": null,
+ "hold": 0,
+ "hold_freeze": false,
+ "style": "dec17",
+ "g_big": true,
+ "q_y": 1200,
+ "zooms": [
+  null,
+  [
+   1.15,
+   0.5,
+   0.26
+  ],
+  null,
+  [
+   [
+    40.0,
+    1.0,
+    0.5,
+    0.26
+   ],
+   [
+    42.0,
+    1.2,
+    0.5,
+    0.26
+   ],
+   [
+    47.9,
+    1.0,
+    0.5,
+    0.26
+   ]
+  ],
+  null,
+  [
+   [
+    199.2,
+    1.15,
+    0.5,
+    0.26
+   ]
+  ],
+  [
+   [
+    203.15,
+    1.0,
+    0.5,
+    0.26
+   ],
+   [
+    211.7,
+    1.25,
+    0.5,
+    0.26
+   ],
+   [
+    215.4,
+    1.4,
+    0.5,
+    0.26
+   ]
+  ]
+ ],
+ "cuts": [
+  [
+   0.0,
+   3.4,
+   "A",
+   [
+    [
+     "What's an experience in life that changed you?",
+     0.05
+    ]
+   ]
+  ],
+  [
+   30.6,
+   32.6,
+   "G",
+   [
+    [
+     "Probably my dad dying.",
+     30.65
+    ]
+   ]
+  ],
+  [
+   37.8,
+   39.5,
+   "A",
+   [
+    [
+     "How did it affect you?",
+     37.85
+    ]
+   ]
+  ],
+  [
+   40.0,
+   53.1,
+   "G",
+   [
+    [
+     "I had to grow up all of a sudden.",
+     40.03
+    ],
+    [
+     "I think that I was always this very cocky kid in heart,",
+     42.1
+    ],
+    [
+     "and just that happening,",
+     46.48
+    ],
+    [
+     "losing security and the rock that you're used to having.",
+     48.18
+    ]
+   ]
+  ],
+  [
+   189.3,
+   194.6,
+   "A",
+   [
+    [
+     "And how does\\Nyour dad's departure\\Nchange you as a person?",
+     189.35
+    ]
+   ]
+  ],
+  [
+   199.2,
+   202.7,
+   "G",
+   [
+    [
+     "I learned to trust in myself more.",
+     199.25
+    ]
+   ]
+  ],
+  [
+   203.15,
+   219.0,
+   "G",
+   [
+    [
+     "I felt that he was the person that I would come to",
+     203.3
+    ],
+    [
+     "for like a confirmation of what I decided to do,",
+     206.0
+    ],
+    [
+     "and now it's just like, okay,",
+     211.8
+    ],
+    [
+     "I have to be my final step,",
+     213.4
+    ],
+    [
+     "have to be my final confirmation.",
+     215.56
+    ]
+   ]
+  ]
+ ],
+ "reuse": false
+}

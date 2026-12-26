@@ -1,0 +1,179 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1224/raw_r7.mp4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1224/a_r7.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/k1224/t_r7.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m4.mp3",
+ "music_off": 0,
+ "music_db": -6,
+ "cta": null,
+ "hold": 0,
+ "hold_freeze": false,
+ "style": "dec17",
+ "g_big": true,
+ "q_y": 1200,
+ "zooms": [
+  null,
+  [
+   1.15,
+   0.5,
+   0.25
+  ],
+  [
+   1.0,
+   0.5,
+   0.25
+  ],
+  [
+   [
+    116.2,
+    1.2,
+    0.5,
+    0.25
+   ],
+   [
+    120.42,
+    1.0,
+    0.5,
+    0.25
+   ],
+   [
+    123.2,
+    1.3,
+    0.5,
+    0.25
+   ]
+  ],
+  null,
+  [
+   1.15,
+   0.5,
+   0.25
+  ],
+  [
+   [
+    473.5,
+    1.3,
+    0.5,
+    0.25
+   ],
+   [
+    476.0,
+    1.45,
+    0.5,
+    0.25
+   ]
+  ]
+ ],
+ "cuts": [
+  [
+   0.6,
+   4.2,
+   "A",
+   [
+    [
+     "What's an experience in life that changed you?",
+     0.65
+    ]
+   ]
+  ],
+  [
+   14.3,
+   20.48,
+   "G",
+   [
+    [
+     "I had a partner that had",
+     14.35
+    ],
+    [
+     "a lot of freedom in life.",
+     18.1
+    ]
+   ]
+  ],
+  [
+   29.8,
+   35.89,
+   "G",
+   [
+    [
+     "And he encouraged me to take a leap",
+     29.85
+    ],
+    [
+     "and, and work on my own freedom.",
+     32.0
+    ]
+   ]
+  ],
+  [
+   116.2,
+   126.17,
+   "G",
+   [
+    [
+     "I changed my job,",
+     116.3
+    ],
+    [
+     "actually I resigned from my job,",
+     118.74
+    ],
+    [
+     "I give away my apartment,",
+     120.4
+    ],
+    [
+     "we finished the relationship,",
+     121.5
+    ],
+    [
+     "I was like, I'm going to focus on freedom.",
+     123.2
+    ]
+   ]
+  ],
+  [
+   424.5,
+   428.5,
+   "A",
+   [
+    [
+     "And what's one advice\\Nwould you give to someone\\Nthat is afraid of change?",
+     424.55
+    ]
+   ]
+  ],
+  [
+   463.7,
+   471.0,
+   "G",
+   [
+    [
+     "My family has a saying that goes like,",
+     463.75
+    ],
+    [
+     "eyes, the eyes are scared,",
+     468.38
+    ]
+   ]
+  ],
+  [
+   473.5,
+   479.5,
+   "G",
+   [
+    [
+     "but the hands are doing.",
+     473.55
+    ],
+    [
+     "!So do it despite the fear.",
+     476.78
+    ]
+   ]
+  ]
+ ],
+ "reuse": false
+}

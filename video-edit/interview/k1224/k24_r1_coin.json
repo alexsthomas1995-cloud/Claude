@@ -1,0 +1,146 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1224/raw_r1.mp4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1224/a_r1.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/k1224/t_r1.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m1.mp3",
+ "music_off": 8,
+ "music_db": -6,
+ "cta": null,
+ "hold": 0,
+ "hold_freeze": false,
+ "style": "dec17",
+ "g_big": true,
+ "q_y": 1200,
+ "zooms": [
+  null,
+  [
+   1.15,
+   0.5,
+   0.3
+  ],
+  [
+   1.0,
+   0.5,
+   0.3
+  ],
+  [
+   1.2,
+   0.5,
+   0.3
+  ],
+  null,
+  [
+   [
+    264.9,
+    1.15,
+    0.5,
+    0.3
+   ],
+   [
+    271.6,
+    1.0,
+    0.5,
+    0.3
+   ],
+   [
+    275.9,
+    1.3,
+    0.5,
+    0.3
+   ]
+  ]
+ ],
+ "cuts": [
+  [
+   0.95,
+   3.7,
+   "A",
+   [
+    [
+     "What is the most painful thing you have been through?",
+     1.0
+    ]
+   ]
+  ],
+  [
+   4.05,
+   7.18,
+   "G",
+   [
+    [
+     "I think it's experience of lost my father.",
+     4.1
+    ]
+   ]
+  ],
+  [
+   17.3,
+   25.3,
+   "G",
+   [
+    [
+     "He lived a very long and good life,",
+     17.35
+    ],
+    [
+     "but I understand the time that",
+     20.4
+    ]
+   ]
+  ],
+  [
+   26.2,
+   31.1,
+   "G",
+   [
+    [
+     "we will not live forever",
+     26.25
+    ],
+    [
+     "and we will not have our parents forever.",
+     28.04
+    ]
+   ]
+  ],
+  [
+   224.9,
+   229.6,
+   "A",
+   [
+    [
+     "And what would you advise\\Nto someone that is going\\Nthrough the same thing?",
+     224.95
+    ]
+   ]
+  ],
+  [
+   264.9,
+   285.2,
+   "G",
+   [
+    [
+     "And feel your pain as part of love",
+     264.95
+    ],
+    [
+     "to a person whom you lose,",
+     269.36
+    ],
+    [
+     "because it's like, you know, it's like a coin.",
+     272.24
+    ],
+    [
+     "One side it's love,",
+     276.24
+    ],
+    [
+     "and another side it's a pain of losing this person.",
+     279.3
+    ]
+   ]
+  ]
+ ],
+ "reuse": false
+}
