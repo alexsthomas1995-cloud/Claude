@@ -93,7 +93,7 @@
      204.72
     ],
     [
-     "and I lost her.",
+     "and I~lost her.",
      207.96
     ]
    ]
@@ -123,11 +123,16 @@
      315.44
     ],
     [
-     "so... and she's happy.",
+     "so...",
      317.36
+    ],
+    [
+     "!and she's happy.",
+     318.02
     ]
    ]
   ]
  ],
- "reuse": false
+ "reuse": false,
+ "cap_tail": 0
 }

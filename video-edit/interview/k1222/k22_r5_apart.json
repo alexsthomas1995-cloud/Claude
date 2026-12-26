@@ -45,13 +45,13 @@
  ],
  "cuts": [
   [
-   186.9,
-   192.06,
+   187.34,
+   193.95,
    "A",
    [
     [
-     "How do you keep that momentum high all the time?",
-     186.93
+     "How do you keep that momentum high all the time, you know, like, how, how do you...",
+     187.37
     ]
    ]
   ],
@@ -138,11 +138,12 @@
    "G",
    [
     [
-     "I'd say time apart is important.",
+     "So I'd say time apart is important.",
      223.73
     ]
    ]
   ]
  ],
- "reuse": true
+ "reuse": false,
+ "cap_tail": 0
 }

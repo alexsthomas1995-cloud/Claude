@@ -81,7 +81,7 @@
      31.78
     ],
     [
-     "People will die in your life,",
+     "People, people will die in your life,",
      32.54
     ],
     [
@@ -115,7 +115,7 @@
   ],
   [
    89.46,
-   95.55,
+   96.4,
    "G",
    [
     [
@@ -131,8 +131,12 @@
      92.24
     ],
     [
-     "try to make them proud.",
+     "try to make them proud,",
      93.52
+    ],
+    [
+     "and, you know,",
+     94.5
     ]
    ]
   ],
@@ -151,5 +155,7 @@
     ]
    ]
   ]
- ]
+ ],
+ "cap_tail": 0,
+ "reuse": false
 }

@@ -16,6 +16,7 @@ FPS = 24000 / 1001; SR = 48000; RN = "/tmp/claude-0/s/462456470915/scratchpad/rn
 def run(c): subprocess.run(c, shell=True, check=True)
 cuts = spec["cuts"]; HOLD = spec.get("hold", 0.0)   # 26 Dec: no end hold by default (frozen or live holds looked like a glitch)
 FREEZE = spec.get("hold_freeze", False)   # hold on a frozen copy of the last frame (cut ends exactly at b, then tpad clone)
+CAPTAIL = spec.get("cap_tail", 0)   # last caption holds to the clip end (playbook QA lesson 26 Dec); >0 ends it that early
 # ---------- frame-exact plan + alternating punch-in on consecutive guest cuts
 plan = []; z = 1.0; gprev = False
 for i, c in enumerate(cuts):
@@ -223,7 +224,7 @@ for i, p in enumerate(plan):
                 big.append((" ".join(toks[q:q + nn]), st if q == 0 else max(st, tms[q]))); q += nn
         for k, (t, st) in enumerate(big):
             st0 = s_out + st - p["a"]
-            en = s_out + big[k + 1][1] - p["a"] if k + 1 < len(big) else e_out - (0.45 if i == len(plan) - 1 else 0)
+            en = s_out + big[k + 1][1] - p["a"] if k + 1 < len(big) else e_out - (CAPTAIL if i == len(plan) - 1 else 0)
             fs = min(BFS, int(BFS * MAXW / max(1, width(t, BFS)))); x, yy = POS["G"]
             ev.append(f"Dialogue: 1,{ts(st0)},{ts(en)},SH,,0,0,0,,{{\\an2\\pos({x+2},{yy+3})\\blur4\\fs{fs}}}{t}")
             ev.append(f"Dialogue: 2,{ts(st0)},{ts(en)},G,,0,0,0,,{{\\an2\\pos({x},{yy})\\fs{fs}\\bord5\\3c&H000000&}}{t}")
@@ -241,7 +242,7 @@ for i, p in enumerate(plan):
         # follow-up questions: one short line at a time (safe zone x 60-900), timed by length over the cut
         ls = caps[0][0].split("\\N"); tot = sum(len(l) for l in ls); t0 = p["a"]; span = p["n"] / FPS - 0.2; caps = []
         for l in ls: caps.append((l, t0, 0)); t0 += span * len(l) / tot
-    txtlog.append((p["sp"], " ".join(c[0].replace("\\N", " ") for c in caps))); captxt[i] = txtlog[-1][1]
+    txtlog.append((p["sp"], " ".join(c[0].replace("\\N", " ") for c in caps).replace("~", " "))); captxt[i] = txtlog[-1][1]   # "~" = keep two words on one caption line
     if BIGG and p["sp"] == "G":   # 19 Dec (Alex): interviewee captions much bigger, 1-3 words per line, word-timed
         seg_end = p["a"] + dur; big = []
         alltok = [(k, t) for k, (txt, _, _) in enumerate(caps) for t in txt.replace("\\N", " ").split()]
@@ -249,11 +250,11 @@ for i, p in enumerate(plan):
         for k, (txt, a, _) in enumerate(caps):
             toks = txt.replace("\\N", " ").split(); tms = tt[j:j + len(toks)]; j += len(toks); q = 0
             for n in chunks(toks):
-                big.append((" ".join(toks[q:q + n]), max(a, tms[q]) if q == 0 and txt.replace("\\N", " ") in PIN else tms[q], 0)); q += n
+                big.append((" ".join(toks[q:q + n]).replace("~", " "), max(a, tms[q]) if q == 0 and txt.replace("\\N", " ") in PIN else tms[q], 0)); q += n
         caps = big
     for k, (txt, a, b) in enumerate(caps):
         st = s_out if k == 0 else s_out + max(0, a - p["a"])
-        en = (s_out + caps[k+1][1] - p["a"]) if k + 1 < len(caps) else e_out - (0.45 if i == len(plan) - 1 else 0)
+        en = (s_out + caps[k+1][1] - p["a"]) if k + 1 < len(caps) else e_out - (CAPTAIL if i == len(plan) - 1 else 0)
         x, yy = POS[p["sp"]]; fs = 58 if NEW else fsz(txt)
         if BIGG and p["sp"] == "G": fs = min(BFS, int(BFS * MAXW / max(1, width(txt, BFS))))
         if NEW: txt = txt.replace("\\N", " ")
@@ -269,7 +270,7 @@ if spec.get("cta") is not None and not NEW:
                 f"l {x0+r+120} {y1} l {x0+90} {y1+34} l {x0+100} {y1} l {x0+r} {y1} b {x0} {y1} {x0} {y1} {x0} {y1-r} l {x0} {y0+r} b {x0} {y0} {x0} {y0} {x0+r} {y0}")
     ev.append(f"Dialogue: 5,{ts(s0-0.15)},{ts(s1)},BOX,,0,0,0,,{{\\an7\\pos(0,0)\\p1\\1c&HFFFFFF&\\1a&H08&\\fad(150,150)\\shad0\\4a&HFF&}}{rr(170,960,910,1110,36)}{{\\p0}}")
     ev.append(f"Dialogue: 6,{ts(s0-0.15)},{ts(s1)},BUB,,0,0,0,,{{\\an5\\pos(540,1035)\\fad(150,150)}}This question came from\\Nour card game.")
-open(f"{W}/captions.ass", "w").write(hdr + "\n".join(ev) + "\n")
+open(f"{W}/captions.ass", "w").write(hdr + "\n".join(e.replace("~", " ") for e in ev) + "\n")   # "~" join never shows, in any caption path
 open(f"{W}/caption_text.txt", "w").write("\n".join(f"[{s}] {t}" for s, t in txtlog) + "\n")
 run(f"cd {W} && ffmpeg -nostdin -v error -y -f concat -safe 0 -i segs/list.txt -i master.wav -filter_complex "
     f"\"[0:v]subtitles=captions.ass:fontsdir=/usr/share/fonts/truetype/croscore,format=yuv420p[v]\" -map \"[v]\" -map 1:a "

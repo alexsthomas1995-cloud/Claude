@@ -46,11 +46,13 @@
     1.0,
     0.53,
     0.27
-   ],
+   ]
+  ],
+  [
    [
-    552.55,
-    1.15,
-    0.52,
+    549.96,
+    1.12,
+    0.53,
     0.27
    ],
    [
@@ -140,14 +142,14 @@
    "A",
    [
     [
-     "If you have a chance\\Nto talk to your 10 years old\\Nyounger self, what would it be?",
+     "And if you have a chance\\Nto talk to your 10 years old\\Nyounger self, what would it be?",
      520.62
     ]
    ]
   ],
   [
    545.56,
-   560.43,
+   549.2,
    "G",
    [
     [
@@ -157,10 +159,17 @@
     [
      "the way you are,",
      547.3
-    ],
+    ]
+   ]
+  ],
+  [
+   549.96,
+   560.43,
+   "G",
+   [
     [
-     "I call a bit more frequently,",
-     549.46
+     "call a bit more frequently,",
+     550.0
     ],
     [
      "because even those five minutes count,",
@@ -180,5 +189,7 @@
     ]
    ]
   ]
- ]
+ ],
+ "cap_tail": 0,
+ "reuse": false
 }
