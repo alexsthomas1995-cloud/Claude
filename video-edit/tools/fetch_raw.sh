@@ -21,6 +21,10 @@ try: json.loads(t); print(t)
 except Exception:
     d=json.loads(base64.b64decode(t+"=="))["token"]; print(d if isinstance(d,str) else json.dumps(d))')
 hit=$(awk -F'\t' -v i="$ID" '$1==i{print $2}' "$C/manifest.tsv" 2>/dev/null | tail -1 || true)
+want=$(awk -F'\t' -v i="$ID" '$1==i{print $3}' "$C/manifest.tsv" 2>/dev/null | tail -1 || true)
+# 26 Dec: Drive names repeat across shoot days (1.mp4, 6.mp4 ...): files live in $C/<id>/<name>, and a cached file
+# only counts if its size matches the manifest (an old bare-name entry may now hold another day's raw)
+if [ -n "$hit" ] && [ -s "$C/$hit" ] && [ "$(stat -c%s "$C/$hit")" != "$want" ]; then hit=""; fi
 if [ -z "$hit" ] || [ ! -s "$C/$hit" ]; then
   # download into a per-id folder so the Drive name is kept, then move into the cache
   "$RC" --config /dev/null --drive-scope drive.readonly --drive-token "$TOKJ" \
@@ -29,9 +33,9 @@ if [ -z "$hit" ] || [ ! -s "$C/$hit" ]; then
     --multi-thread-streams 4 -q 2>&1 | grep -v -i token || true
   f=$(ls "$C/.p/$ID" 2>/dev/null | head -1)
   [ -n "$f" ] || { echo "FAILED $ID"; exit 1; }
-  mv "$C/.p/$ID/$f" "$C/$f"; rmdir "$C/.p/$ID"; hit=$f
-  printf '%s\t%s\t%s\t%s\t%s\n' "$ID" "$f" "$(stat -c%s "$C/$f")" "$(date -u +%FT%TZ)" "${CLAUDE_SESSION:-?}" >> "$C/manifest.tsv"
-  echo "downloaded $f ($(stat -c%s "$C/$f") bytes)"
+  mkdir -p "$C/$ID"; mv "$C/.p/$ID/$f" "$C/$ID/$f"; rmdir "$C/.p/$ID"; hit="$ID/$f"
+  printf '%s\t%s\t%s\t%s\t%s\n' "$ID" "$hit" "$(stat -c%s "$C/$hit")" "$(date -u +%FT%TZ)" "${CLAUDE_SESSION:-?}" >> "$C/manifest.tsv"
+  echo "downloaded $hit ($(stat -c%s "$C/$hit") bytes)"
 else
   echo "kept $hit (already downloaded)"
 fi
