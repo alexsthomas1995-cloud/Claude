@@ -139,9 +139,13 @@ def words(stem, spans, expected, transcribe=None):
         for bl in sm.get_matching_blocks():
             for d in range(bl.size): hit[bl.a + d] = True
         # fuzzy second chance for near-misses (Whisper spelling), not for edge words that are clearly absent
-        for k, e in enumerate(E):
-            if not hit[k] and any(difflib.SequenceMatcher(None, e, h).ratio() >= 0.8 for h in H): hit[k] = True
+        # (26 Dec fix: an edge word may only be matched against the heard words at that same end of the cut;
+        #  before, "because" at a cut's end passed because "because" was heard earlier in the cut)
         edge_idx = {0, len(E) - 1} | ({len(E) - 2} if len(E) >= 4 else set())
+        for k, e in enumerate(E):
+            if hit[k]: continue
+            pool = H if k not in edge_idx else (H[:3] if k == 0 else H[-3:])
+            if any(difflib.SequenceMatcher(None, e, h).ratio() >= 0.8 for h in pool): hit[k] = True
         miss_edge = [E[k] for k in sorted(edge_idx) if not hit[k]]
         miss_mid = [E[k] for k in range(len(E)) if not hit[k] and k not in edge_idx]
         if miss_edge:
