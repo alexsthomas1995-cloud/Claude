@@ -1,0 +1,305 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1217/raw/0009.mp4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1217/a0009.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/k1217/t0009.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m2.mp3",
+ "music_off": 2,
+ "music_db": -6,
+ "cta": null,
+ "hold": 0,
+ "style": "dec17",
+ "g_big": true,
+ "bigq_all": true,
+ "zooms": [
+  null,
+  [
+   1.3,
+   0.47,
+   0.28
+  ],
+  [
+   1.55,
+   0.47,
+   0.28
+  ],
+  [
+   1.3,
+   0.47,
+   0.28
+  ],
+  [
+   1.3,
+   0.47,
+   0.28
+  ],
+  [
+   1.55,
+   0.47,
+   0.28
+  ],
+  [
+   1.3,
+   0.47,
+   0.28
+  ],
+  [
+   1.55,
+   0.47,
+   0.28
+  ]
+ ],
+ "th": -30,
+ "cuts": [
+  [
+   0.45,
+   2.98,
+   "A",
+   [
+    [
+     "What's the most painful thing\\Nthat you have been through?",
+     0.5
+    ]
+   ]
+  ],
+  [
+   12.8,
+   26.06,
+   "G",
+   [
+    [
+     "When I was a counselor",
+     12.9
+    ],
+    [
+     "for children,",
+     14.72
+    ],
+    [
+     "I experienced",
+     17.36
+    ],
+    [
+     "a couple losses",
+     18.32
+    ],
+    [
+     "of those kids",
+     19.16
+    ],
+    [
+     "because I worked",
+     19.94
+    ],
+    [
+     "with teenagers,",
+     21.04
+    ],
+    [
+     "and they died by suicide.",
+     21.5
+    ],
+    [
+     "I had two",
+     23.72
+    ],
+    [
+     "in back to back years.",
+     24.36
+    ]
+   ],
+   [
+    0.008,
+    0.04
+   ]
+  ],
+  [
+   35.58,
+   38.24,
+   "G",
+   [
+    [
+     "And so I had to separate",
+     35.74
+    ]
+   ]
+  ],
+  [
+   38.35,
+   43.2,
+   "G",
+   [
+    [
+     "my job from my identity,",
+     38.56
+    ],
+    [
+     "like who I was",
+     40.38
+    ],
+    [
+     "from what I did for work.",
+     41.34
+    ]
+   ]
+  ],
+  [
+   58.9,
+   60.91,
+   "A",
+   [
+    [
+     "What do you\\Nlearn from it?",
+     58.95
+    ]
+   ]
+  ],
+  [
+   62.8,
+   80.25,
+   "G",
+   [
+    [
+     "So I'm American,",
+     62.8
+    ],
+    [
+     "and what we're taught",
+     63.46
+    ],
+    [
+     "from a young age is that",
+     65.26
+    ],
+    [
+     "if you do what you love,",
+     66.54
+    ],
+    [
+     "you never work",
+     67.48
+    ],
+    [
+     "a day in your life.",
+     68.08
+    ],
+    [
+     "And so that's",
+     68.72
+    ],
+    [
+     "what I tried to do,",
+     69.2
+    ],
+    [
+     "and I realized",
+     70.0
+    ],
+    [
+     "that it's actually okay",
+     71.18
+    ],
+    [
+     "to do a job",
+     72.48
+    ],
+    [
+     "just for money,",
+     73.9
+    ],
+    [
+     "so that then you can enjoy",
+     74.66
+    ],
+    [
+     "the other parts",
+     75.94
+    ],
+    [
+     "of your life,",
+     76.94
+    ],
+    [
+     "so that then I could...",
+     77.4
+    ],
+    [
+     "I learned that you could,",
+     78.28
+    ]
+   ],
+   [
+    0.008,
+    0.04
+   ]
+  ],
+  [
+   81.25,
+   83.45,
+   "G",
+   [
+    [
+     "you could",
+     81.4
+    ],
+    [
+     "earn an income.",
+     81.72
+    ]
+   ],
+   [
+    0.008,
+    0.04
+   ]
+  ],
+  [
+   88.55,
+   94.18,
+   "G",
+   [
+    [
+     "And now I have a job,",
+     88.68
+    ],
+    [
+     "and I'm good at that job,",
+     89.64
+    ],
+    [
+     "and I like it,",
+     90.64
+    ],
+    [
+     "but it's not my life.",
+     91.2
+    ],
+    [
+     "My life",
+     92.32
+    ],
+    [
+     "is everything else.",
+     92.76
+    ]
+   ],
+   [
+    0.008,
+    0.04
+   ]
+  ]
+ ],
+ "fix": {
+  "i'm american and": "I'm American, and",
+  "i realized": "I realized",
+  "job from my": "my job from my",
+  "of my life": "all of my life",
+  "now I have": "Now I have",
+  "my life is": "My life is",
+  "in your life": "in your life.",
+  "not my": "not my life.",
+  "two in back": "two in",
+  "-to-back years": "back-to-back years",
+  "so I had": "And so I had",
+  "-to-back": "back-to-back"
+ },
+ "hold_freeze": false
+}
