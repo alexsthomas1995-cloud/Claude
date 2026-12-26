@@ -54,7 +54,7 @@ These fail QA. Fix them before handover.
 - **Hook:** if the guest has a strong emotional reaction to the question (a laugh, a sigh, a pause, tears, a look, a "wow"), it goes right after the question. The 3-second rule only bans filler words, not a real reaction.
 - **Body:** keep strong moments that fit the story: a voice crack, tears, a laugh, the pause before a hard answer, and Alex's reaction to a strong answer. Don't trim them as dead air.
 - Never drop a strong emotional line just because there's no clean pause. Find another edge or keep the whole run.
-- Let the payoff breathe: hold about 1 second on their face after the last line.
+- Let the payoff breathe on live frames only: end inside the real quiet after the last line (no frozen or silent-talking hold; see "Ending check", 26 Dec).
 - In edit_notes, list the strong emotional moments kept or cut, with reasons.
 
 - Read the whole transcript first. Map the setup, low point, turn and payoff. Keep every beat the guest said, plus the bridges between them, so no jump lacks setup. A stranger has to be able to follow it: no "he" or "that" pointing at something that was cut.
@@ -324,8 +324,14 @@ After every job, and at the start of each turn, read the review page's open note
 - Clips rendered before 20 Dec were never gated (all Kel 12-17 v1 cuts fail it). Before anything old is posted, run `cutgate.py edges` on its spec.
 
 ### Lessons 22 Dec (KEL 12-18 street raws)
-- **End hold = frozen frame.** kel_cut's 1 s hold used live frames, so the guest kept talking silently. Set `"hold_freeze": true` in every new spec (kel_cut.py, 22 Dec).
+- ~~End hold = frozen frame~~ REPLACED 26 Dec, see "Ending check" below: no end hold at all.
 - **The word check misses uncaptioned words at an edge.** It only checks that caption words are heard. A heard word with no caption at a cut edge (12-18 Chim 1 "wants", Kel's "gotcha" after the last line) passes. The fresh-eyes reviewer must transcribe 1.5 s around every join and compare both ways.
 - **Noisy street audio leaves few gate pauses.** Plan beats around real pauses first (`tools/around.py`); if the moment line runs on with no pause, end at the next real sentence stop, and hold the clip if that pushes it past ~45 s or adds an interviewer reaction after the moment.
 - `G|` captions in an A cut (kel_cut.py): guest words that share the question cut (no pause between) show as big white guest captions.
 - Guests in this batch end with a spoken podcast plug ("listen to our new podcast episode, link in bio"): never in the video.
+
+### Ending check and caption safe-zone check (Alex, 26 Dec: "the ending has a weird pause glitch" / "one of the captions is stretching across all screen")
+- **No end hold.** Both kel_cut holds looked like a glitch: the frozen 1 s hold (`hold_freeze`) freezes the picture while music plays and the caption drops mid-freeze, which reads as a stall; the live 1 s hold shows the guest still mouthing words with no sound. Every spec now uses `"hold": 0, "hold_freeze": false`: the clip ends on live frames inside the real quiet after the last word (the gate's >= 250 ms tail), music fading with it. Never pad the end with frozen or muted-talking frames.
+- **Ending check (every cut, before the review page and before booking):** look at the last 2 s at 8 fps (`ffmpeg -sseof -2 -i X -vf fps=8,scale=135:240,tile=16x1`) and run `ffmpeg -sseof -3 -i X -vf freezedetect=n=0.003:d=0.3 -an -f null -`. FAIL if any frozen run >= 0.3 s (except a designed end card), if lips move with no audio, or if a caption disappears while the picture is held.
+- **Caption safe-zone check (every cut):** run `python3 tools/capzone.py <video.mp4> <w_dir/captions.ass>`. It measures each caption's ink on a frame from the finished video; any line wider than 840 px or outside x 60-1020 is BAD. Fix by splitting the caption into separate timed entries (one short line each). In kel_cut, a `\\N` inside a multi-caption A cut is NOT honoured (it is flattened to one long line); only a single-caption A cut is split on `\\N`. Contact sheets alone missed this (12-20 raw 11, "What's, what advice would you tell someone" ran edge to edge).
+

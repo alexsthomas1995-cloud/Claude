@@ -14,7 +14,7 @@ spec = json.load(open(sys.argv[1])); W = sys.argv[2]; OUT = sys.argv[3]
 os.makedirs(f"{W}/segs", exist_ok=True)
 FPS = 24000 / 1001; SR = 48000; RN = "/tmp/claude-0/s/462456470915/scratchpad/rnn/bd.rnnn"
 def run(c): subprocess.run(c, shell=True, check=True)
-cuts = spec["cuts"]; HOLD = spec.get("hold", 1.0)
+cuts = spec["cuts"]; HOLD = spec.get("hold", 0.0)   # 26 Dec: no end hold by default (frozen or live holds looked like a glitch)
 FREEZE = spec.get("hold_freeze", False)   # hold on a frozen copy of the last frame (cut ends exactly at b, then tpad clone)
 # ---------- frame-exact plan + alternating punch-in on consecutive guest cuts
 plan = []; z = 1.0; gprev = False

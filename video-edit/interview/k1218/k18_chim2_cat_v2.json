@@ -1,0 +1,115 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1218/raw_chim2.mp4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1218/a_chim2.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/k1218/t_chim2.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m6_warrior_handpan.mp3",
+ "music_off": 0,
+ "cta": null,
+ "hold": 0,
+ "music_db": -10,
+ "style": "dec17",
+ "g_big": true,
+ "q_y": 1250,
+ "zooms": [
+  null,
+  [
+   1.2,
+   0.51,
+   0.31
+  ],
+  [
+   [
+    42.1,
+    1.35,
+    0.52,
+    0.33
+   ],
+   [
+    46.45,
+    1.55,
+    0.53,
+    0.32
+   ]
+  ]
+ ],
+ "cuts": [
+  [
+   1.49,
+   13.54,
+   "A",
+   [
+    [
+     "What's an experience in\\Nlife that changed you?",
+     1.49
+    ],
+    [
+     "G|That again happened pretty recently.",
+     7.6
+    ],
+    [
+     "G|I turned 25 this June",
+     9.52
+    ],
+    [
+     "G|and I lost my cat.",
+     11.5
+    ]
+   ]
+  ],
+  [
+   13.54,
+   25.1,
+   "G",
+   [
+    [
+     "Like I turned 25",
+     13.54
+    ],
+    [
+     "and about a week later,",
+     15.04
+    ],
+    [
+     "my cat Henry,",
+     16.98
+    ],
+    [
+     "who I thought was the most precious thing in my life,",
+     18.02
+    ],
+    [
+     "just ran away from my house.",
+     21.1
+    ],
+    [
+     "Plain, simple, ran away.",
+     23.16
+    ]
+   ]
+  ],
+  [
+   42.1,
+   49.3,
+   "G",
+   [
+    [
+     "When he ran away and I could not find him,",
+     42.1
+    ],
+    [
+     "and I still haven't found him,",
+     44.58
+    ],
+    [
+     "I realized that sometimes in life",
+     46.5
+    ],
+    [
+     "you just have to surrender.",
+     47.98
+    ]
+   ]
+  ]
+ ],
+ "hold_freeze": false
+}

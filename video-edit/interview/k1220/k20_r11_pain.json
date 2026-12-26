@@ -6,8 +6,8 @@
  "music_off": 2,
  "music_db": -8,
  "cta": null,
- "hold": 1.0,
- "hold_freeze": true,
+ "hold": 0,
+ "hold_freeze": false,
  "style": "dec17",
  "g_big": true,
  "q_y": 1200,
@@ -133,8 +133,12 @@
    "A",
    [
     [
-     "What's, what advice\\Nwould you tell someone",
+     "What's, what advice",
      68.02
+    ],
+    [
+     "would you tell someone",
+     68.6
     ],
     [
      "that is going through",
