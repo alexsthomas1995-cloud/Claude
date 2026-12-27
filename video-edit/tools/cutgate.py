@@ -146,8 +146,25 @@ def words(stem, spans, expected, transcribe=None):
             if hit[k]: continue
             pool = H if k not in edge_idx else (H[:3] if k == 0 else H[-3:])
             if any(difflib.SequenceMatcher(None, e, h).ratio() >= 0.8 for h in pool): hit[k] = True
+        # 27 Dec: a long cut can be misheard as a whole ("words and tactics" -> "words than the tactics").
+        # Before failing an edge word, transcribe just the last (or first) 4 s of the cut and look for it among the
+        # words at that same end. A word that is really cut off is not heard there either, so it still FAILs.
+        recheck = []
+        for k in sorted(edge_idx):
+            if hit[k]: continue
+            first = (k == 0)
+            a, b = (t0, min(t1, t0 + 4.0)) if first else (max(t0, t1 - 4.0), t1)
+            try:
+                Hw = [t for t in (_norm(w) for w in transcribe(x[int(a * 16000):int(b * 16000)])) if t]
+            except Exception:
+                continue
+            pool = Hw[:4] if first else Hw[-4:]
+            if any(difflib.SequenceMatcher(None, E[k], h).ratio() >= 0.8 for h in pool):
+                hit[k] = True; recheck.append(f"{E[k]} (heard in the {b - a:.1f} s at the cut {'start' if first else 'end'}: {' '.join(pool)})")
         miss_edge = [E[k] for k in sorted(edge_idx) if not hit[k]]
         miss_mid = [E[k] for k in range(len(E)) if not hit[k] and k not in edge_idx]
+        if recheck and not miss_edge:
+            lines.append(f"  cut {i:2d} {t0:7.2f}-{t1:7.2f}  edge re-check OK: {'; '.join(recheck)}")
         if miss_edge:
             bad += 1
             lines.append(f"  cut {i:2d} {t0:7.2f}-{t1:7.2f}  FAIL not heard at the cut edge: {' '.join(miss_edge)}"
