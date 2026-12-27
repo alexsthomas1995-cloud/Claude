@@ -16,6 +16,9 @@ sys.path.insert(0, HERE); import plan as P
 sys.path.insert(0, os.path.join(HERE, "..", "..", "tools")); import cutgate
 FPS = 24
 RN = "/tmp/claude-0/s/462456470915/scratchpad/rnn/bd.rnnn"
+# v2 (27 Dec, Alex: "clean up the audio, it sounds a bit weird"): v1 used arnndn mix 0.8, whose artefacts are exposed with no music.
+# Gentle spectral denoise + low cut + small low-mid dip + light 2:1 compression instead.
+VOICE_AF = os.environ.get("VOICE_AF", "highpass=f=80,afftdn=nr=10:nf=-45:tn=1,equalizer=f=250:t=q:w=1:g=-2,acompressor=threshold=-24dB:ratio=2:attack=15:release=200")
 TAG = "-color_primaries bt2020 -color_trc arib-std-b67 -colorspace bt2020nc"
 IMG2HLG = "zscale=tin=709:min=470bg:pin=709:rin=pc:t=arib-std-b67:p=2020:m=2020_ncl:r=tv:npl=203"
 FONT = "/root/.fonts/SourceSerif4.ttf"
@@ -45,7 +48,7 @@ parts = []
 for a, b in CUTS:
     y = x[round(a * sr):round(b * sr)].copy(); y[:F] *= ramp; y[-F:] *= ramp[::-1]; parts.append(y)
 sf.write(f"{TMP}/cut.wav", np.concatenate(parts), sr, subtype="PCM_24")
-run(f"ffmpeg -nostdin -v error -y -i {TMP}/cut.wav -af \"arnndn=m={RN}:mix=0.8,highpass=f=80\" -ar 48000 -ac 1 {W}/voice.wav")
+run(f"ffmpeg -nostdin -v error -y -i {TMP}/cut.wav -af \"{VOICE_AF}\" -ar 48000 -ac 1 {W}/voice.wav")
 
 # ---------------------------------------------------------------- words in output time
 # faster-whisper turbo words (t.json, source time) that overlap a kept cut, mapped to output time, with fixes checked by
@@ -139,7 +142,7 @@ WrapStyle: 2
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: CAPC,Source Serif 4,68,&H00C8C8C8,&H00C8C8C8,&H00000000,&H8C000000,0,0,0,0,100,100,0,0,1,7,0,2,90,90,520,1
+Style: CAPC,Source Serif 4,68,&H00FFFFFF,&H00FFFFFF,&H00000000,&H8C000000,0,0,0,0,100,100,0,0,1,7,0,2,90,90,520,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
