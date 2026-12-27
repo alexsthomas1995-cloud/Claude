@@ -38,7 +38,7 @@ These fail QA. Fix them before handover.
 **Hook and meaning**
 
 - No filler (um, uh, like, so, you know, I mean, false starts) in the first ~3 seconds. The hook opens on the guest's actual point.
-- Close dead air so the question lands within about 2 seconds.
+- Close dead air so the question lands within about 2 seconds. Stricter since 27 Dec: see "Opening check" below (zero dead air, no stutter).
 - Never change the guest's meaning, and never splice words from different sentences into a new one. Never cut "don't", "not" or "never".
 
 **Captions**
@@ -341,3 +341,7 @@ After every job, and at the start of each turn, read the review page's open note
   transcribe each cut in isolation and caption every heard word, fillers included ("Oh", "Uh", "And", "like"), or move the edge to drop it.
 - Hold the last caption to the clip end so the final word never outlives its caption; never leave a payoff word on screen < 0.5 s.
 - Same guest across raws (e.g. 12-22 r4/r5, r6/r7, r9/r10, r11/r12, r13-r15): space their posts ≥ 3 days apart.
+
+### Opening check and full-answer pass (Alex approved 27 Dec, from his 20-26 Dec review notes)
+- **Opening check (every cut, before the review page) — stricter, it kept slipping (flagged 4x: "the hook should go straight to the question without pause", "remove the stutter/laugh in begining of my question", "theres a pause before she answers... cut it", "can skip to her saying shes shy").** Zero dead air before the question: it starts on frame 1. No stutter, laugh or false start on Alex's question. The guest's answer starts on their first real content word: no blank thinking pause, no warm-up lead-in (a real emotional reaction is still allowed, see Hook). Check: transcribe the first 3 s and look at the waveform; any silence over ~0.3 s or any filler/stutter there is a FAIL.
+- **Full-answer pass (every cut, before choosing the beats) — flagged 5x: "there were more things she said, like providing", "she has a much better 2cnd angle... use that one", "did he get emotional or say anything exta?", "im curious what she said after surrender, did she explain more?", "is there a longer version of it too".** Read the guest's WHOLE answer in the raw, including what comes after the line you plan to end on and answers to later follow-ups. Pick the strongest angle, not the first one. Keep the key details they list (don't drop items from a list that carries the point). Check what they said right after an emotional line before ending there. If there is more strong material than fits, cut the short version and note on the review card "longer version possible: <what it adds>" (or make it as a 2nd variation).
