@@ -15,8 +15,9 @@ TMP = f"{W}/build"; os.makedirs(TMP, exist_ok=True)
 def run(c): subprocess.run(c, shell=True, check=True)
 D = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", SRC],
                          capture_output=True, text=True).stdout)
-MUSIC_DB = float(os.environ.get("MUSIC_DB", "-8"))
-DIPS = [(80.63, 91.54, -6.0)]          # (start, end, dB) on the output timeline, 1 s ramps
+MUSIC_DB = float(os.environ.get("MUSIC_DB", "-5"))      # v2 QA: -8 measured 13.5 dB under the voice; -5 -> ~10 dB
+DELAY = float(os.environ.get("MUSIC_DELAY", "2.0"))     # v2 QA: the score resolves ~2 s early; start it 2 s in so it lands on "true confidence."
+DIPS = [(80.63 - 2.0, 91.54 - 2.0, -6.0)]   # in score time (score is delayed by MUSIC_DELAY = 2.0 s)          # (start, end, dB) on the output timeline, 1 s ramps
 
 run(f"ffmpeg -nostdin -v error -y -i \"{MUSIC}\" -ac 1 -ar 48000 {TMP}/music48.wav")
 m, sr = sf.read(f"{TMP}/music48.wav", dtype="float64")
@@ -28,7 +29,7 @@ sf.write(f"{TMP}/music_shaped.wav", m * 10 ** (g / 20), sr, subtype="PCM_24")
 
 run(f"ffmpeg -nostdin -v error -y -i {W}/voice.wav -i {TMP}/music_shaped.wav -filter_complex \""
     f"[0:a]loudnorm=I=-16:TP=-3:LRA=11,aresample=48000,asplit=2[v][sc];"
-    f"[1:a]atrim=0:{D + 1.5:.3f},loudnorm=I=-16:TP=-3,aresample=48000,volume={MUSIC_DB}dB,afade=t=in:d=0.8,afade=t=out:st={D - 1.8:.3f}:d=1.8[m];"
+    f"[1:a]adelay={int(DELAY*1000)},atrim=0:{D + 1.5:.3f},loudnorm=I=-16:TP=-3,aresample=48000,volume={MUSIC_DB}dB,afade=t=in:st={DELAY:.2f}:d=0.8,afade=t=out:st={D - 1.8:.3f}:d=1.8[m];"
     f"[m][sc]sidechaincompress=threshold=0.06:ratio=2:attack=60:release=600[md];"
     f"[v][md]amix=inputs=2:normalize=0:duration=first,atrim=0:{D:.3f}[mix]\" -map \"[mix]\" -ar 48000 {TMP}/mmix0.wav")
 j = subprocess.run(f"ffmpeg -nostdin -hide_banner -i {TMP}/mmix0.wav -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null -",

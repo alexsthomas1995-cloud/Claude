@@ -18,7 +18,9 @@ FPS = 24
 RN = "/tmp/claude-0/s/462456470915/scratchpad/rnn/bd.rnnn"
 # v2 (27 Dec, Alex: "clean up the audio, it sounds a bit weird"): v1 used arnndn mix 0.8, whose artefacts are exposed with no music.
 # Gentle spectral denoise + low cut + small low-mid dip + light 2:1 compression instead.
-VOICE_AF = os.environ.get("VOICE_AF", "highpass=f=80,afftdn=nr=10:nf=-45:tn=1,equalizer=f=250:t=q:w=1:g=-2,acompressor=threshold=-24dB:ratio=2:attack=15:release=200")
+# v2 QA: nf=-45 sat at this room's real noise level and barely engaged -> nf=-30 nr=12, light de-esser, a -3 dB max
+# expander for the pauses (v1's ~7 dB varying gating is what sounded weird), noise now ~27-30 dB under speech.
+VOICE_AF = os.environ.get("VOICE_AF", "highpass=f=80,afftdn=nr=12:nf=-30:tn=1,equalizer=f=250:t=q:w=1:g=-2,deesser=i=0.4:f=0.55,agate=threshold=0.02:ratio=1.5:range=0.7:attack=10:release=300,acompressor=threshold=-24dB:ratio=2:attack=15:release=200")
 TAG = "-color_primaries bt2020 -color_trc arib-std-b67 -colorspace bt2020nc"
 IMG2HLG = "zscale=tin=709:min=470bg:pin=709:rin=pc:t=arib-std-b67:p=2020:m=2020_ncl:r=tv:npl=203"
 FONT = "/root/.fonts/SourceSerif4.ttf"
