@@ -4,7 +4,8 @@ usage: ~/.shorts-skill/bin/python mix_music.py W SRC.mp4 MUSIC.mp3 OUT.mp4
   W/voice.wav is the cleaned voice that build.py wrote for SRC. The picture is copied as-is (HLG untouched);
   only the audio is replaced, so the cut gate registers OUT as derived from SRC (same duration).
 Mix (playbook, ayahuasca v3): music loudnorm -16, MUSIC_DB -8 (~9 dB under the voice), sidechain ratio 2, master -14 LUFS / -1.5 dBTP.
-The score was composed to the SECTION MAP; the 'dead inside' beat (80.6-91.5 s) is dipped a further 6 dB here.
+The score was composed to the v3 SECTION MAP; the 'dead inside' beat (v3 80.6-91.5 s, v4 73.8-84.8 s) is dipped a further 6 dB here.
+v4: the three cut pauses are spliced out of the score too (REMOVE_V3 below), so the sections still land on the v4 cut.
 """
 import json, os, subprocess, sys
 import numpy as np, soundfile as sf
@@ -25,7 +26,31 @@ t = np.arange(len(m)) / sr; g = np.zeros_like(t)
 for a, b, db in DIPS:
     up = np.clip((t - (a - 0.5)) / 1.0, 0, 1); down = np.clip(((b + 0.5) - t) / 1.0, 0, 1)
     g += db * np.minimum(up, down)
-sf.write(f"{TMP}/music_shaped.wav", m * 10 ** (g / 20), sr, subtype="PCM_24")
+m = m * 10 ** (g / 20)
+
+# v4 (28 Dec): the three held pauses were cut out of the picture (v3 output 27.00-29.00, 41.00-43.17, 59.33-61.96).
+# Cut the same spans out of the score (score time = v3 output time - DELAY) so every later section, the dip and the final
+# chord stay on their beats. Each splice removes exactly the same length; its position may slide by up to SLIDE s to land
+# where the two sides sound most alike (spectral match, low onset energy), joined by an equal-power crossfade of XF s.
+REMOVE_V3 = [(27.0000, 29.0000), (41.0000, 43.1667), (59.3333, 61.9583)]   # v3 output time (= v4 removed pauses)
+XF, SLIDE = float(os.environ.get("MUSIC_XF", "0.25")), 0.30
+def _spec(c):
+    h = int(0.25 * sr); seg = m[max(0, c - h // 2):c + h // 2] * np.hanning(h)[:len(m[max(0, c - h // 2):c + h // 2])]
+    S = np.abs(np.fft.rfft(seg, 8192))[:1400]; return np.log(S + 1e-6)
+SPLICES = []
+for a3, b3 in sorted(REMOVE_V3, reverse=True):   # last first, so earlier positions don't move
+    a, b = a3 - DELAY, b3 - DELAY; best = None
+    for d in np.arange(-SLIDE, SLIDE + 1e-9, 0.02):
+        ia, ib = int((a + d) * sr), int((b + d) * sr)
+        cost = float(np.mean((_spec(ia) - _spec(ib)) ** 2))
+        if best is None or cost < best[0]: best = (cost, d)
+    d = best[1]; ia, ib = int((a + d) * sr), int((b + d) * sr); n = int(XF * sr); hn = n // 2
+    w = np.linspace(0, np.pi / 2, n); fo, fi = np.cos(w), np.sin(w)
+    mid = m[ia - hn:ia - hn + n] * fo + m[ib - hn:ib - hn + n] * fi
+    m = np.concatenate([m[:ia - hn], mid, m[ib - hn + n:]])
+    SPLICES.append((a3, b3, round(float(d), 2)))
+print("music splices (v3 out a, b, slide s):", sorted(SPLICES))
+sf.write(f"{TMP}/music_shaped.wav", m, sr, subtype="PCM_24")
 
 run(f"ffmpeg -nostdin -v error -y -i {W}/voice.wav -i {TMP}/music_shaped.wav -filter_complex \""
     f"[0:a]loudnorm=I=-16:TP=-3:LRA=11,aresample=48000,asplit=2[v][sc];"

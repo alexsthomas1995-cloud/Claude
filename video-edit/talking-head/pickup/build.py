@@ -14,6 +14,7 @@ W, OUT = sys.argv[1], sys.argv[2]
 os.environ["W"] = W
 sys.path.insert(0, HERE); import plan as P
 sys.path.insert(0, os.path.join(HERE, "..", "..", "tools")); import cutgate
+import hdrlib   # v4 (28 Dec): photo/cover -> HLG via hdrlib's 3D LUT (luminance OOTF); the zscale-only chain lost 9-23 % saturation
 FPS = 24
 RN = "/tmp/claude-0/s/462456470915/scratchpad/rnn/bd.rnnn"
 # v2 (27 Dec, Alex: "clean up the audio, it sounds a bit weird"): v1 used arnndn mix 0.8, whose artefacts are exposed with no music.
@@ -30,7 +31,7 @@ def run(c): subprocess.run(c, shell=True, check=True)
 # ---------------------------------------------------------------- cut list + gate check 1
 CUTS = P.plan()
 GATE = f"{W}/cutgate.txt"
-cutgate.pre_render(P.x, P.SR, CUTS, GATE)
+cutgate.pre_render(P.x, P.SR, CUTS, GATE, hp_edges=P.HP_EDGES, hp_note=P.HP_NOTE)   # 3 edges, Alex 28 Dec (see plan.py)
 OUTT = []; t = 0.0
 for a, b in CUTS: OUTT.append(t); t += b - a
 D = t
@@ -51,6 +52,20 @@ for a, b in CUTS:
     y = x[round(a * sr):round(b * sr)].copy(); y[:F] *= ramp; y[-F:] *= ramp[::-1]; parts.append(y)
 sf.write(f"{TMP}/cut.wav", np.concatenate(parts), sr, subtype="PCM_24")
 run(f"ffmpeg -nostdin -v error -y -i {TMP}/cut.wav -af \"{VOICE_AF}\" -ar 48000 -ac 1 {W}/voice.wav")
+# v4 QA (28 Dec): at the 0:55 join into "So" the tail of the closed-mouth hum starts hard (-51 -> -14 dBFS in ~10 ms, 125 Hz).
+# Soften that onset only: on the cleaned voice, from the hum's onset after this in-point, a 38 ms raised-cosine fade-in
+# (silence before it, back to the join). It ends ~75 ms before the /s/ of "So" (~55.31 s), so the word is untouched.
+SOFT_IN = [(P.HP_PARA_IN[2], 0.038)]       # (source in-point, fade length s)
+if SOFT_IN:
+    v, vsr = sf.read(f"{W}/voice.wav", dtype="float64"); h4 = int(0.004 * vsr)
+    for src_in, fl in SOFT_IN:
+        o = s2o(src_in); k = int(o * vsr)
+        while k + h4 < len(v) and 20 * np.log10(np.sqrt((v[k:k + h4] ** 2).mean()) + 1e-12) < -45: k += h4
+        st = max(int(o * vsr), k - int(0.002 * vsr)); nf_ = int(fl * vsr)
+        v[int(o * vsr):st] = 0.0
+        v[st:st + nf_] *= 0.5 - 0.5 * np.cos(np.linspace(0, np.pi, nf_))
+        print(f"soft onset at the join {o:.3f}: fade {st / vsr:.3f}-{(st + nf_) / vsr:.3f}")
+    sf.write(f"{W}/voice.wav", v, vsr, subtype="PCM_24")
 
 # ---------------------------------------------------------------- words in output time
 # faster-whisper turbo words (t.json, source time) that overlap a kept cut, mapped to output time, with fixes checked by
@@ -61,7 +76,8 @@ EDITS = [  # (source time of the turbo word, turbo word, replacement tokens)
     (175.82, "I'll", ["I'd"]),            # "I thought I'd give it a try" (large-v3 x2)
     (23.36, "they're", ["you're"]),       # "things that basically you're going to get rejected" (large-v3 x2)
     (112.94, "I", ["I'll"]), (113.02, "will", []),   # "something that I'll never forget" (large-v3 x3, one 0.1 s syllable)
-    (285.86, "when", []),                 # turbo's "when@285.86" is the tail of "because" (285.71-286.04); the real "when" is in the cut stumble
+    (285.86, "when", []),
+    (39.60, "women", ["a", "woman"]),    # "was approach a woman" (v4 fresh review: large-v3 and turbo both, p 0.98)                 # turbo's "when@285.86" is the tail of "because" (285.71-286.04); the real "when" is in the cut stumble
 ]
 def out_words():
     ws = [w for s in json.load(open(f"{W}/t.json")) for w in s["w"]]
@@ -183,8 +199,8 @@ def still(name, n, z0, z1, cx, cy, fn):
     else:
         canvas = fill(im); px, py = 0.5, cy
     canvas.save(f"{TMP}/{name}_fill.png")
-    run(f"ffmpeg -nostdin -v error -y -loop 1 -i {TMP}/{name}_fill.png -vf \"zoompan=z='{z0}+({z1}-{z0})*on/{n}':"
-        f"x='(iw-iw/zoom)*{px}':y='(ih-ih/zoom)*{py}':d={n}:s=1080x1920:fps={FPS},format=yuv420p,{IMG2HLG},format=yuv420p10le\" "
+    run(f"ffmpeg -nostdin -v error -y -loop 1 -i {TMP}/{name}_fill.png -vf \"format=gbrp,zoompan=z='{z0}+({z1}-{z0})*on/{n}':"
+        f"x='(iw-iw/zoom)*{px}':y='(ih-ih/zoom)*{py}':d={n}:s=1080x1920:fps={FPS},{hdrlib.IMG2HLG_VF}\" "
         f"-frames:v {n} -c:v libx264 -preset veryfast -crf 12 -pix_fmt yuv420p10le {TAG} {fn}")
 
 # ---------------------------------------------------------------- Models cover pop-up (scale-pop, shadow, highlighter wipe)
@@ -220,7 +236,7 @@ def popup(t_in, t_hl, t_hl2, t_out):
         Image.fromarray(a).save(f"{TMP}/pop/p{k:04d}.png")
     # colour INTO HLG, keep alpha -> ProRes 4444
     run(f"ffmpeg -nostdin -v error -y -framerate {FPS} -i {TMP}/pop/p%04d.png -filter_complex "
-        f"\"[0:v]format=rgba,split[c][a];[c]format=gbrp,{IMG2HLG.replace('min=470bg:', '')},format=yuv444p10le[cc];"
+        f"\"[0:v]format=rgba,split[c][a];[c]{hdrlib.IMG2HLG_VF444}[cc];"
         f"[a]alphaextract,format=gray10le[aa];[cc][aa]alphamerge,format=yuva444p10le\" -c:v prores_ks -profile:v 4444 "
         f"-pix_fmt yuva444p10le {TAG} {TMP}/popup.mov")
     return n

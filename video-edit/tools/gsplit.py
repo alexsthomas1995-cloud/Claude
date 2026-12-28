@@ -2,7 +2,7 @@
 import sys, json, numpy as np, soundfile as sf
 sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__))); import cutgate as cg
 b = json.load(open(sys.argv[1])); x, sr = sf.read(sys.argv[3]); x = cg._mono(x)
-D = cg._env(x, sr); n = len(D); TH = float(np.percentile(D, 5)) + cg.OVER_FLOOR; F = cg.FRAME; q = D < TH
+D, TH = cg.quiet_env(x, sr); n = len(D); F = cg.FRAME; q = D < TH
 MINQ = float(b.get("minq", 0.6)); cuts = []
 for sp in b.pop("spans"):
     a, e, who = sp[:3]; extra = sp[3:]

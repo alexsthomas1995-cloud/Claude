@@ -4,7 +4,9 @@
 The render scripts run it themselves, so a clip with a clipped word can't reach the review page or Drive.
   Check 1 (before render): edges on the SOURCE audio. Every cut's out-point must sit >= 250 ms after the
            last sound (sound = 10 dB over the noise floor, so soft /s/ /t/ endings and breaths count), and
-           the in-point must sit before the first sound. FAIL blocks the render.
+           the in-point must sit before the first sound. FAIL blocks the render. Since 28 Dec (Alex: "Low hum:
+           every video") quiet is measured on the audio high-passed at 300 Hz, so low rumble or a closed-mouth hum
+           under a held pause no longer blocks cutting it. If a cut would clip a word, keep the pause and list it.
   Check 2 (after render): words on the FINISHED dialogue. Each cut is transcribed on its own (no
            neighbouring audio for Whisper to "read through"), then compared with that cut's caption words.
            A caption word at the start or end of a cut that isn't heard = FAIL. A mismatch in the middle =
@@ -28,6 +30,8 @@ import numpy as np
 TAIL_MIN = 0.25      # s of quiet after the last sound before the out-point
 LEAD_MIN = 0.03      # s of quiet before the first sound after the in-point
 OVER_FLOOR = 10.0    # dB over the noise floor that counts as sound
+QUIET_HP = 300       # Hz: the quiet/sound envelope is measured on the audio high-passed here (Alex, 28 Dec: "Low hum: every video").
+                     # Low rumble / closed-mouth hum under 300 Hz is not a word; /s/ /t/ /f/ endings and voiced sounds have energy above it.
 FRAME = 0.01         # 10 ms energy frames
 DB = os.environ.get("CUTGATE_DB", os.path.expanduser("~/.cutgate/passed.tsv"))
 MODEL = os.environ.get("CUTGATE_MODEL", "large-v3")
@@ -41,6 +45,17 @@ def _mono(x):
 def _env(x, sr):
     h = int(FRAME * sr); n = len(x) // h
     return 20 * np.log10(np.sqrt((x[:n * h].reshape(n, h) ** 2).mean(1)) + 1e-9)
+
+def quiet_env(x, sr):
+    """(D, TH): the envelope the gate measures quiet on, and the sound threshold. D = 10 ms RMS of the audio high-passed at
+    QUIET_HP (4th-order Butterworth); TH = the FULL-BAND noise floor (5th percentile) + OVER_FLOOR, as before.
+    High-passing only removes energy, so every frame that was quiet before is still quiet; only frames whose sound is all
+    under QUIET_HP (rumble, closed-mouth hum) become quiet. /s/ /t/ /f/ endings and voiced sounds keep their energy above it.
+    Cut-finding helpers (snap/around/regate/gsplit) use this too, so the points they pick are the ones the gate checks."""
+    from scipy.signal import butter, sosfilt
+    x = _mono(x)
+    TH = float(np.percentile(_env(x, sr), 5)) + OVER_FLOOR
+    return _env(sosfilt(butter(4, QUIET_HP, btype="high", fs=sr, output="sos"), x), sr), TH
 
 def _norm(w):
     w = w.lower().replace("’", "'")
@@ -71,29 +86,62 @@ def passed(fn):
 
 
 # ---------------------------------------------------------------- check 1: edges on the source audio
-def edges(x, sr, cuts):
-    """cuts: [(a, b), ...] in source seconds. Returns (ok, lines)."""
-    x = _mono(x); D = _env(x, sr); n = len(D)
-    floor = float(np.percentile(D, 5)); TH = floor + OVER_FLOOR
-    def last_sound_before(t):
+def _hp_env(x, sr, hz):
+    from scipy.signal import butter, sosfilt
+    return _env(sosfilt(butter(4, hz, btype="high", fs=sr, output="sos"), x), sr)
+
+def edges(x, sr, cuts, hp_edges=None, hp_note=None, hp_hz=300):
+    """cuts: [(a, b), ...] in source seconds. Returns (ok, lines).
+    hp_edges (legacy, pickup v4 only; since 28 Dec every edge is measured above QUIET_HP, so at hp_hz=300 this only labels
+    the edges in the report): {("out"|"in", source_time), ...}. Only those exact edges (cut end b for
+    "out", cut start a for "in", matched within 1 ms) measure their quiet on the source high-passed at hp_hz, with that
+    signal's own floor. Every other edge, and every call without hp_edges, is measured exactly as before. hp_note (who
+    approved it, when, for which video) is required and printed; an hp edge that matches no cut is a FAIL."""
+    x = _mono(x); D, TH = quiet_env(x, sr); n = len(D); floor = TH - OVER_FLOOR
+    def last_sound_before(t, D=D, TH=TH):
         k = min(int(t / FRAME), n - 1)
         while k > 0 and D[k] < TH: k -= 1
         return (k + 1) * FRAME
-    def first_sound_after(t):
+    def first_sound_after(t, D=D, TH=TH):
         k = max(int(t / FRAME), 0)
         while k < n and D[k] < TH: k += 1
         return k * FRAME
-    lines = [f"edges: floor {floor:.0f} dB, sound = over {TH:.0f} dB, need tail >= {TAIL_MIN*1000:.0f} ms, lead >= {LEAD_MIN*1000:.0f} ms"]
+    hp = set()
+    if hp_edges:
+        if not hp_note: raise ValueError("hp_edges needs hp_note (who approved it, when, for which video)")
+        hp = {(k, round(float(t), 3)) for k, t in hp_edges}
+        assert all(k in ("out", "in") for k, _ in hp), hp
+        if hp_hz == QUIET_HP: Dh, THh = D, TH          # every edge is measured this way now: the override only labels
+        else: Dh = _hp_env(x, sr, hp_hz); THh = float(np.percentile(Dh, 5)) + OVER_FLOOR
+        Dfb = _env(x, sr)                               # the pre-28-Dec full-band measure, printed for comparison
+        def is_hp(kind, t): return any(k == kind and abs(t - u) < 0.001 for k, u in hp)
+    lines = [f"edges: quiet measured above {QUIET_HP} Hz (Alex, 28 Dec: every video); threshold from the full-band floor",
+             f"edges: floor {floor:.0f} dB, sound = over {TH:.0f} dB, need tail >= {TAIL_MIN*1000:.0f} ms, lead >= {LEAD_MIN*1000:.0f} ms"]
     bad = 0
+    used = []
     for i, (a, b) in enumerate(cuts):
         tail = b - last_sound_before(b); lead = first_sound_after(a) - a
+        ov = ""
+        if hp:
+            if is_hp("out", b):
+                tail_fb = b - last_sound_before(b, Dfb, TH); tail = b - last_sound_before(b, Dh, THh); used.append(("out", b))
+                ov += f"  [OUT {hp_hz} Hz high-pass override: tail {tail*1000:.0f} ms high-passed, {tail_fb*1000:.0f} ms old full-band rule]"
+            if is_hp("in", a):
+                lead_fb = first_sound_after(a, Dfb, TH) - a; lead = first_sound_after(a, Dh, THh) - a; used.append(("in", a))
+                ov += f"  [IN {hp_hz} Hz high-pass override: lead {lead*1000:.0f} ms high-passed, {lead_fb*1000:.0f} ms old full-band rule]"
         ok = tail >= TAIL_MIN - 1e-6 and lead >= LEAD_MIN - 1e-6
         why = []
         if tail < TAIL_MIN - 1e-6: why.append("OUT inside/too close to a word: move the out-point to the next real pause")
         if lead < LEAD_MIN - 1e-6: why.append("IN after speech starts: move the in-point earlier")
         bad += not ok
         lines.append(f"  cut {i:2d} {a:8.2f}-{b:8.2f}  lead {lead*1000:5.0f} ms  tail {tail*1000:5.0f} ms  {'OK' if ok else 'FAIL'}"
-                     + (f"  ({'; '.join(why)})" if why else ""))
+                     + (f"  ({'; '.join(why)})" if why else "") + ov)
+    if hp:
+        unmatched = [e for e in hp if not any(e[0] == k and abs(e[1] - t) < 0.001 for k, t in used)]
+        lines.append(f"edges: {hp_hz} Hz high-pass override on {len(used)} edge(s): "
+                     + ", ".join(f"{k} @ {t:.3f}" for k, t in used) + f"  -- {hp_note}")
+        if unmatched:
+            bad += 1; lines.append(f"edges: FAIL override edge(s) match no cut: {sorted(unmatched)}")
     lines.append(f"edges: {'OK' if not bad else f'FAIL {bad} cut(s)'}")
     return bad == 0, lines
 
@@ -178,9 +226,9 @@ def words(stem, spans, expected, transcribe=None):
 
 
 # ---------------------------------------------------------------- glue used by the render scripts
-def pre_render(x, sr, cuts, report):
-    """Run check 1; write the report; stop the render on FAIL (exit 3)."""
-    ok, L = edges(x, sr, cuts)
+def pre_render(x, sr, cuts, report, hp_edges=None, hp_note=None):
+    """Run check 1; write the report; stop the render on FAIL (exit 3). hp_edges/hp_note: see edges() (per-video approval only)."""
+    ok, L = edges(x, sr, cuts, hp_edges=hp_edges, hp_note=hp_note)
     _write(report, L, append=False)
     print("\n".join(l for l in L if "FAIL" in l or l.startswith("edges: ")))
     if not ok:

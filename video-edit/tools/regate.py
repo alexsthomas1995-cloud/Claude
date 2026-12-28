@@ -4,7 +4,7 @@
 import sys, os, json, numpy as np, soundfile as sf
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import cutgate as cg
 spec = json.load(open(sys.argv[1])); x, sr = sf.read(spec["wav"]); x = cg._mono(x)
-D = cg._env(x, sr); n = len(D); TH = float(np.percentile(D, 5)) + cg.OVER_FLOOR; F = cg.FRAME; q = D < TH
+D, TH = cg.quiet_env(x, sr); n = len(D); F = cg.FRAME; q = D < TH
 T = int(round(0.27 / F)); L = int(round(0.05 / F)); MAX = int(1.5 / F)
 def out_pt(b):
     k0 = int(round(b / F))
