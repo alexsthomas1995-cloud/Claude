@@ -1,0 +1,230 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1227/raw_r1.mp4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1227/a_r1.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/k1227/t_r1.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m3.mp3",
+ "music_off": 0,
+ "music_db": -3,
+ "cta": null,
+ "hold": 0,
+ "hold_freeze": false,
+ "style": "dec17",
+ "g_big": true,
+ "cuts": [
+  [
+   0.0,
+   4.062,
+   "A",
+   [
+    [
+     "What's an",
+     0.27
+    ],
+    [
+     "!experience in life that changed you?",
+     1.61
+    ]
+   ]
+  ],
+  [
+   5.2,
+   6.493,
+   "G",
+   [
+    [
+     "I think",
+     5.41
+    ]
+   ]
+  ],
+  [
+   7.33,
+   10.124,
+   "G",
+   [
+    [
+     "the most important experience was traveling.",
+     7.38
+    ]
+   ]
+  ],
+  [
+   45.3,
+   46.51,
+   "G",
+   [
+    [
+     "So I think",
+     45.38
+    ]
+   ]
+  ],
+  [
+   46.86,
+   49.029,
+   "G",
+   [
+    [
+     "forced me to accept that",
+     46.91
+    ]
+   ]
+  ],
+  [
+   52.14,
+   53.266,
+   "G",
+   [
+    [
+     "my culture is not",
+     52.14
+    ]
+   ]
+  ],
+  [
+   53.7,
+   55.118,
+   "G",
+   [
+    [
+     "the best one,",
+     53.75
+    ],
+    [
+     "or",
+     54.36
+    ]
+   ]
+  ],
+  [
+   55.75,
+   57.085,
+   "G",
+   [
+    [
+     "the most important one.",
+     55.8
+    ]
+   ]
+  ],
+  [
+   184.4,
+   186.819,
+   "A",
+   [
+    [
+     "Did you, did you lose anything about yourself?",
+     184.4
+    ]
+   ]
+  ],
+  [
+   194.72,
+   196.055,
+   "G",
+   [
+    [
+     "I lost my,",
+     194.72
+    ]
+   ]
+  ],
+  [
+   196.35,
+   197.601,
+   "G",
+   [
+    [
+     "my old me.",
+     196.4
+    ]
+   ]
+  ],
+  [
+   197.95,
+   200.077,
+   "G",
+   [
+    [
+     "But it's not a bad thing,",
+     197.95
+    ],
+    [
+     "I just",
+     199.18
+    ]
+   ]
+  ],
+  [
+   200.78,
+   202.407,
+   "G",
+   [
+    [
+     "I'm glad for that.",
+     200.83
+    ]
+   ]
+  ]
+ ],
+ "bigq_idx": [],
+ "zooms": [
+  null,
+  [
+   1.15,
+   0.5,
+   0.22
+  ],
+  [
+   1.4,
+   0.5,
+   0.22
+  ],
+  [
+   1.15,
+   0.5,
+   0.22
+  ],
+  [
+   1.4,
+   0.5,
+   0.22
+  ],
+  [
+   1.15,
+   0.5,
+   0.22
+  ],
+  [
+   1.4,
+   0.5,
+   0.22
+  ],
+  [
+   1.15,
+   0.5,
+   0.22
+  ],
+  null,
+  [
+   1.15,
+   0.5,
+   0.22
+  ],
+  [
+   1.4,
+   0.5,
+   0.22
+  ],
+  [
+   1.15,
+   0.5,
+   0.22
+  ],
+  [
+   1.4,
+   0.5,
+   0.22
+  ]
+ ]
+}

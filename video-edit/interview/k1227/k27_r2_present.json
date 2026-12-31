@@ -1,0 +1,293 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1227/raw_r2.mp4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1227/a_r2.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/k1227/t_r2.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m2.mp3",
+ "music_off": 0,
+ "music_db": -3,
+ "cta": null,
+ "hold": 0,
+ "hold_freeze": false,
+ "style": "dec17",
+ "g_big": true,
+ "cuts": [
+  [
+   1.86,
+   4.488,
+   "A",
+   [
+    [
+     "What is the most painful thing you have been through?",
+     1.86
+    ]
+   ]
+  ],
+  [
+   5.7,
+   7.243,
+   "G",
+   [
+    [
+     "This is tough.",
+     5.7
+    ]
+   ]
+  ],
+  [
+   11.07,
+   13.072,
+   "G",
+   [
+    [
+     "When I lost my mom and",
+     11.07
+    ],
+    [
+     "my sister.",
+     12.18
+    ]
+   ]
+  ],
+  [
+   14.31,
+   18.731,
+   "G",
+   [
+    [
+     "But after that,",
+     14.31
+    ],
+    [
+     "I understood that it's just part",
+     15.29
+    ],
+    [
+     "of life.",
+     16.95
+    ],
+    [
+     "I don't...",
+     17.64
+    ]
+   ]
+  ],
+  [
+   18.85,
+   19.851,
+   "G",
+   [
+    [
+     "I just go",
+     18.9
+    ]
+   ]
+  ],
+  [
+   20.06,
+   21.561,
+   "G",
+   [
+    [
+     "forward.",
+     20.11
+    ],
+    [
+     "I understand that",
+     20.64
+    ]
+   ]
+  ],
+  [
+   21.67,
+   23.922,
+   "G",
+   [
+    [
+     "I believe in reincarnation",
+     21.72
+    ],
+    [
+     "and",
+     22.92
+    ]
+   ]
+  ],
+  [
+   24.17,
+   25.922,
+   "G",
+   [
+    [
+     "life doesn't stop there.",
+     24.22
+    ]
+   ]
+  ],
+  [
+   186.95,
+   188.16,
+   "A",
+   [
+    [
+     "What makes you happy right now?",
+     186.95
+    ]
+   ]
+  ],
+  [
+   190.67,
+   194.549,
+   "G",
+   [
+    [
+     "Simple things.",
+     190.67
+    ],
+    [
+     "Sunset,",
+     191.65
+    ],
+    [
+     "sunrise,",
+     192.5
+    ],
+    [
+     "going to the nature.",
+     193.43
+    ]
+   ]
+  ],
+  [
+   195.94,
+   198.192,
+   "G",
+   [
+    [
+     "Having a conversation with people.",
+     195.94
+    ]
+   ]
+  ],
+  [
+   200.25,
+   201.751,
+   "G",
+   [
+    [
+     "I'm being grateful for everything I",
+     200.25
+    ],
+    [
+     "have,",
+     201.3
+    ]
+   ]
+  ],
+  [
+   202.43,
+   205.058,
+   "G",
+   [
+    [
+     "being grateful for the food I",
+     202.43
+    ],
+    [
+     "have,",
+     203.48
+    ],
+    [
+     "the water I drink,",
+     203.62
+    ],
+    [
+     "because",
+     204.42
+    ]
+   ]
+  ],
+  [
+   205.64,
+   209.227,
+   "G",
+   [
+    [
+     "people are struggling,",
+     205.81
+    ],
+    [
+     "struggling around the world,",
+     206.28
+    ],
+    [
+     "so just be present.",
+     207.56
+    ]
+   ]
+  ]
+ ],
+ "zooms": [
+  null,
+  [
+   1.15,
+   0.5,
+   0.2
+  ],
+  [
+   1.4,
+   0.5,
+   0.2
+  ],
+  [
+   1.15,
+   0.5,
+   0.2
+  ],
+  [
+   1.4,
+   0.5,
+   0.2
+  ],
+  [
+   1.15,
+   0.5,
+   0.2
+  ],
+  [
+   1.4,
+   0.5,
+   0.2
+  ],
+  [
+   1.15,
+   0.5,
+   0.2
+  ],
+  null,
+  [
+   1.15,
+   0.5,
+   0.2
+  ],
+  [
+   1.4,
+   0.5,
+   0.2
+  ],
+  [
+   1.15,
+   0.5,
+   0.2
+  ],
+  [
+   1.4,
+   0.5,
+   0.2
+  ],
+  [
+   1.15,
+   0.5,
+   0.2
+  ]
+ ]
+}

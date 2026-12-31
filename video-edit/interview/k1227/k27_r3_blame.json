@@ -1,0 +1,173 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1227/raw_r3.mp4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1227/a_r3.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/k1227/t_r3.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m4.mp3",
+ "music_off": 0,
+ "music_db": -3,
+ "cta": null,
+ "hold": 0,
+ "hold_freeze": false,
+ "style": "dec17",
+ "g_big": true,
+ "cuts": [
+  [
+   0.41,
+   2.704,
+   "A",
+   [
+    [
+     "What's an experience in life that changed you?",
+     0.41
+    ]
+   ]
+  ],
+  [
+   3.06,
+   5.98,
+   "G",
+   [
+    [
+     "Probably when I broke four fingers the weekend,",
+     3.22
+    ]
+   ]
+  ],
+  [
+   7.07,
+   16.037,
+   "G",
+   [
+    [
+     "the week before I flew out to nationals for gymnastics",
+     7.12
+    ],
+    [
+     "and choosing between competing and having broken fingers",
+     10.1
+    ],
+    [
+     "or kind of walking away from the sport.",
+     13.76
+    ]
+   ]
+  ],
+  [
+   16.28,
+   22.036,
+   "G",
+   [
+    [
+     "And I still can't close my hand today,",
+     16.33
+    ],
+    [
+     "but I went and competed and came third.",
+     18.42
+    ],
+    [
+     "So",
+     21.57
+    ]
+   ]
+  ],
+  [
+   22.48,
+   23.398,
+   "G",
+   [
+    [
+     "it~was all right.",
+     22.53
+    ]
+   ]
+  ],
+  [
+   84.31,
+   87.522,
+   "A",
+   [
+    [
+     "And what's one advice\\Nwould you give to someone\\Nthat is afraid of change?",
+     84.36
+    ]
+   ]
+  ],
+  [
+   152.01,
+   154.596,
+   "G",
+   [
+    [
+     "I would say probably failing to do anything",
+     152.01
+    ]
+   ]
+  ],
+  [
+   155.02,
+   156.939,
+   "G",
+   [
+    [
+     "is accepting the life that you have,",
+     155.07
+    ]
+   ]
+  ],
+  [
+   157.38,
+   161.134,
+   "G",
+   [
+    [
+     "and if you're upset with what you have,",
+     157.43
+    ],
+    [
+     "then you're the only person to blame.",
+     159.63
+    ]
+   ]
+  ]
+ ],
+ "zooms": [
+  null,
+  [
+   1.15,
+   0.5,
+   0.22
+  ],
+  [
+   1.4,
+   0.5,
+   0.22
+  ],
+  [
+   1.15,
+   0.5,
+   0.22
+  ],
+  [
+   1.4,
+   0.5,
+   0.22
+  ],
+  null,
+  [
+   1.15,
+   0.5,
+   0.22
+  ],
+  [
+   1.4,
+   0.5,
+   0.22
+  ],
+  [
+   1.15,
+   0.5,
+   0.22
+  ]
+ ]
+}

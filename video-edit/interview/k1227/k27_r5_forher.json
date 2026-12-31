@@ -1,0 +1,209 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1227/raw_r5.mp4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1227/a_r5.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/k1227/t_r5.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m1.mp3",
+ "music_off": 8,
+ "music_db": -6,
+ "cta": null,
+ "hold": 0,
+ "hold_freeze": false,
+ "style": "dec17",
+ "g_big": true,
+ "cuts": [
+  [
+   0.7,
+   3.036,
+   "A",
+   [
+    [
+     "What's an experience in life that changed you?",
+     0.75
+    ]
+   ]
+  ],
+  [
+   11.77,
+   18.986,
+   "G",
+   [
+    [
+     "And it was a really hard decision to move to",
+     11.77
+    ],
+    [
+     "Moscow,",
+     15.92
+    ],
+    [
+     "the capital of Russia.",
+     16.63
+    ]
+   ]
+  ],
+  [
+   23.92,
+   30.301,
+   "G",
+   [
+    [
+     "I lived in rooms with cockroaches,",
+     23.92
+    ],
+    [
+     "with",
+     28.81
+    ]
+   ]
+  ],
+  [
+   31.9,
+   34.236,
+   "G",
+   [
+    [
+     "other people.",
+     31.9
+    ]
+   ]
+  ],
+  [
+   51.65,
+   58.157,
+   "G",
+   [
+    [
+     "After this year,",
+     51.65
+    ],
+    [
+     "my wife,",
+     53.76
+    ],
+    [
+     "she,",
+     55.87
+    ]
+   ]
+  ],
+  [
+   60.19,
+   68.156,
+   "G",
+   [
+    [
+     "I met them,",
+     60.87
+    ],
+    [
+     "I met her",
+     61.4
+    ],
+    [
+     "and after this day,",
+     61.62
+    ]
+   ]
+  ],
+  [
+   68.34,
+   70.843,
+   "G",
+   [
+    [
+     "I think it changed my life.",
+     68.39
+    ]
+   ]
+  ],
+  [
+   254.85,
+   258.062,
+   "G",
+   [
+    [
+     "But if you have a",
+     254.9
+    ]
+   ]
+  ],
+  [
+   258.85,
+   262.937,
+   "G",
+   [
+    [
+     "right woman,",
+     258.9
+    ],
+    [
+     "you would do it for her.",
+     261.15
+    ],
+    [
+     "Yeah,",
+     262.12
+    ]
+   ]
+  ],
+  [
+   263.22,
+   266.432,
+   "G",
+   [
+    [
+     "you will make anything for her.",
+     264.12
+    ]
+   ]
+  ]
+ ],
+ "zooms": [
+  null,
+  [
+   1.15,
+   0.5,
+   0.2
+  ],
+  [
+   1.35,
+   0.5,
+   0.2
+  ],
+  [
+   1.15,
+   0.5,
+   0.2
+  ],
+  [
+   1.35,
+   0.5,
+   0.2
+  ],
+  [
+   1.0,
+   0.5,
+   0.2
+  ],
+  [
+   1.15,
+   0.62,
+   0.2
+  ],
+  [
+   1.15,
+   0.5,
+   0.2
+  ],
+  [
+   1.35,
+   0.5,
+   0.2
+  ],
+  [
+   1.15,
+   0.5,
+   0.2
+  ]
+ ]
+}

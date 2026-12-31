@@ -193,8 +193,14 @@ def chunks(toks):
 nz0 = lambda x: re.sub(r"[^A-Za-z']", "", x).lower() if re.sub(r"[^A-Za-z']", "", x) != "I" else "I"
 def bigq(p, ws, s_out, e_out):
     """opening question as BIG centred yellow text, 1-2 words at a time, timed to the spoken words"""
-    toks = (" ".join(t for t, _ in p["cap"]).replace("\\N", " ") if p["cap"] else clean("".join(w["w"] for w in ws))).split()
+    toks = (" ".join(t.lstrip("!") for t, _ in p["cap"]).replace("\\N", " ") if p["cap"] else clean("".join(w["w"] for w in ws))).split()
     t0 = align(toks, ws, p["a"], p["a"] + p["n"] / FPS)
+    if p["cap"]:   # "!text" entry: its words start no earlier than the spec time (Whisper stretched a word back over a pause; k1227)
+        q = 0
+        for t, st in p["cap"]:
+            m = len(t.lstrip("!").replace("\\N", " ").split())
+            if t.startswith("!"): t0[q:q + m] = [max(v, st) for v in t0[q:q + m]]
+            q += m
     grp = []; k = 0
     while k < len(toks):
         n = 1 if len(toks[k]) >= 7 or k + 1 == len(toks) or len(toks[k + 1]) >= 8 else 2
@@ -207,7 +213,7 @@ def bigq(p, ws, s_out, e_out):
     return " ".join(t for t, _ in grp)
 for i, p in enumerate(plan):
     s_out = marks[i]; dur = p["n"] / FPS; e_out = s_out + dur + (HOLD if i == len(plan) - 1 else 0)
-    if NEW and p["sp"] == "A" and (i == 0 or spec.get("bigq_all")):   # bigq_all: every question cut in big yellow (promo reels)
+    if NEW and p["sp"] == "A" and (i == 0 or spec.get("bigq_all") or i in spec.get("bigq_idx", [])):   # bigq_all: every question cut in big yellow (promo reels); bigq_idx: extra cut indices in big yellow (an opening question split at a pause, k1227)
         ws0 = [w for w in words if p["a"] - 0.05 <= (w["a"] + w["b"]) / 2 < p["a"] + dur]
         # "G|text" entries in the question's caption list = the guest's reaction inside the same cut (no gate-quiet pause
         # between question and reaction): shown as big white guest captions, not as part of the yellow question (k1218)

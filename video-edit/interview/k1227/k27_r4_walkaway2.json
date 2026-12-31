@@ -1,0 +1,155 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1227/raw_r4.mp4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1227/a_r4.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/k1227/t_r4.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m6_warrior_handpan.mp3",
+ "music_off": 0,
+ "music_db": -7,
+ "cta": null,
+ "hold": 0,
+ "hold_freeze": false,
+ "style": "dec17",
+ "g_big": true,
+ "cap_y": 1440,
+ "cuts": [
+  [
+   2.37,
+   4.747,
+   "A",
+   [
+    [
+     "What's the most painful thing you have been through?",
+     2.42
+    ]
+   ]
+  ],
+  [
+   14.17,
+   20.677,
+   "G",
+   [
+    [
+     "Probably just losing someone that you imagined your life with",
+     14.17
+    ],
+    [
+     "and having constant reminders that they're still there,",
+     17.53
+    ],
+    [
+     "but they're not.",
+     19.96
+    ]
+   ]
+  ],
+  [
+   136.95,
+   138.16,
+   "G",
+   [
+    [
+     "Walk away the first time.",
+     136.95
+    ]
+   ]
+  ],
+  [
+   151.07,
+   168.462,
+   "G",
+   [
+    [
+     "Most relationships truly don't end after the first breakup.",
+     151.07
+    ],
+    [
+     "It's friends and you're still kind of together",
+     154.33
+    ],
+    [
+     "and then so on and so forth",
+     156.68
+    ],
+    [
+     "and it kind of just goes back,",
+     158.03
+    ],
+    [
+     "falls apart and comes back.",
+     159.42
+    ],
+    [
+     "Just walk away the first time,",
+     160.84
+    ],
+    [
+     "save yourself the months of,",
+     161.88
+    ],
+    [
+     "you know,",
+     163.47
+    ],
+    [
+     "all the rest of it,",
+     164.13
+    ],
+    [
+     "pain,",
+     164.79
+    ],
+    [
+     "all the rest of it.",
+     165.32
+    ],
+    [
+     "It's just better to walk away the first time",
+     166.26
+    ],
+    [
+     "and just let it be.",
+     167.52
+    ]
+   ]
+  ]
+ ],
+ "zooms": [
+  null,
+  [
+   1.0,
+   0.5,
+   0.2
+  ],
+  [
+   1.2,
+   0.5,
+   0.2
+  ],
+  [
+   [
+    151.07,
+    1.2,
+    0.5,
+    0.2
+   ],
+   [
+    155.0,
+    1.0,
+    0.5,
+    0.2
+   ],
+   [
+    160.7,
+    1.2,
+    0.5,
+    0.2
+   ],
+   [
+    166.1,
+    1.3,
+    0.5,
+    0.2
+   ]
+  ]
+ ]
+}

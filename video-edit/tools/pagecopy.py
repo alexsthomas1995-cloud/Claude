@@ -31,7 +31,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import hdrlib
 
 MiB = 1048576
-RUNGS = (720, 540, 360)
+RUNGS = tuple(int(x) for x in os.environ.get('PAGECOPY_RUNGS', '720,540,360').split(','))   # PAGECOPY_RUNGS=720: never step down (fail instead)
 MIN_BPP, MAX_BPP = 0.02, 0.08
 
 
@@ -46,6 +46,7 @@ def dims(sw, sh, short):
 
 
 def audio_kbps(D):
+    if os.environ.get('PAGECOPY_AKBPS'): return int(os.environ['PAGECOPY_AKBPS'])
     return 128 if D <= 600 else (80 if D <= 1800 else 48)   # 48k -> mono (speech)
 
 
@@ -76,7 +77,8 @@ def plan(v, max_mb, bpp):
 def x265_hdr_params(src, v):
     trc = v['color_transfer']
     p = [f"colorprim={v.get('color_primaries', 'bt2020')}", f"transfer={trc}",
-         f"colormatrix={v.get('color_space', 'bt2020nc')}", "range=limited", "log-level=error", "slow-firstpass=0"]
+         f"colormatrix={v.get('color_space', 'bt2020nc')}", "range=limited", "log-level=error", "slow-firstpass=0",
+         "cbqpoffs=-3", "crqpoffs=-3"]   # 31 Dec: a little more of the budget to chroma (pickup v5 720p copy: local U 6.6 > 6)
     if trc == 'smpte2084':
         cb = hdrlib.colour_boxes(src)['entries'][0]['boxes']
         m = hdrlib.read_box_bytes(src, b'mdcv'); c = hdrlib.read_box_bytes(src, b'clli')
@@ -101,7 +103,7 @@ def encode(src, out, v, pl):
     tags += ['-color_range', 'tv']
     if v['hdr']:
         vf += ",format=yuv420p10le"
-        venc = ['-c:v', 'libx265', '-preset', 'slow', '-tag:v', 'hvc1']
+        venc = ['-c:v', 'libx265', '-preset', os.environ.get('PAGECOPY_PRESET', 'slow'), '-tag:v', 'hvc1']
         xp = x265_hdr_params(src, v)
         passes = [['-x265-params', f'{xp}:pass={n}:stats={tmpd}/x265.log'] for n in (1, 2)]
     else:
