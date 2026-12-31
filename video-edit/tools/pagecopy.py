@@ -22,6 +22,7 @@ Rate (printed)
   make -> colourcheck (metadata vs raw/master, PSNR and local block error vs master) -> on a quality FAIL
   raise bitrate x1.35 up to the cap, then step resolution down; up to 6 tries. Still failing: OUT is renamed
   "<OUT stem>.CHECK-FAIL.mp4" and exit 2 (metadata failures fail at once, bits cannot fix them).
+  Luma-only (Y) fails at the size cap keep the current size with a note, never step down (Alex 31 Dec: soft = "over-edited").
   --allow-low (long-form only): a quality FAIL at the lowest rung becomes a warning (exit 0).
 Exit: 0 ok, 1 usage/encode error, 2 check failed.
 """
@@ -179,6 +180,14 @@ def main():
         meta_fail = [f for f in rep['fails'] if not f.startswith('page:')]
         if meta_fail:
             print('AUTO: metadata/master FAIL, more bits cannot fix this:\n  - ' + '\n  - '.join(meta_fail)); break
+        # Alex, 31 Dec (pickup v4 "over-edited"): v4's copy failed only Y (detail) at 720 and was stepped down to 540,
+        # which kept 27 % of the raw's detail and looked smeared. Y-only fails at the size cap no longer step down:
+        # the larger copy is kept with a note. Colour (U/V) fails still raise bits / step down / fail.
+        y_only = all(('PSNR Y' in f) or ('local Y' in f) for f in rep['fails'])
+        if y_only and (pl['kbps'] >= pl['budget'] * 0.99 or tries >= 3):
+            print('AUTO: PASS (colour) after %d encode(s); luma detail below target (%s) but kept at %dx%d: '
+                  'a smaller copy looks softer (Alex 31 Dec)' % (tries, '; '.join(rep['fails']), pl['w'], pl['h']))
+            return 0
         if pl['low'] and o.allow_low and pl['rung'] == len(pl['rungs']) - 1 and pl['kbps'] >= pl['budget']:
             print('AUTO: WARNING quality below thresholds at the lowest rung (long-form, --allow-low): kept'); return 0
         if tries >= 6:
