@@ -6,7 +6,8 @@ ROOT = Path(__file__).resolve().parent.parent; SR = 44100
 # line: take, tempo, pitch ratio, longest allowed inner pause, gap before the line
 DP = 1.16
 PICK = {"g1": (1, 1.10, 1, .07), "d1": (2, 1.2, DP, .10), "d2": (2, 1.08, DP, .1), "d3": (2, 1.05, DP, .1),
-        "d4": (1, 1.12, DP, .16), "g2": (1, 1.0, 1, .26), "d5": (2, 1.08, DP, .22), "d6": (2, .96, 1.1, .1)}
+        "d4": (1, 1.12, DP, .16), "g2": (1, 1.0, 1, .26), "d5": (2, 1.08, DP, .22), "d6": (2, .96, 1.1, .1),
+        "a1": (3, 1.05, 1, .1), "d7": (2, 1.1, DP, .07), "a2": (3, 1.05, 1, .1), "d8": (2, 1.08, DP, .12), "a3": (1, 1.1, 1, .12)}
 def load(p): return librosa.load(p, sr=SR)[0]
 def rms(y, h=441): return librosa.feature.rms(y=y, frame_length=1764, hop_length=h)[0]
 def process(k):
@@ -69,16 +70,23 @@ ev["step"] = ev["dart"]+1.6
 ev["buzz2"] = ev["step"]+.65
 ev["bed"] = ev["buzz2"]+.6
 ev["sigh"] = ev["bed"]+.25
-ev["toss"] = ev["sigh"]+1.9
+ev["toss"] = ev["sigh"]+1.05
 ev["bin"] = ev["toss"]+.5
 ev["covers"] = ev["bin"]+.4
 ev["hold"] = ev["covers"]+.5
-ev["peek"] = ev["hold"]+2.0
+ev["peek"] = ev["hold"]+1.2
 at["d6"] = ev["peek"]+.25
-ev["card"] = at["d6"]+D["d6"]+.2
-ev["cta"] = ev["card"]+1.3
-ev["card2"] = ev["cta"]+1.1
-END = round(ev["cta"]+3.5, 2)
+ev["angel"] = at["d6"]+D["d6"]+.15
+at["a1"] = ev["angel"]+.3
+at["d7"] = at["a1"]+D["a1"]-.08
+at["a2"] = at["d7"]+D["d7"]+.05
+at["d8"] = at["a2"]+D["a2"]-.05
+at["a3"] = at["d8"]+D["d8"]+.03
+ev["flip"] = at["a3"]+L["a3"][2][3]["s"]+.1   # he flips it on "detox"
+ev["gone"] = max(ev["flip"]+.4, at["a3"]+D["a3"]-.1)
+ev["cta"] = ev["gone"]+.55
+ev["card2"] = ev["cta"]+.6
+END = round(ev["cta"]+2.8, 2)
 N = int(END*SR); vo, mu, fx = np.zeros(N), np.zeros(N), np.zeros(N)
 def put(b, y, t, g=1):
     i = int(t*SR); n = min(len(y), N-i); b[i:i+n] += y[:n]*g
@@ -96,9 +104,9 @@ for s in sw: S("swipe", s, -20, .3)
 S("sparkle", ev["dream"], -19)
 S("heart", ev["susp"], -9, ev["bed"]-ev["susp"]); S("roll", ev["dart"], -17, ev["bed"]-ev["dart"])
 S("buzz", ev["dart"]+.5, -13, .5); S("buzz", ev["buzz2"], -8, .4); S("pop", ev["pin"], -7)
-y = load(ROOT/"voices/sigh_take3.mp3"); put(fx, y/abs(y).max(), ev["sigh"], 10**(-13/20))
+y = load(ROOT/"voices/sigh_take3.mp3"); y = y[:int(1.05*SR)]; y[-int(.4*SR):] *= np.linspace(1, 0, int(.4*SR)); put(fx, y/abs(y).max(), ev["sigh"], 10**(-13/20))
 S("toss", ev["toss"]+.1, -16); S("bin", ev["bin"], -12); S("covers", ev["covers"], -19, .7)
-S("boing", ev["peek"]+.02, -25); S("pop", ev["card"]+.05, -17); S("pop", ev["card2"], -14); S("whoosh", ev["cta"]-.02, -15); S("pop", ev["cta"]+.4, -17)
+S("boing", ev["peek"]+.02, -25); S("chime", ev["angel"], -13); S("pop", at["d7"]-.05, -17); S("slurp", at["d7"]+D["d7"]*.55, -19); S("flip", ev["flip"], -8); S("poof", ev["gone"], -9, .6); S("pop", ev["gone"], -13); S("pop", ev["card2"], -14); S("whoosh", ev["cta"]-.02, -15); S("pop", ev["cta"]+.4, -17)
 def M(name, t0, t1, db, src=0, fi=.01, fo=.05):
     y = load(ROOT/f"assets/audio/{name}.mp3"); y = y*10**((-23-pyln.Meter(SR).integrated_loudness(y))/20)
     y = y[int(src*SR):int((src+t1-t0)*SR)].copy(); a, b = int(fi*SR), int(fo*SR)
@@ -108,13 +116,13 @@ M("m_devil", ev["poof"], ev["smash"], 0)
 M("m_devil", ev["shoulder"], ev["dream"], 0, ev["smash"]-ev["poof"])
 M("m_park", ev["dream"], ev["pin"], -1, 4, .2, .02)
 M("m_devil", ev["pin"]+.25, ev["susp"], 0, 12)
-M("m_end", ev["card"], ev["cta"], 2, 0, .01, .08); M("m_end", ev["cta"], END, 2, 0, .01, .3)
+M("m_angel", ev["angel"]+.1, ev["cta"], 0, 0, .1, .1); M("m_end", ev["cta"], END, 2, 0, .01, .3)
 # duck music under the voice
 env = np.repeat(np.clip(rms(vo)/.03, 0, 1), 441)[:N]; env = np.pad(env, (0, N-len(env)))
 k = np.hanning(int(.16*SR)); env = np.convolve(env, k/k.sum(), "same"); mu *= 10**(-6*env/20)
 # bedroom: barely-there room tone
 rng = np.random.default_rng(1); br = np.cumsum(rng.normal(size=N)); br -= np.convolve(br, np.ones(2000)/2000, "same"); br /= abs(br).max()
-i, j = int(ev["bed"]*SR), int(ev["card"]*SR); fx[i:j] += br[i:j]*10**(-44/20)
+i, j = int(ev["bed"]*SR), int(ev["angel"]*SR); fx[i:j] += br[i:j]*10**(-44/20)
 mix = vo+mu+fx; meter = pyln.Meter(SR)
 sp = np.concatenate([vo[int(at[k]*SR):int((at[k]+D[k])*SR)] for k in L if k != "d6"]); mm = np.concatenate([mu[int(at[k]*SR):int((at[k]+D[k])*SR)] for k in L if k not in("d6","d3")])
 print("voice %.1f LUFS, music under voice %.1f LUFS" % (meter.integrated_loudness(sp), meter.integrated_loudness(mm)))

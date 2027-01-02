@@ -136,3 +136,18 @@ function devil(p={}){ const {look=0,ly=0,lid=.36,mouth:m='smirk',tilt=0,lE=[-82,
    cut(poly([[-66,-88],[-62,-122],[-20,-142],[30,-140],[64,-120],[66,-88],[46,-112],[0,-92],[-46,-112]]),'#1d1420',{shadow:.6}); ctx.strokeStyle='rgba(255,255,255,.3)';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(-36,-124);ctx.quadraticCurveTo(0,-136,36,-124);ctx.stroke();
   });
   if(prop)prop(); ctx.restore(); }
+
+// --------------------------------------------------------------- ANGEL (~300 tall, origin = feet): cardigan, slippers, coffee, wire halo
+function angel(p={}){ const {look=0,ly=0,lid=.38,mouth:m='rest',tilt=0,lE=[-72,-96],lH=[-52,-62],rE=[78,-92],rH=[52,-116],hop=0,flap=0,sip=0,steam=0}=p;
+ ctx.save();ctx.translate(0,-hop);
+  [-1,1].forEach(s=>grp(s*26,-118,s*(-.1-flap*.16),1,()=>{cut(blob([[0,-6],[s*44,-64],[s*98,-76],[s*112,-44],[s*94,-16],[s*84,8],[s*58,20],[s*40,38],[0,24]]),'#fffaf0');[[72,-44],[62,-14],[46,10]].forEach(([x,y])=>cut(limb([[s*26,y*.5],[s*x,y]],7,4),'#e4dccb',{shadow:0}));}));
+  [-1,1].forEach(s=>{cut(limb([[s*17,-50],[s*18,-12]],24,22),'#6f6a86');cut(blob([[s*18-22,-16],[s*18+22,-16],[s*18+30,3],[s*18-30,3]]),'#f3a9bd');cut(ell(s*18,-14,9,8),'#fff',{shadow:.3});});
+  cut(blob([[-28,-150],[-54,-136],[-56,-84],[-62,-34],[62,-34],[56,-84],[54,-136],[28,-150]]),'#fdf6e6'); [-1,1].forEach(s=>cut(blob([[s*24,-151],[s*56,-136],[s*60,-84],[s*66,-26],[s*24,-26],[s*14,-90]]),'#e88a6c'));
+  [-100,-74,-48].forEach(y=>cut(ell(22,y,5,5),'#fff3d6',{shadow:.3}));
+  const arm=(s,e,h)=>{cut(limb([[s*47,-130],e,h],28,25),'#d97a5d');cut(ell(h[0],h[1],13,13),'#9c6644');};
+  arm(-1,lE,lH);
+  grp(0,-140,tilt,1,()=>{ cut(limb([[10,-120],[16,-166]],5),'#8a8f9c',{shadow:.3}); ctx.save();ctx.translate(14,-170);ctx.rotate(.17);ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=6;ctx.shadowOffsetY=4;ctx.strokeStyle='#ffd23c';ctx.lineWidth=13;ctx.beginPath();ctx.ellipse(0,0,52,15,0,0,7);ctx.stroke();ctx.restore();
+    grp(0,0,0,.66,()=>head({skin:'#9c6644',hair:'#2b1a1e',style:'curly',lash:1,lips:'#b8434f',ear:'#ffd23c',look,ly,lid,mouth:m})); });
+  const H=sip?[22,-162]:rH,E=sip?[78,-112]:rE; arm(1,E,H); cut(rect(H[0]-17,H[1]-26,34,36),'#4aa3b8');ctx.strokeStyle='#4aa3b8';ctx.lineWidth=7;ctx.beginPath();ctx.arc(H[0]+20,H[1]-8,10,-1.5,1.5);ctx.stroke();
+  if(!sip)[-7,7].forEach((x,i)=>{const o=(steam+i*.5)%1;cut(ell(H[0]+x,H[1]-38-o*26,6*(1-o*.6),9*(1-o*.5)),'rgba(255,255,255,.65)',{shadow:0,tex:0,edge:0});});
+ ctx.restore(); }

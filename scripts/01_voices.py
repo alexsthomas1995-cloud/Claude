@@ -17,7 +17,7 @@ LINES = {
  "d7": (DEVIL, ["[panicking]", "[alarmed, talking fast]", "[desperate, pleading]"], "No, no, no. Don't listen to her!", 1.2),
  "a2": (ANGEL, ["[calm, confident]", "[warm, unbothered]", "[deadpan, encouraging]"], "Join the 30-day dopamine detox.", 1.1),
  "d8": (DEVIL, ["[horrified]", "[shrieking in panic]", "[outraged, whiny]"], "Thirty DAYS?! I'll starve!", 1.15),
- "a3": (ANGEL, ["[warm, smiling]", "[encouraging]", "[calm, knowing]"], "Comment detox.", 1.0),
+ "a3": (ANGEL, ["[warm, smiling]", "[encouraging]", "[calm, knowing]"], "Comment the word... detox.", 1.05),
  "d6": (DEVIL, ["[whispers]", "[whispers, cheerful]", "[whispers, smug]"], "Same time tomorrow?", 1.0),
 }
 def job(a):
