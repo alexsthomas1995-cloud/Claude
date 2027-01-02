@@ -211,6 +211,7 @@ def bigq(p, ws, s_out, e_out):
         ev.append(f"Dialogue: 1,{ts(st)},{ts(en)},SH,,0,0,0,,{{\\an5\\pos(543,{QY+5})\\blur8\\fs116}}{txt}")
         ev.append(f"Dialogue: 2,{ts(st)},{ts(en)},A,,0,0,0,,{{\\an5\\pos(540,{QY})\\fs116}}{txt}")
     return " ".join(t for t, _ in grp)
+PINFIRST = spec.get("pin_first", False); LASTCAP = None   # see the caption loop below
 for i, p in enumerate(plan):
     s_out = marks[i]; dur = p["n"] / FPS; e_out = s_out + dur + (HOLD if i == len(plan) - 1 else 0)
     if NEW and p["sp"] == "A" and (i == 0 or spec.get("bigq_all") or i in spec.get("bigq_idx", [])):   # bigq_all: every question cut in big yellow (promo reels); bigq_idx: extra cut indices in big yellow (an opening question split at a pause, k1227)
@@ -260,6 +261,12 @@ for i, p in enumerate(plan):
         caps = big
     for k, (txt, a, b) in enumerate(caps):
         st = s_out if k == 0 else s_out + max(0, a - p["a"])
+        if k == 0 and PINFIRST and p["cap"] and p["cap"][0][0].startswith("!") and a > p["a"]:
+            # pin_first (k1227 ego v5, default off): a "!"-pinned FIRST caption of a cut starts at its spec time; the
+            # previous caption is held until then if it ended at this cut's start, else the screen is blank until then
+            st = s_out + (a - p["a"])
+            if LASTCAP and abs(LASTCAP[0] - s_out) < 1e-6:
+                for j in LASTCAP[1]: f = ev[j].split(",", 3); f[2] = ts(st); ev[j] = ",".join(f)
         en = (s_out + caps[k+1][1] - p["a"]) if k + 1 < len(caps) else e_out - (CAPTAIL if i == len(plan) - 1 else 0)
         x, yy = POS[p["sp"]]; fs = 58 if NEW else fsz(txt)
         if BIGG and p["sp"] == "G": fs = min(BFS, int(BFS * MAXW / max(1, width(txt, BFS))))
@@ -267,6 +274,7 @@ for i, p in enumerate(plan):
         ev.append(f"Dialogue: 1,{ts(st)},{ts(en)},SH,,0,0,0,,{{\\an2\\pos({x+2},{yy+3})\\blur{4 if NEW else 5}\\fs{fs}}}{txt}")
         ol = "\\bord5\\3c&H000000&" if BIGG and p["sp"] == "G" else ""
         ev.append(f"Dialogue: 2,{ts(st)},{ts(en)},{p['sp']},,0,0,0,,{{\\an2\\pos({x},{yy})\\fs{fs}{ol}}}{txt}")
+        if PINFIRST: LASTCAP = (en, (len(ev) - 2, len(ev) - 1))
 ev.append(f"Dialogue: 3,{ts(0)},{ts(END+1)},SH,,0,0,0,,{{\\an7\\pos(62,232)\\fs46\\fsp3\\blur4}}THE\\NCONNECTION\\NLAB")
 ev.append(f"Dialogue: 4,{ts(0)},{ts(END+1)},WM,,0,0,0,,{{\\an7\\pos(60,230)}}THE\\NCONNECTION\\NLAB")
 if spec.get("cta") is not None and not NEW:
