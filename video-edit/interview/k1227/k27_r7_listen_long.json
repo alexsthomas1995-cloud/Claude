@@ -1,0 +1,346 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1227var/raw_r7.mp4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1227var/a_r7q.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/k1227var/t_r7q.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m3.mp3",
+ "music_off": 3,
+ "music_db": -15,
+ "cta": null,
+ "hold": 0,
+ "hold_freeze": false,
+ "style": "dec17",
+ "g_big": true,
+ "cuts": [
+  [
+   124.0,
+   126.6,
+   "A",
+   [
+    [
+     "What's an experience in life that changed you?",
+     124.05
+    ]
+   ]
+  ],
+  [
+   77.81,
+   83.1,
+   "G",
+   [
+    [
+     "I think mine is pretty similar,",
+     77.86
+    ],
+    [
+     "but not surfing,",
+     79.51
+    ],
+    [
+     "just experiencing South Asia.",
+     80.37
+    ]
+   ]
+  ],
+  [
+   83.36,
+   87.39,
+   "G",
+   [
+    [
+     "People here are too, not too,",
+     83.41
+    ],
+    [
+     "a lot more relaxed.",
+     85.66
+    ]
+   ]
+  ],
+  [
+   92.15,
+   97.37,
+   "G",
+   [
+    [
+     "In Russia, we just, do, do, do.",
+     92.2
+    ],
+    [
+     "We have to achieve everything,",
+     94.25
+    ],
+    [
+     "achieve every day something new.",
+     95.57
+    ]
+   ]
+  ],
+  [
+   97.6,
+   98.84,
+   "G",
+   [
+    [
+     "But here, people,",
+     97.65
+    ]
+   ]
+  ],
+  [
+   99.67,
+   105.45,
+   "G",
+   [
+    [
+     "they value their, you know, happiness,",
+     99.7
+    ],
+    [
+     "maybe stillness.",
+     103.06
+    ]
+   ]
+  ],
+  [
+   112.28,
+   116.16,
+   "G",
+   [
+    [
+     "I would like to implement some practices,",
+     112.33
+    ],
+    [
+     "and I'd like to value my",
+     114.12
+    ]
+   ]
+  ],
+  [
+   116.32,
+   117.53,
+   "G",
+   [
+    [
+     "happiness too,",
+     116.37
+    ]
+   ]
+  ],
+  [
+   117.89,
+   120.78,
+   "G",
+   [
+    [
+     "like people in South Asia do.",
+     117.94
+    ]
+   ]
+  ],
+  [
+   251.18,
+   255.267,
+   "A",
+   [
+    [
+     "What's one advice would you give\\Nto someone back home",
+     251.56
+    ]
+   ]
+  ],
+  [
+   256.95,
+   258.702,
+   "A",
+   [
+    [
+     "that is afraid of this, this change?",
+     257.0
+    ]
+   ]
+  ],
+  [
+   263.02,
+   264.605,
+   "G",
+   [
+    [
+     "Try to",
+     263.07
+    ]
+   ]
+  ],
+  [
+   264.88,
+   266.465,
+   "G",
+   [
+    [
+     "focus on yourself",
+     264.93
+    ]
+   ]
+  ],
+  [
+   266.67,
+   273.39,
+   "G",
+   [
+    [
+     "a bit more,",
+     266.72
+    ],
+    [
+     "try to at least focus on your emotions,",
+     267.38
+    ],
+    [
+     "don't be glad that you're numb to them.",
+     270.49
+    ]
+   ]
+  ],
+  [
+   274.05,
+   279.975,
+   "G",
+   [
+    [
+     "!Try to feel them,",
+     274.1
+    ],
+    [
+     "try to experience them,",
+     275.18
+    ],
+    [
+     "try to be more connected to yourself",
+     277.03
+    ]
+   ]
+  ],
+  [
+   280.37,
+   281.496,
+   "G",
+   [
+    [
+     "because nobody",
+     280.37
+    ]
+   ]
+  ],
+  [
+   281.65,
+   284.528,
+   "G",
+   [
+    [
+     "else is able to listen to you,",
+     281.7
+    ]
+   ]
+  ],
+  [
+   285.98,
+   289.192,
+   "G",
+   [
+    [
+     "able to listen to you on that level",
+     286.03
+    ],
+    [
+     "that you can listen to yourself.",
+     287.51
+    ]
+   ]
+  ]
+ ],
+ "bigq_idx": [
+  9,
+  10
+ ],
+ "zooms": [
+  null,
+  [
+   1.1,
+   0.45,
+   0.25
+  ],
+  [
+   1.3,
+   0.45,
+   0.25
+  ],
+  [
+   1.1,
+   0.45,
+   0.25
+  ],
+  [
+   1.3,
+   0.45,
+   0.25
+  ],
+  [
+   1.1,
+   0.45,
+   0.25
+  ],
+  [
+   1.3,
+   0.45,
+   0.25
+  ],
+  [
+   1.1,
+   0.45,
+   0.25
+  ],
+  [
+   1.3,
+   0.45,
+   0.25
+  ],
+  null,
+  null,
+  [
+   1.1,
+   0.45,
+   0.25
+  ],
+  [
+   1.3,
+   0.45,
+   0.25
+  ],
+  [
+   1.1,
+   0.45,
+   0.25
+  ],
+  [
+   1.3,
+   0.45,
+   0.25
+  ],
+  [
+   1.1,
+   0.45,
+   0.25
+  ],
+  [
+   1.3,
+   0.45,
+   0.25
+  ],
+  [
+   1.1,
+   0.45,
+   0.25
+  ]
+ ],
+ "note": "long v1: opening question audio = raw 7 1.80-4.40 (asked to both guests; she answered first) pasted at 124.00 in a_r7q.wav; picture = raw 7 124.00-126.56 (the man listening/smiling while Kel asks a later question)"
+}

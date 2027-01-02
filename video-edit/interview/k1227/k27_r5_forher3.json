@@ -1,0 +1,169 @@
+{
+ "src": "/tmp/claude-0/s/462456470915/scratchpad/k1227var/raw_r5.mp4",
+ "wav": "/tmp/claude-0/s/462456470915/scratchpad/k1227/a_r5.wav",
+ "words": "/tmp/claude-0/s/462456470915/scratchpad/k1227/t_r5.json",
+ "music": "/home/user/Claude/video-edit/talking-head/music/m1.mp3",
+ "music_off": 8,
+ "music_db": -6,
+ "cta": null,
+ "hold": 0,
+ "hold_freeze": false,
+ "style": "dec17",
+ "g_big": true,
+ "cuts": [
+  [
+   0.7,
+   3.036,
+   "A",
+   [
+    [
+     "What's an experience in life that changed you?",
+     0.75
+    ]
+   ]
+  ],
+  [
+   4.55,
+   5.509,
+   "G",
+   [
+    [
+     "It was",
+     4.6
+    ]
+   ]
+  ],
+  [
+   5.67,
+   8.298,
+   "G",
+   [
+    [
+     "my moving to big city.",
+     5.72
+    ]
+   ]
+  ],
+  [
+   19.98,
+   23.859,
+   "G",
+   [
+    [
+     "My first year in the city was really hard.",
+     20.03
+    ]
+   ]
+  ],
+  [
+   247.265,
+   254.898,
+   "G",
+   [
+    [
+     "If you're a man,",
+     247.26
+    ],
+    [
+     "!I think you",
+     247.96
+    ],
+    [
+     "!don't need a lot",
+     249.28
+    ],
+    [
+     "!for your life,",
+     251.4
+    ],
+    [
+     "but for yourself,",
+     252.65
+    ],
+    [
+     "yeah,",
+     254.34
+    ]
+   ]
+  ],
+  [
+   254.86,
+   258.072,
+   "G",
+   [
+    [
+     "but if you have a",
+     254.9
+    ]
+   ]
+  ],
+  [
+   258.85,
+   262.896,
+   "G",
+   [
+    [
+     "right woman,",
+     258.9
+    ],
+    [
+     "!you would do it for her.",
+     261.12
+    ],
+    [
+     "Yeah,",
+     262.12
+    ]
+   ]
+  ],
+  [
+   264.07,
+   266.447,
+   "G",
+   [
+    [
+     "you will make anything for her.",
+     264.12
+    ]
+   ]
+  ]
+ ],
+ "zooms": [
+  null,
+  [
+   1.0,
+   0.5,
+   0.2
+  ],
+  [
+   1.15,
+   0.5,
+   0.2
+  ],
+  [
+   1.0,
+   0.5,
+   0.2
+  ],
+  [
+   1.15,
+   0.5,
+   0.2
+  ],
+  [
+   1.0,
+   0.5,
+   0.2
+  ],
+  [
+   1.15,
+   0.5,
+   0.2
+  ],
+  [
+   1.0,
+   0.5,
+   0.2
+  ]
+ ]
+}
