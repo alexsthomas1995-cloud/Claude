@@ -47,7 +47,8 @@ def process(k):
 L = {k: process(k) for k in PICK}; D = {k: len(v[0])/SR for k, v in L.items()}
 at, ev = {}, {}
 at["g1"] = .03
-ev["poof"] = at["g1"]+D["g1"]-.02
+ev["buzz"] = at["g1"]+L["g1"][2][4]["s"]-.02   # phone goes off on "talk to her"
+ev["poof"] = at["g1"]+D["g1"]+.12
 at["d1"] = ev["poof"]+.2
 at["d2"] = at["d1"]+D["d1"]+.08
 ev["smash"] = at["d2"]+D["d2"]+.06
@@ -62,7 +63,11 @@ ev["dream"] = at["d4"]+D["d4"]+.12
 at["g2"] = ev["dream"]+.2
 ev["pin"] = at["g2"]+D["g2"]+.12
 at["d5"] = ev["pin"]+.3
-ev["bed"] = at["d5"]+D["d5"]+.12
+ev["susp"] = at["d5"]+D["d5"]+.1      # will he / won't he
+ev["dart"] = ev["susp"]+.7
+ev["step"] = ev["dart"]+1.6
+ev["buzz2"] = ev["step"]+.65
+ev["bed"] = ev["buzz2"]+.6
 ev["sigh"] = ev["bed"]+.25
 ev["toss"] = ev["sigh"]+1.9
 ev["bin"] = ev["toss"]+.5
@@ -71,8 +76,9 @@ ev["hold"] = ev["covers"]+.5
 ev["peek"] = ev["hold"]+2.0
 at["d6"] = ev["peek"]+.25
 ev["card"] = at["d6"]+D["d6"]+.2
-ev["card2"] = ev["card"]+1.15
-END = round(ev["card"]+2.6, 2)
+ev["cta"] = ev["card"]+1.3
+ev["card2"] = ev["cta"]+1.1
+END = round(ev["cta"]+3.5, 2)
 N = int(END*SR); vo, mu, fx = np.zeros(N), np.zeros(N), np.zeros(N)
 def put(b, y, t, g=1):
     i = int(t*SR); n = min(len(y), N-i); b[i:i+n] += y[:n]*g
@@ -84,13 +90,15 @@ def S(name, t, db, maxlen=None, trim=True):
     put(fx, y/abs(y).max(), t, 10**(db/20))
 S("poof", ev["poof"], -9, .6); S("pop", ev["poof"], -13)
 S("scratch", ev["smash"]-.03, -13, .5); S("crowd", ev["smash"]+.35, -27, 1.0)
-S("whoosh", ev["shoulder"]-.1, -17); S("boing", ev["phone"], -17); S("whoosh", ev["insert"]-.1, -20)
-sw = [ev["insert"]+.42*(i+1) for i in range(20) if ev["insert"]+.42*(i+1) < ev["insert_end"]-.2]
+S("whoosh", ev["shoulder"]-.1, -17); S("buzz", ev["buzz"], -11); S("buzz", ev["phone"], -18); S("whoosh", ev["insert"]-.1, -20)
+sw = [ev["insert"]+.15+.5*i for i in range(20) if ev["insert"]+.15+.5*i < ev["insert_end"]-.2]
 for s in sw: S("swipe", s, -20, .3)
-S("sparkle", ev["dream"], -19); S("pop", ev["pin"], -7)
+S("sparkle", ev["dream"], -19)
+S("heart", ev["susp"], -9, ev["bed"]-ev["susp"]); S("roll", ev["dart"], -17, ev["bed"]-ev["dart"])
+S("buzz", ev["dart"]+.5, -13, .5); S("buzz", ev["buzz2"], -8, .4); S("pop", ev["pin"], -7)
 y = load(ROOT/"voices/sigh_take3.mp3"); put(fx, y/abs(y).max(), ev["sigh"], 10**(-13/20))
 S("toss", ev["toss"]+.1, -16); S("bin", ev["bin"], -12); S("covers", ev["covers"], -19, .7)
-S("boing", ev["peek"]+.02, -25); S("pop", ev["card"]+.05, -17); S("pop", ev["card2"], -14)
+S("boing", ev["peek"]+.02, -25); S("pop", ev["card"]+.05, -17); S("pop", ev["card2"], -14); S("whoosh", ev["cta"]-.02, -15); S("pop", ev["cta"]+.4, -17)
 def M(name, t0, t1, db, src=0, fi=.01, fo=.05):
     y = load(ROOT/f"assets/audio/{name}.mp3"); y = y*10**((-23-pyln.Meter(SR).integrated_loudness(y))/20)
     y = y[int(src*SR):int((src+t1-t0)*SR)].copy(); a, b = int(fi*SR), int(fo*SR)
@@ -99,8 +107,8 @@ M("m_park", 0, ev["poof"], 0, .0)
 M("m_devil", ev["poof"], ev["smash"], 0)
 M("m_devil", ev["shoulder"], ev["dream"], 0, ev["smash"]-ev["poof"])
 M("m_park", ev["dream"], ev["pin"], -1, 4, .2, .02)
-M("m_devil", ev["pin"]+.25, ev["bed"], 0, 12)
-M("m_end", ev["card"], END, 2, 0, .01, .5)
+M("m_devil", ev["pin"]+.25, ev["susp"], 0, 12)
+M("m_end", ev["card"], ev["cta"], 2, 0, .01, .08); M("m_end", ev["cta"], END, 2, 0, .01, .3)
 # duck music under the voice
 env = np.repeat(np.clip(rms(vo)/.03, 0, 1), 441)[:N]; env = np.pad(env, (0, N-len(env)))
 k = np.hanning(int(.16*SR)); env = np.convolve(env, k/k.sum(), "same"); mu *= 10**(-6*env/20)

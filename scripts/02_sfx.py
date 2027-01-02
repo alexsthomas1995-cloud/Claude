@@ -13,6 +13,9 @@ SFX = {
  "bin": ("crumpled paper ball landing softly in a full wastebasket, light rustle thud", 0.8),
  "covers": ("bed blanket pulled up, soft fabric rustle", 1.0),
  "room": ("very quiet bedroom at night room tone, faint distant crickets", 9.0),
+ "buzz": ("phone vibrating on silent, two short buzzes, close", 0.8),
+ "heart": ("slow suspenseful heartbeat, deep, clean, tense", 3.4),
+ "roll": ("quiet suspense snare drum roll building up in intensity, no cymbal at end", 3.4),
  "boing": ("small cartoon spring boing, short, light", 0.6),
  "crowd": ("group of paper puppets turning at once, creaky cartoon turn", 1.2),
 }
