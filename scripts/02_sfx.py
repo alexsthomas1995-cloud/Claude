@@ -16,12 +16,16 @@ SFX = {
  "buzz": ("phone vibrating on silent, two short buzzes, close", 0.8),
  "heart": ("slow suspenseful heartbeat, deep, clean, tense", 3.4),
  "roll": ("quiet suspense snare drum roll building up in intensity, no cymbal at end", 3.4),
+ "chime": ("soft angelic harp and bell chime, short, warm, comedic", 1.5),
+ "slurp": ("short polite coffee sip slurp, cartoon", 0.6),
+ "flip": ("smartphone placed face down on blanket covered table, soft thunk", 0.5),
  "boing": ("small cartoon spring boing, short, light", 0.6),
  "crowd": ("group of paper puppets turning at once, creaky cartoon turn", 1.2),
 }
 MUSIC = {
  "m_park": ("Light goofy instrumental comedy music, ukulele, whistling, plucky tuba, glockenspiel, sunny park, 120 bpm, starts immediately, no vocals", 12000),
  "m_devil": ("Sneaky mischievous instrumental comedy music, pizzicato strings, bass clarinet, finger snaps, muted trumpet, tiptoe groove, 115 bpm, starts immediately, no vocals", 20000),
+ "m_angel": ("Warm gentle comedic instrumental, soft harp, ukulele, glockenspiel, hopeful, light, starts immediately, no vocals", 14000),
  "m_end": ("Short gentle hopeful ukulele and glockenspiel outro, warm, instrumental, starts immediately, resolves", 6000),
 }
 def s(k): sfx(SFX[k][0], A/f"{k}.mp3", SFX[k][1])

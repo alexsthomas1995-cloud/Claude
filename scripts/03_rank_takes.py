@@ -2,7 +2,7 @@
 usage: 03_rank_takes.py features|words"""
 import glob, os, sys, warnings; warnings.filterwarnings("ignore")
 import numpy as np
-ps = sorted(glob.glob("voices/*_take*.mp3"))
+ps = sorted(p for l in (sys.argv[2:] or ["*"]) for p in glob.glob(f"voices/{l}_take*.mp3"))
 if sys.argv[1] == "features":
     import librosa
     for p in ps:
